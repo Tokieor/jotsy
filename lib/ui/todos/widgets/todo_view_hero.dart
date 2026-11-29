@@ -3,13 +3,16 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:node_diary/l10n/app_localizations.dart';
 
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/expressive_motion.dart';
 import '../../../core/database/app_database.dart';
 import '../../app_surface/widgets/app_card_surface.dart';
+import '../../widgets/animated_rolling_text.dart';
 import '../models/todo_view.dart';
 import '../viewmodels/todo_groups.dart';
 import '../viewmodels/todo_list_style.dart';
 import 'todo_labels.dart';
 import 'todo_progress_ring.dart';
+import 'todo_today_hero.dart';
 
 /// 待办列表顶部的概览卡（卡片表面、24 圆角、无投影），按视图换内容：
 ///
@@ -20,7 +23,9 @@ import 'todo_progress_ring.dart';
 ///   条；清单行尾有编辑按钮（[onEditList]）；
 /// - 其他智能视图：图标块 + 名称 + 未完成数（已完成视图为最近完成的条数）。
 ///
-/// 只展示，数字由页面算好传入（[summary]、[progress]、[count]）。
+/// 只展示，数字由页面算好传入（[summary]、[progress]、[count]）。数字变化
+/// 时逐位滚动（[AnimatedRollingText]），逾期 / 已完成胶囊出现或消失时卡片
+/// 高度按弹簧过渡，下面的列表跟着平滑让开。
 class TodoViewHero extends StatelessWidget {
   const TodoViewHero({
     super.key,
@@ -31,6 +36,8 @@ class TodoViewHero extends StatelessWidget {
     this.list,
     this.progress,
     this.onEditList,
+    this.onPlanToday,
+    this.footer,
   });
 
   final TodoView view;
@@ -49,12 +56,22 @@ class TodoViewHero extends StatelessWidget {
   final TodoListProgress? progress;
   final VoidCallback? onEditList;
 
+  /// 今天视图：有可规划的待办时“规划今天”按钮（null 时不显示）。
+  final VoidCallback? onPlanToday;
+
+  /// 智能视图卡片的下半部：计划视图为一周日期条，已完成视图为回顾。
+  final Widget? footer;
+
   @override
   Widget build(BuildContext context) {
     final smart = view.smart;
     final Widget child;
     if (smart == TodoSmartView.today) {
-      child = _TodayHero(today: today, summary: summary);
+      child = TodoTodayHero(
+        today: today,
+        summary: summary,
+        onPlan: onPlanToday,
+      );
     } else if (view.isSingleList) {
       child = _ListHero(
         list: list,
@@ -62,7 +79,17 @@ class TodoViewHero extends StatelessWidget {
         onEdit: onEditList,
       );
     } else {
-      child = _SmartHero(view: smart!, count: count);
+      final strip = footer;
+      child = strip == null
+          ? _SmartHero(view: smart, tag: view.tag, count: count)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                _SmartHero(view: smart, tag: view.tag, count: count),
+                const SizedBox(height: AppSpacing.m),
+                strip,
+              ],
+            );
     }
     return AppCardSurface(
       shadow: false,
@@ -72,90 +99,16 @@ class TodoViewHero extends StatelessWidget {
         AppSpacing.l,
         AppSpacing.l,
       ),
-      child: child,
-    );
-  }
-}
-
-class _TodayHero extends StatelessWidget {
-  const _TodayHero({required this.today, required this.summary});
-
-  final DateTime today;
-  final TodoTodaySummary summary;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final headline = summary.remaining > 0
-        ? l10n.todoHeroRemaining(summary.remaining)
-        : summary.doneToday > 0
-        ? l10n.todoHeroAllDone
-        : l10n.todoHeroNothing;
-    final chips = <Widget>[
-      if (summary.overdue > 0)
-        _HeroChip(
-          text: l10n.todoHeroOverdue(summary.overdue),
-          background: scheme.errorContainer,
-          foreground: scheme.onErrorContainer,
+      child: AnimatedSize(
+        // AnimatedSize 不接受 0 时长（见 durationNonZero）。
+        duration: ExpressiveMotion.durationNonZero(
+          context,
+          ExpressiveMotion.medium,
         ),
-      if (summary.doneToday > 0)
-        _HeroChip(
-          text: l10n.todoHeroDone(summary.doneToday),
-          background: scheme.secondaryContainer,
-          foreground: scheme.onSecondaryContainer,
-        ),
-    ];
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                l10n.todoHeroDate(
-                  TodoLabels.weekdayName(l10n, today.weekday, short: false),
-                  l10n.formatMonthDay(today),
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: scheme.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                headline,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.3,
-                ),
-              ),
-              if (chips.isNotEmpty) ...<Widget>[
-                const SizedBox(height: AppSpacing.s),
-                Wrap(spacing: 6, runSpacing: 4, children: chips),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(width: AppSpacing.m),
-        TodoProgressRing(
-          fraction: summary.fraction,
-          color: scheme.primary,
-          track: scheme.surfaceContainerHighest,
-          center: Text(
-            '${summary.doneToday}/${summary.total}',
-            style: theme.textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            ),
-          ),
-        ),
-      ],
+        curve: ExpressiveMotion.spatial,
+        alignment: AlignmentDirectional.topStart,
+        child: child,
+      ),
     );
   }
 }
@@ -209,8 +162,9 @@ class _ListHero extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  Text(
+                  AnimatedRollingText.sentence(
                     l10n.todoHeroListProgress(progress.done, progress.total),
+                    number: progress.done,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -239,10 +193,14 @@ class _ListHero extends StatelessWidget {
   }
 }
 
+/// 智能视图与标签视图的概览：图标方块 + 名称 + 一句条数（数字逐位滚动）。
+/// [view] 为 null 时是标签视图（`tag` 图标、`tertiaryContainer`，名称为
+/// [tag]）。
 class _SmartHero extends StatelessWidget {
-  const _SmartHero({required this.view, required this.count});
+  const _SmartHero({required this.view, required this.count, this.tag});
 
-  final TodoSmartView view;
+  final TodoSmartView? view;
+  final String? tag;
   final int count;
 
   @override
@@ -250,14 +208,16 @@ class _SmartHero extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final (Color container, Color onContainer) = TodoLabels.smartViewColors(
-      scheme,
-      view,
-    );
+    final view = this.view;
+    final (Color container, Color onContainer) = view == null
+        ? (scheme.tertiaryContainer, scheme.onTertiaryContainer)
+        : TodoLabels.smartViewColors(scheme, view);
     return Row(
       children: <Widget>[
         TodoIconBlock(
-          icon: TodoLabels.smartViewIcon(view),
+          icon: view == null
+              ? FontAwesomeIcons.tag
+              : TodoLabels.smartViewIcon(view),
           background: container,
           foreground: onContainer,
         ),
@@ -267,17 +227,18 @@ class _SmartHero extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                TodoLabels.smartView(l10n, view),
+                view == null ? tag ?? '' : TodoLabels.smartView(l10n, view),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
-              Text(
+              AnimatedRollingText.sentence(
                 view == TodoSmartView.completed
                     ? l10n.todoHeroCompletedCount(count)
                     : l10n.todoHeroOpenCount(count),
+                number: count,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(
@@ -318,39 +279,6 @@ class TodoIconBlock extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.32),
       ),
       child: FaIcon(icon, size: size * 0.4, color: foreground),
-    );
-  }
-}
-
-class _HeroChip extends StatelessWidget {
-  const _HeroChip({
-    required this.text,
-    required this.background,
-    required this.foreground,
-  });
-
-  final String text;
-  final Color background;
-  final Color foreground;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s,
-        vertical: 3,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: foreground,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
     );
   }
 }

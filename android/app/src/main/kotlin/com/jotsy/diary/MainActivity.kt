@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import android.webkit.CookieManager
 import androidx.activity.OnBackPressedCallback
 import com.jotsy.diary.widgets.WidgetPreviewFactory
@@ -21,7 +22,7 @@ class MainActivity : FlutterFragmentActivity() {
   private val configChannelName = "com.jotsy.diary/config"
   private val backupFileSaverChannelName = "com.jotsy.diary/backup_file_saver"
   private val webCookiesChannelName = "com.jotsy.diary/web_cookies"
-  private val notificationsChannelName = "com.jotsy.diary/notifications"
+  private val screenWakeChannelName = "com.jotsy.diary/screen_wake"
   private val backupFileSaverRequestCode = 7621
   private var pendingBackupSaveResult: MethodChannel.Result? = null
   private var pendingBackupSourcePath: String? = null
@@ -36,9 +37,13 @@ class MainActivity : FlutterFragmentActivity() {
   private var appLockChannel: AppLockChannel? = null
   private var displayCornersChannel: DisplayCornersChannel? = null
   private var recordingServiceChannel: RecordingServiceChannel? = null
+  private var todoNotificationsChannel: TodoNotificationsChannel? = null
   private var widgetPreviewFactory: WidgetPreviewFactory? = null
+  private var launchSplashThemeChannel: LaunchSplashThemeChannel? = null
   // Must match launchBrandMarkEntrypointArg in lib/app/launch_brand_mark.dart.
   private val launchBrandMarkArg = "--launch-brand-mark"
+  // Must match launchSplashThemeArgPrefix in lib/app/launch_splash_theme.dart.
+  private val launchSplashThemeArg = "--launch-splash-theme="
 
   override fun onCreate(savedInstanceState: Bundle?) {
     handOffSplashScreenToFlutter()
@@ -104,9 +109,18 @@ class MainActivity : FlutterFragmentActivity() {
     }
   }
 
-  /** Tells Dart the native launch screen shows the brand mark, so its first frame continues it. */
-  private fun launchEntrypointArgs(): List<String> =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) listOf(launchBrandMarkArg) else emptyList()
+  /**
+   * Tells Dart what the native launch screen shows, so its first frame continues the same picture:
+   * the brand mark on Android 12+, and on 13+ also the theme-colour slot the splash was drawn with
+   * when it is not the default one (see [LaunchSplashThemeChannel]).
+   */
+  private fun launchEntrypointArgs(): List<String> {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+      return emptyList()
+    }
+    val slot = LaunchSplashThemeChannel.recordedSlot(this) ?: return listOf(launchBrandMarkArg)
+    return listOf(launchBrandMarkArg, "$launchSplashThemeArg$slot")
+  }
 
   /**
    * Appends the launch-screen flag to whatever entrypoint arguments the intent carries; the
@@ -141,6 +155,10 @@ class MainActivity : FlutterFragmentActivity() {
     displayCornersChannel?.dispose()
     displayCornersChannel =
       DisplayCornersChannel(this, flutterEngine.dartExecutor.binaryMessenger)
+    // 系统闪屏跟随主题色（lib/app/launch_splash_theme.dart）。
+    launchSplashThemeChannel?.dispose()
+    launchSplashThemeChannel =
+      LaunchSplashThemeChannel(this, flutterEngine.dartExecutor.binaryMessenger)
     // 熄屏 / 切到后台继续录音的前台服务（RecordingForegroundService.kt）。
     recordingServiceChannel?.dispose()
     recordingServiceChannel =
@@ -174,14 +192,13 @@ class MainActivity : FlutterFragmentActivity() {
           else -> result.notImplemented()
         }
       }
-    // 待办提醒权限被拒后，从设置页跳到系统的应用通知设置。
-    MethodChannel(flutterEngine.dartExecutor.binaryMessenger, notificationsChannelName)
-      .setMethodCallHandler { call, result ->
-        when (call.method) {
-          "openNotificationSettings" -> result.success(openNotificationSettings())
-          else -> result.notImplemented()
-        }
-      }
+    // 待办提醒：原生 AlarmClock 调度、电池优化与自启动跳转通道（TodoNotificationsChannel.kt）。
+    todoNotificationsChannel?.dispose()
+    todoNotificationsChannel = TodoNotificationsChannel(
+      applicationContext,
+      flutterEngine.dartExecutor.binaryMessenger,
+      activityProvider = { this },
+    )
     // 云端笔记导入：读取网页视图中登录后的 Cookie（含 HttpOnly），只返回给
     // 调用方请求的那个地址。webview_flutter 只提供设置与清除，没有读取接口。
     MethodChannel(flutterEngine.dartExecutor.binaryMessenger, webCookiesChannelName)
@@ -211,6 +228,23 @@ class MainActivity : FlutterFragmentActivity() {
             mimeType = call.argument<String>("mimeType"),
             result = result,
           )
+          else -> result.notImplemented()
+        }
+      }
+    MethodChannel(flutterEngine.dartExecutor.binaryMessenger, screenWakeChannelName)
+      .setMethodCallHandler { call, result ->
+        when (call.method) {
+          "setKeepScreenOn" -> {
+            val enabled = call.argument<Boolean>("enabled") ?: false
+            runOnUiThread {
+              if (enabled) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+              } else {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+              }
+            }
+            result.success(null)
+          }
           else -> result.notImplemented()
         }
       }
@@ -364,33 +398,16 @@ class MainActivity : FlutterFragmentActivity() {
     appLockChannel = null
     displayCornersChannel?.dispose()
     displayCornersChannel = null
+    launchSplashThemeChannel?.dispose()
+    launchSplashThemeChannel = null
     recordingServiceChannel?.dispose()
     recordingServiceChannel = null
+    todoNotificationsChannel?.dispose()
+    todoNotificationsChannel = null
     widgetPreviewFactory?.dispose()
     widgetPreviewFactory = null
     pendingBackupSaveResult?.success(null)
     clearPendingBackupSave()
     super.onDestroy()
-  }
-
-  /// 打开系统里本应用的通知设置（Android 8+ 直达通知页，更早的系统打开应用
-  /// 详情页）。经 startActivity → startActivityForResult，应用锁把它当作
-  /// 应用自己打开的页面，回来时不上锁。
-  private fun openNotificationSettings(): Boolean {
-    val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
-    } else {
-      Intent(
-        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-        Uri.fromParts("package", packageName, null),
-      )
-    }
-    return try {
-      startActivity(intent)
-      true
-    } catch (_: Exception) {
-      false
-    }
   }
 }

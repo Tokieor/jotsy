@@ -19278,8 +19278,6 @@
   "@todoGroupToday": {"description": "To-do group header: due today."},
   "todoGroupTomorrow": "Tomorrow",
   "@todoGroupTomorrow": {"description": "To-do group header: due tomorrow."},
-  "todoGroupNextDays": "Next 7 days",
-  "@todoGroupNextDays": {"description": "To-do group header: due within the next seven days (after tomorrow)."},
   "todoGroupLater": "Later",
   "@todoGroupLater": {"description": "To-do group header: due later."},
   "todoNew": "New to-do",
@@ -19298,6 +19296,218 @@
   "@todoEmptyCompleted": {"description": "Empty state of the Completed view."},
   "todoEmptySearch": "No matching to-dos",
   "@todoEmptySearch": {"description": "Empty state of the to-do search."},
+  "todoEmptyTodayHint": "To-dos due today show up here",
+  "@todoEmptyTodayHint": {"description": "Second line of the empty Today view."},
+  "todoEmptyPlanned": "Nothing scheduled",
+  "@todoEmptyPlanned": {"description": "Empty state of the Planned view."},
+  "todoEmptyPlannedHint": "Give a to-do a date and it lands here, sorted by day",
+  "@todoEmptyPlannedHint": {"description": "Second line of the empty Planned view."},
+  "todoEmptyImportant": "No high-priority to-dos",
+  "@todoEmptyImportant": {"description": "Empty state of the Important view."},
+  "todoEmptyImportantHint": "Add !!! while typing, or set High priority in details",
+  "@todoEmptyImportantHint": {"description": "Second line of the empty Important view; !!! is the quick-entry mark for high priority."},
+  "todoEmptyAll": "All clear",
+  "@todoEmptyAll": {"description": "Empty state of the All view."},
+  "todoEmptyAllHint": "Every unfinished to-do shows up here",
+  "@todoEmptyAllHint": {"description": "Second line of the empty All view."},
+  "todoEmptyInbox": "Your inbox is empty",
+  "@todoEmptyInbox": {"description": "Empty state of the Inbox view."},
+  "todoEmptyInboxHint": "To-dos without a list land here",
+  "@todoEmptyInboxHint": {"description": "Second line of the empty Inbox view."},
+  "todoEmptyCompletedHint": "Finished to-dos are kept here by day",
+  "@todoEmptyCompletedHint": {"description": "Second line of the empty Completed view."},
+  "todoEmptyListHint": "Add your first to-do above",
+  "@todoEmptyListHint": {"description": "Second line of an empty list; the inline add row sits above it."},
+  "todoDueInMinutes": "In {minutes} min",
+  "@todoDueInMinutes": {"description": "Due pill on a row due within the hour; {minutes} counts down every minute.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoStepsExpand": "Show steps",
+  "@todoStepsExpand": {"description": "Screen reader label of the steps pill on a row when collapsed."},
+  "todoStepsCollapse": "Hide steps",
+  "@todoStepsCollapse": {"description": "Screen reader label of the steps pill on a row when expanded."},
+  "todoReschedule": "Reschedule",
+  "@todoReschedule": {"description": "Action that changes a to-do's due date (swipe, screen reader action)."},
+  "todoSettingsSwipeLeft": "Swipe left",
+  "@todoSettingsSwipeLeft": {"description": "Settings row: what swiping a to-do left does (mirrored in right-to-left layouts)."},
+  "todoStreakTitle": "Streak",
+  "@todoStreakTitle": {"description": "Title of the card in a repeating to-do's details showing past completions."},
+  "todoStreakSummary": "{total} done · {streak} on time in a row",
+  "@todoStreakSummary": {"description": "Summary on the streak card: {total} completions in all, {streak} most recent ones done by their due date in a row.", "placeholders": {"total": {"type": "int"}, "streak": {"type": "int"}}},
+  "todoStreakGridLabel": "Completions over the last {weeks} weeks",
+  "@todoStreakGridLabel": {"description": "Screen reader label of the streak grid; {weeks} is the number of weeks shown.", "placeholders": {"weeks": {"type": "int"}}},
+  "todoStreakRangeWeeks": "Last {weeks} weeks",
+  "@todoStreakRangeWeeks": {"description": "Footer caption under the streak heatmap showing how many recent weeks are displayed.", "placeholders": {"weeks": {"type": "int"}}},
+  "todoStreakLegendNotDone": "Not done",
+  "@todoStreakLegendNotDone": {"description": "Legend label on the streak heatmap for days with no completions."},
+  "todoStreakLegendDone": "Done",
+  "@todoStreakLegendDone": {"description": "Legend label on the streak heatmap for days with completions."},
+  "todoStreakDayCompleted": "{date} · Completed",
+  "@todoStreakDayCompleted": {"description": "Focused day caption on the streak heatmap when completed once on {date}.", "placeholders": {"date": {"type": "String"}}},
+  "todoStreakDayCompletedTimes": "{date} · Completed {count} times",
+  "@todoStreakDayCompletedTimes": {"description": "Focused day caption on the streak heatmap when completed {count} times (>1) on {date}.", "placeholders": {"date": {"type": "String"}, "count": {"type": "int"}}},
+  "todoStreakDayMissed": "{date} · Not completed",
+  "@todoStreakDayMissed": {"description": "Focused day caption on the streak heatmap when not completed on {date}.", "placeholders": {"date": {"type": "String"}}},
+  "todoStepsAllDoneComplete": "Complete this to-do too",
+  "@todoStepsAllDoneComplete": {"description": "Button under the steps once every step is ticked."},
+  "todoStepActions": "Step actions",
+  "@todoStepActions": {"description": "Tooltip of the menu button on a step row."},
+  "todoStepToTodo": "Make it a to-do",
+  "@todoStepToTodo": {"description": "Step menu item that moves the step out into its own to-do."},
+  "todoStepToTodoNotice": "Turned into a to-do",
+  "@todoStepToTodoNotice": {"description": "Notice after a step was turned into its own to-do."},
+  "todoStepReorder": "Drag to reorder the step",
+  "@todoStepReorder": {"description": "Screen reader label of a step's drag handle."},
+  "todoNoteChecklistToSteps": "Turn checklist lines into steps ({count})",
+  "@todoNoteChecklistToSteps": {"description": "Button under the note when it has '- [ ]' checklist lines; {count} is how many.", "placeholders": {"count": {"type": "int"}}},
+  "todoNoteOpenLink": "Open {host}",
+  "@todoNoteOpenLink": {"description": "Chip under the note for a link found in it; {host} is the site.", "placeholders": {"host": {"type": "String"}}},
+  "todoPostponedCount": "{count, plural, =1{Postponed once} other{Postponed {count} times}}",
+  "@todoPostponedCount": {"description": "Footer of a to-do's details: how many times its due date was pushed later.", "placeholders": {"count": {"type": "int"}}},
+  "todoSeriesDoneCount": "{count, plural, =1{Done once} other{Done {count} times}}",
+  "@todoSeriesDoneCount": {"description": "Pill on a repeating to-do in a diary's related to-dos: how many of its occurrences are done (they are folded into this row instead of listed one by one).", "placeholders": {"count": {"type": "int"}}},
+  "todoOccurrenceContext": "Completed this cycle · Next: {date}",
+  "@todoOccurrenceContext": {"description": "Context strip in the details of a completed occurrence of an active repeating to-do; {date} is the next scheduled due date.", "placeholders": {"date": {"type": "String"}}},
+  "todoOccurrenceContextEnded": "Completed occurrence of a repeating to-do",
+  "@todoOccurrenceContextEnded": {"description": "Context strip in the details of a completed occurrence when the repeating series has no upcoming due date."},
+  "todoViewNextOccurrence": "View next",
+  "@todoViewNextOccurrence": {"description": "Action in a completed occurrence's details that switches in place to the upcoming repeating to-do."},
+  "todoUncompletedRolledBackNotice": "Restored to this cycle",
+  "@todoUncompletedRolledBackNotice": {"description": "Undoable notice after uncompleting the latest occurrence of a repeating to-do and rolling the series back to that date."},
+  "todoUncompletedStandaloneNotice": "Reopened as a one-time to-do; repeating schedule unchanged",
+  "@todoUncompletedStandaloneNotice": {"description": "Undoable notice after uncompleting an older occurrence of a repeating to-do without rolling back the active series."},
+  "todoQuickAddedCount": "{count, plural, =1{1 added} other{{count} added}}",
+  "@todoQuickAddedCount": {"description": "Header of the stack of to-dos just added in the quick add sheet.", "placeholders": {"count": {"type": "int"}}},
+  "todoQuickAddedUndo": "Undo add",
+  "@todoQuickAddedUndo": {"description": "Button on a just-added to-do in the quick add sheet that deletes it again."},
+  "todoQuickSplitPrompt": "Split into {count} to-dos?",
+  "@todoQuickSplitPrompt": {"description": "Prompt in the quick add sheet when the text has several lines; {count} is the number of lines.", "placeholders": {"count": {"type": "int"}}},
+  "todoQuickSplit": "Split",
+  "@todoQuickSplit": {"description": "Button: turn each line into its own to-do."},
+  "todoQuickKeepOne": "Keep as one",
+  "@todoQuickKeepOne": {"description": "Button: join the lines into one to-do."},
+  "todoDueThisWeekend": "This weekend",
+  "@todoDueThisWeekend": {"description": "Due date quick option: the coming Saturday."},
+  "todoDueInAWeek": "In a week",
+  "@todoDueInAWeek": {"description": "Due date quick option: seven days from today."},
+  "todoPlanToday": "Plan today",
+  "@todoPlanToday": {"description": "Button on the Today overview card and title of the sheet that suggests what to do today."},
+  "todoPlanOverdue": "Overdue",
+  "@todoPlanOverdue": {"description": "Plan-today section: overdue to-dos."},
+  "todoPlanSoon": "Due soon",
+  "@todoPlanSoon": {"description": "Plan-today section: due in the next few days."},
+  "todoPlanImportant": "Important, no date",
+  "@todoPlanImportant": {"description": "Plan-today section: high priority without a due date."},
+  "todoPlanRecent": "Recently added",
+  "@todoPlanRecent": {"description": "Plan-today section: added in the last few days, no due date."},
+  "todoPlanAddToToday": "Add to today",
+  "@todoPlanAddToToday": {"description": "Plan-today row action: move this to-do to today."},
+  "todoPlanEmpty": "Nothing left to plan",
+  "@todoPlanEmpty": {"description": "Plan-today sheet when there are no suggestions left."},
+  "todoPlanPostponedHint": "Postponed {count} times — break it down or let it go?",
+  "@todoPlanPostponedHint": {"description": "Hint on a plan-today row postponed many times; {count} is at least 3.", "placeholders": {"count": {"type": "int"}}},
+  "todoPlanAddedOn": "Added {date}",
+  "@todoPlanAddedOn": {"description": "Plan-today row subtitle for a to-do without a date; {date} is a relative day like 'Yesterday'.", "placeholders": {"date": {"type": "String"}}},
+  "todoWeekPrev": "Previous week",
+  "@todoWeekPrev": {"description": "Tooltip of the week strip's back button in the Planned view."},
+  "todoWeekNext": "Next week",
+  "@todoWeekNext": {"description": "Tooltip of the week strip's forward button in the Planned view."},
+  "todoWeekDaySummary": "{date}, {count, plural, =0{nothing due} =1{1 to-do} other{{count} to-dos}}",
+  "@todoWeekDaySummary": {"description": "Screen reader label of a day in the week strip.", "placeholders": {"date": {"type": "String"}, "count": {"type": "int"}}},
+  "todoReviewWeekDone": "{count, plural, =1{1 done this week} other{{count} done this week}}",
+  "@todoReviewWeekDone": {"description": "Review card: to-dos completed since Monday.", "placeholders": {"count": {"type": "int"}}},
+  "todoReviewStreak": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
+  "@todoReviewStreak": {"description": "Review card: days in a row with at least one completed to-do.", "placeholders": {"days": {"type": "int"}}},
+  "todoReviewChartLabel": "To-dos done each day over the last 7 days",
+  "@todoReviewChartLabel": {"description": "Screen reader label of the 7-day completion bars."},
+  "exploreModuleTodos": "To-dos",
+  "@exploreModuleTodos": {"description": "Explore card name: to-do progress."},
+  "exploreModuleTodosDesc": "What's left today, done this week and your streak",
+  "@exploreModuleTodosDesc": {"description": "Explore card description in the customize page."},
+  "exploreTodosOpen": "Open to-dos",
+  "@exploreTodosOpen": {"description": "Button on the explore to-do card that switches to the To-dos tab."},
+  "todoSearchFilterOpen": "Open",
+  "@todoSearchFilterOpen": {"description": "To-do search filter: only unfinished to-dos."},
+  "todoSearchFilterHigh": "High priority",
+  "@todoSearchFilterHigh": {"description": "To-do search filter chip: only high priority."},
+  "todoSearchFilterDated": "Has date",
+  "@todoSearchFilterDated": {"description": "To-do search filter chip: only to-dos with a due date."},
+  "todoSearchFilterStatus": "Status",
+  "@todoSearchFilterStatus": {"description": "Screen reader label of the status choice in to-do search."},
+  "todoFieldTags": "Tags",
+  "@todoFieldTags": {"description": "To-do tags: detail pill, picker title, sidebar group header and search filter chip."},
+  "todoTagSearchHint": "Find or create a tag",
+  "@todoTagSearchHint": {"description": "Hint of the field at the top of the to-do tag picker."},
+  "todoTagCreate": "Create “{name}”",
+  "@todoTagCreate": {"description": "To-do tag picker row that creates the typed tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagRecent": "Recently used",
+  "@todoTagRecent": {"description": "To-do tag picker: header of the recently used tags."},
+  "todoTagsEmptyHint": "Type @tag while adding a to-do, or create one above.",
+  "@todoTagsEmptyHint": {"description": "To-do tag picker when there are no tags yet."},
+  "todoTagLimitHint": "{count, plural, =1{Up to 1 tag per to-do} other{Up to {count} tags per to-do}}",
+  "@todoTagLimitHint": {"description": "To-do tag picker when the to-do already has the maximum number of tags.", "placeholders": {"count": {"type": "int"}}},
+  "todoTagsManageTitle": "Manage tags",
+  "@todoTagsManageTitle": {"description": "Title of the to-do tag management page."},
+  "todoTagsManageEmpty": "No tags yet",
+  "@todoTagsManageEmpty": {"description": "To-do tag management page when there are no tags."},
+  "todoTagUsage": "{open} open · {total} in all",
+  "@todoTagUsage": {"description": "To-do tag management row subtitle: open and total to-dos with the tag.", "placeholders": {"open": {"type": "int"}, "total": {"type": "int"}}},
+  "todoTagRename": "Rename tag",
+  "@todoTagRename": {"description": "Menu item / dialog title: rename a to-do tag."},
+  "todoTagRenameHint": "Using an existing tag's name merges the two.",
+  "@todoTagRenameHint": {"description": "Rename dialog note: using an existing name merges the two to-do tags."},
+  "todoTagDeleteTitle": "Delete “{name}”?",
+  "@todoTagDeleteTitle": {"description": "Title of the confirm dialog for deleting a to-do tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagDeleteMessage": "{count, plural, =1{It is removed from 1 to-do. The to-do stays.} other{It is removed from {count} to-dos. The to-dos stay.}}",
+  "@todoTagDeleteMessage": {"description": "Body of the confirm dialog for deleting a to-do tag.", "placeholders": {"count": {"type": "int"}}},
+  "todoTagRenamedNotice": "Renamed to “{name}”",
+  "@todoTagRenamedNotice": {"description": "Snack bar after renaming a to-do tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagMergedNotice": "Merged into “{name}”",
+  "@todoTagMergedNotice": {"description": "Snack bar after renaming a to-do tag into an existing one.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagDeletedNotice": "Deleted “{name}”",
+  "@todoTagDeletedNotice": {"description": "Snack bar after deleting a to-do tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoBatchAddTag": "Add tag",
+  "@todoBatchAddTag": {"description": "Multi-select bar overflow item: add a tag to the selected to-dos."},
+  "todoBatchTaggedNotice": "{count, plural, =1{Added “{name}” to 1 to-do} other{Added “{name}” to {count} to-dos}}",
+  "@todoBatchTaggedNotice": {"description": "Snack bar after adding a tag to several to-dos.", "placeholders": {"count": {"type": "int"}, "name": {"type": "String"}}},
+  "todoEmptyTag": "Nothing with this tag",
+  "@todoEmptyTag": {"description": "Empty state of a to-do tag view."},
+  "todoEmptyTagHint": "To-dos you add here get this tag.",
+  "@todoEmptyTagHint": {"description": "Second line of the empty state of a to-do tag view."},
+  "todoTagsMoreLabel": "{count, plural, =1{1 more tag} other{{count} more tags}}",
+  "@todoTagsMoreLabel": {"description": "Screen reader label of the '+N' chip after the first to-do tags on a row.", "placeholders": {"count": {"type": "int"}}},
+  "todoFieldSection": "Section",
+  "@todoFieldSection": {"description": "To-do section inside a list: detail pill and picker title."},
+  "todoSectionNone": "No section",
+  "@todoSectionNone": {"description": "The 'no section' choice / label for to-dos outside any section of their list."},
+  "todoSectionAdd": "Add section",
+  "@todoSectionAdd": {"description": "Row at the end of a list view that adds a section."},
+  "todoSectionNew": "New section",
+  "@todoSectionNew": {"description": "Title of the dialog creating a section."},
+  "todoSectionRename": "Rename section",
+  "@todoSectionRename": {"description": "Section menu item and dialog title: rename the section."},
+  "todoSectionNameHint": "Section name",
+  "@todoSectionNameHint": {"description": "Hint of the section name field."},
+  "todoSectionMoveUp": "Move up",
+  "@todoSectionMoveUp": {"description": "Section menu item: move the section up."},
+  "todoSectionMoveDown": "Move down",
+  "@todoSectionMoveDown": {"description": "Section menu item: move the section down."},
+  "todoSectionDelete": "Delete section",
+  "@todoSectionDelete": {"description": "Section menu item: delete the section."},
+  "todoSectionDeleteTitle": "Delete “{name}”?",
+  "@todoSectionDeleteTitle": {"description": "Title of the confirm dialog for deleting a section.", "placeholders": {"name": {"type": "String"}}},
+  "todoSectionDeleteBody": "Its to-dos move to “No section”.",
+  "@todoSectionDeleteBody": {"description": "Body of the confirm dialog for deleting a section."},
+  "todoSectionDeleteWithTodos": "{count, plural, =1{Also delete its 1 to-do} other{Also delete its {count} to-dos}}",
+  "@todoSectionDeleteWithTodos": {"description": "Checkbox in the delete-section dialog: also delete the to-dos in it.", "placeholders": {"count": {"type": "int"}}},
+  "todoSectionDeletedNotice": "Deleted section “{name}”",
+  "@todoSectionDeletedNotice": {"description": "Snack bar after deleting a section.", "placeholders": {"name": {"type": "String"}}},
+  "todoSectionAddTo": "Add to “{name}”",
+  "@todoSectionAddTo": {"description": "Tooltip of the + button on a section header: add a to-do to it.", "placeholders": {"name": {"type": "String"}}},
+  "todoSectionActions": "Section options",
+  "@todoSectionActions": {"description": "Tooltip of the ⋯ button on a section header."},
+  "todoBatchMoveToSection": "Move to section",
+  "@todoBatchMoveToSection": {"description": "Multi-select overflow item: move the selected to-dos to a section of this list."},
+  "todoBatchSectionMoved": "{count, plural, =1{Moved 1 to-do to “{name}”} other{Moved {count} to-dos to “{name}”}}",
+  "@todoBatchSectionMoved": {"description": "Snack bar after moving several to-dos to a section.", "placeholders": {"count": {"type": "int"}, "name": {"type": "String"}}},
   "todoSortLabel": "Sort: {mode}",
   "@todoSortLabel": {"description": "Sort item in the To-dos menu; {mode} is the current sort.", "placeholders": {"mode": {"type": "String"}}},
   "todoSortManual": "Manual",
@@ -19534,12 +19744,40 @@
   "@todoSettingsHideContent": {"description": "To-do settings: reminders on the lock screen don't show the to-do text."},
   "todoSettingsHideContentSubtitle": "The lock screen only shows that there's a reminder; unlock to see what it is",
   "@todoSettingsHideContentSubtitle": {"description": "Subtitle of the hide-on-lock-screen switch."},
+  "todoSettingsDigest": "Daily digest",
+  "@todoSettingsDigest": {"description": "To-do settings: switch for the daily digest notification."},
+  "todoSettingsDigestSubtitle": "A notification each day with how many to-dos are due and how many are overdue",
+  "@todoSettingsDigestSubtitle": {"description": "Subtitle of the daily digest switch."},
+  "todoSettingsDigestTime": "Digest time",
+  "@todoSettingsDigestTime": {"description": "To-do settings: time of day the daily digest is sent."},
+  "todoDigestTitle": "{count, plural, =1{1 to-do for today} other{{count} to-dos for today}}",
+  "@todoDigestTitle": {"description": "Title of the daily digest notification: how many open to-dos are due on that day or earlier.", "placeholders": {"count": {"type": "int"}}},
+  "todoDigestOverdue": "{count} overdue",
+  "@todoDigestOverdue": {"description": "Daily digest notification body line: how many of those are overdue.", "placeholders": {"count": {"type": "int"}}},
   "todoSettingsDesktopNote": "On computers, reminders only appear while Jotsy is open. Reminders that come due while it's closed won't pop up.",
   "@todoSettingsDesktopNote": {"description": "Footer of the reminders group in to-do settings (desktop)."},
   "todoSettingsReliability": "Reminders late or missing?",
   "@todoSettingsReliability": {"description": "To-do settings: entry to tips about late or missing reminders."},
-  "todoSettingsReliabilityBody": "Some phone systems restrict apps in the background. If reminders often don't ring or arrive late, allow Jotsy to auto-start, turn off battery optimization for Jotsy, and make sure the Notifications and Alarms & reminders permissions are on in system settings.",
+  "todoSettingsReliabilityBody": "Reminders are scheduled with system alarms and do not need Jotsy to stay open in the background. On some Android phones, clearing apps or battery savers can still block wakeups—check the items above to keep reminders on time.",
   "@todoSettingsReliabilityBody": {"description": "Body of the late-or-missing reminders tips sheet."},
+  "todoSettingsBattery": "Battery optimization",
+  "@todoSettingsBattery": {"description": "To-do settings: Android row to disable battery optimization so alarms wake up reliably."},
+  "todoSettingsBatteryUnrestricted": "Unrestricted",
+  "@todoSettingsBatteryUnrestricted": {"description": "Shown when battery optimization is turned off for Jotsy."},
+  "todoSettingsBatteryRestricted": "Restricted. Tap to allow",
+  "@todoSettingsBatteryRestricted": {"description": "Shown when Android battery optimization may restrict background alarms."},
+  "todoSettingsBatterySubtitle": "Turn off battery optimization so reminders ring even when Jotsy isn't running in the background",
+  "@todoSettingsBatterySubtitle": {"description": "Subtitle explaining why turning off battery optimization helps reminders."},
+  "todoSettingsExactPermission": "Alarms & reminders",
+  "@todoSettingsExactPermission": {"description": "Reliability checklist row for exact alarm permission on Android."},
+  "todoSettingsAutoStart": "Auto-start & background settings",
+  "@todoSettingsAutoStart": {"description": "Reliability checklist row to open OEM auto-start or system app settings."},
+  "todoSettingsAutoStartSubtitle": "If your phone still blocks alarms after clearing recent apps, allow auto-start and unrestricted background usage here",
+  "@todoSettingsAutoStartSubtitle": {"description": "Subtitle for the auto-start & background settings row."},
+  "todoSettingsReliabilityReady": "Enabled",
+  "@todoSettingsReliabilityReady": {"description": "Status text in the reliability checklist when a requirement is met."},
+  "todoSettingsReliabilityAction": "Tap to set up",
+  "@todoSettingsReliabilityAction": {"description": "Status text in the reliability checklist when user action is needed."},
   "todoReminderPermissionDenied": "Notifications are off, so reminders won't appear",
   "@todoReminderPermissionDenied": {"description": "Shown when a reminder was added but the system doesn't allow notifications."},
   "todoReminderPermissionAction": "Turn on",
@@ -19602,8 +19840,6 @@
   "@todoListManageShort": {"description": "Short 'manage' button beside the lists header in the view sheet and sidebar."},
   "todoMoveOverdueToToday": "Move all to today",
   "@todoMoveOverdueToToday": {"description": "Button on the overdue group header: move all overdue to-dos to today."},
-  "todoMoveToToday": "Move to today",
-  "@todoMoveToToday": {"description": "Desktop context menu: move the to-do to today."},
   "todoMoveToList": "Move to list…",
   "@todoMoveToList": {"description": "Desktop context menu: move the to-do to another list."},
   "todoNoteTitle": "Notes",
@@ -20389,7 +20625,7 @@
   "@homeWidgetQuickActions": {
     "description": "Quick capture: the list of actions."
   },
-  "homeWidgetQuickActionsHint": "Up to 4. The first one stands out.",
+  "homeWidgetQuickActionsHint": "Up to 5. The first one stands out.",
   "@homeWidgetQuickActionsHint": {
     "description": "Quick capture: hint under the actions."
   },
@@ -20962,6 +21198,529 @@
   "homeWidgetSampleAnniversary2": "Mom's birthday",
   "@homeWidgetSampleAnniversary2": {
     "description": "Sample content in widget previews (launcher widget picker): anniversary name."
+  },
+  "homeWidgetKindGlance": "At a glance",
+  "@homeWidgetKindGlance": {
+    "description": "Widget kind name: daily bento overview."
+  },
+  "homeWidgetKindGlanceDescription": "Today's date, writing streak, to-dos, mood and memories in one bento card.",
+  "@homeWidgetKindGlanceDescription": {
+    "description": "Widget gallery: description of the at-a-glance widget."
+  },
+  "homeWidgetKindWeek": "This week",
+  "@homeWidgetKindWeek": {
+    "description": "Widget kind name: seven-day mood and word bars."
+  },
+  "homeWidgetKindWeekDescription": "Seven days at a glance: daily mood, written days and word bars.",
+  "@homeWidgetKindWeekDescription": {
+    "description": "Widget gallery: description of the this-week widget."
+  },
+  "homeWidgetKindYearPixels": "Year in pixels",
+  "@homeWidgetKindYearPixels": {
+    "description": "Widget kind name: full-year mood pixel grid."
+  },
+  "homeWidgetKindYearPixelsDescription": "Every day of the year as a colored mood pixel, or twelve mini calendars.",
+  "@homeWidgetKindYearPixelsDescription": {
+    "description": "Widget gallery: description of the year-in-pixels widget."
+  },
+  "homeWidgetKindFocus": "Focus",
+  "@homeWidgetKindFocus": {
+    "description": "Widget kind name: focus timer progress."
+  },
+  "homeWidgetKindFocusDescription": "Today's focus minutes against your daily goal, with one-tap start.",
+  "@homeWidgetKindFocusDescription": {
+    "description": "Widget gallery: description of the focus widget."
+  },
+  "homeWidgetKindNotebook": "Notebook",
+  "@homeWidgetKindNotebook": {
+    "description": "Widget kind name: pinned writable notebook."
+  },
+  "homeWidgetKindNotebookDescription": "A notebook cover on your home screen, with goal progress and a quick write button.",
+  "@homeWidgetKindNotebookDescription": {
+    "description": "Widget gallery: description of the notebook widget."
+  },
+  "homeWidgetKindTimeProgress": "Time progress",
+  "@homeWidgetKindTimeProgress": {
+    "description": "Widget kind name: day, week, month and year progress."
+  },
+  "homeWidgetKindTimeProgressDescription": "How much of today, this week, this month and this year has passed.",
+  "@homeWidgetKindTimeProgressDescription": {
+    "description": "Widget gallery: description of the time progress widget."
+  },
+  "homeWidgetLockedDetail": "Tap to unlock. Anniversaries, to-dos and stats stay visible.",
+  "@homeWidgetLockedDetail": {
+    "description": "Wide widget placeholder detail when the app lock is on."
+  },
+  "homeWidgetOpenToSetup": "Open Jotsy to set up",
+  "@homeWidgetOpenToSetup": {
+    "description": "Widget placeholder when no snapshot exists yet."
+  },
+  "homeWidgetWeekNumber": "Week {week}",
+  "@homeWidgetWeekNumber": {
+    "description": "Widget eyebrow: ISO week number of the year.",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetWordsShort": "{count, plural, =1{1 word} other{{count} words}}",
+  "@homeWidgetWordsShort": {
+    "description": "Short word count pill on widgets.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetGlanceStreakLabel": "Streak",
+  "@homeWidgetGlanceStreakLabel": {
+    "description": "At-a-glance widget: streak tile label."
+  },
+  "homeWidgetGlanceTodoLabel": "To-dos",
+  "@homeWidgetGlanceTodoLabel": {
+    "description": "At-a-glance widget: to-do tile label."
+  },
+  "homeWidgetGlanceMoodLabel": "Today's mood",
+  "@homeWidgetGlanceMoodLabel": {
+    "description": "At-a-glance widget: mood strip label."
+  },
+  "homeWidgetGlanceStreakUnit": "{count, plural, =1{day streak} other{days streak}}",
+  "@homeWidgetGlanceStreakUnit": {
+    "description": "Compact streak unit label on widgets.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetMonthMoodCount": "{count, plural, =1{1 mood logged} other{{count} moods logged}}",
+  "@homeWidgetMonthMoodCount": {
+    "description": "Mood calendar 4x4 header: how many days have a mood logged this month.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetTodosRemaining": "{count, plural, =1{1 left} other{{count} left}}",
+  "@homeWidgetTodosRemaining": {
+    "description": "To-do widget header: how many open items remain.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetTodosCompletedGroup": "Completed",
+  "@homeWidgetTodosCompletedGroup": {
+    "description": "To-do widget 4x4 section header for completed items."
+  },
+  "homeWidgetTodosOpenAll": "Open to-dos",
+  "@homeWidgetTodosOpenAll": {
+    "description": "To-do widget 4x4 button description to open the to-do tab."
+  },
+  "homeWidgetStatsBestLabel": "Best",
+  "@homeWidgetStatsBestLabel": {
+    "description": "Writing stats widget: label above the longest streak."
+  },
+  "homeWidgetStatsStreakHeading": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
+  "@homeWidgetStatsStreakHeading": {
+    "description": "Writing stats 4x4 heading for the current streak.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetStatsRecordBeat": "Best {best} days · {need} more to beat it",
+  "@homeWidgetStatsRecordBeat": {
+    "description": "Writing stats 4x4 subtitle showing longest streak and days needed to beat it.",
+    "placeholders": {
+      "best": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetStatsRecordNew": "New personal best!",
+  "@homeWidgetStatsRecordNew": {
+    "description": "Writing stats 4x4 subtitle when current streak matches or beats the record."
+  },
+  "homeWidgetStatsMonthlyGoal": "Monthly goal",
+  "@homeWidgetStatsMonthlyGoal": {
+    "description": "Writing stats widget: monthly entry goal label and studio option."
+  },
+  "homeWidgetStatsMonthlyGoalOff": "Off",
+  "@homeWidgetStatsMonthlyGoalOff": {
+    "description": "Writing stats studio option: hide the monthly goal bar."
+  },
+  "homeWidgetStatsMonthlyGoalHint": "Shown as a wavy progress bar on 4×4.",
+  "@homeWidgetStatsMonthlyGoalHint": {
+    "description": "Writing stats studio option: hint for monthly goal."
+  },
+  "homeWidgetStatsGoalProgress": "{current} / {goal} entries",
+  "@homeWidgetStatsGoalProgress": {
+    "description": "Writing stats 4x4: monthly goal fraction.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetStatsMonthShort": "Month",
+  "@homeWidgetStatsMonthShort": {
+    "description": "Writing stats 4x2 short label for entries this month."
+  },
+  "homeWidgetStatsMonthWordsShort": "Words",
+  "@homeWidgetStatsMonthWordsShort": {
+    "description": "Writing stats 4x2 short label for words this month."
+  },
+  "homeWidgetStatsYearShort": "Year",
+  "@homeWidgetStatsYearShort": {
+    "description": "Writing stats 4x2 short label for entries this year."
+  },
+  "homeWidgetStatsHalfYear": "Past 6 months",
+  "@homeWidgetStatsHalfYear": {
+    "description": "Writing stats 4x4 heatmap section title."
+  },
+  "homeWidgetStatsMonthSummary": "{entries} entries · {words} words",
+  "@homeWidgetStatsMonthSummary": {
+    "description": "Writing stats 2x2 footer summarizing entries and words this month.",
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      },
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetPhotoShape": "Shape",
+  "@homeWidgetPhotoShape": {
+    "description": "Photo memories option: outline shape."
+  },
+  "homeWidgetPhotoShapeFull": "Full",
+  "@homeWidgetPhotoShapeFull": {
+    "description": "Photo memories shape: full-bleed rounded rectangle."
+  },
+  "homeWidgetPhotoShapeClover": "Clover",
+  "@homeWidgetPhotoShapeClover": {
+    "description": "Photo memories shape: four-leaf clover."
+  },
+  "homeWidgetPhotoShapeCookie12": "12-petal",
+  "@homeWidgetPhotoShapeCookie12": {
+    "description": "Photo memories shape: 12-sided scalloped cookie."
+  },
+  "homeWidgetPhotoShapeCookie9": "9-petal",
+  "@homeWidgetPhotoShapeCookie9": {
+    "description": "Photo memories shape: 9-sided scalloped cookie."
+  },
+  "homeWidgetYearPixelsTitle": "{year} in pixels",
+  "@homeWidgetYearPixelsTitle": {
+    "description": "Year in pixels widget title.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetYearPixelsSad": "Low",
+  "@homeWidgetYearPixelsSad": {
+    "description": "Year in pixels legend: low mood end."
+  },
+  "homeWidgetYearPixelsHappy": "Great",
+  "@homeWidgetYearPixelsHappy": {
+    "description": "Year in pixels legend: great mood end."
+  },
+  "homeWidgetYearPixelsLogged": "{count, plural, =1{1 day logged} other{{count} days logged}}",
+  "@homeWidgetYearPixelsLogged": {
+    "description": "Year in pixels 4x4 footer: how many days have a mood logged.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetYearPixelsHappyShare": "Good days {percent}",
+  "@homeWidgetYearPixelsHappyShare": {
+    "description": "Year in pixels 4x4 footer: share of good and great days.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetYearPixelsShowLegend": "Color legend",
+  "@homeWidgetYearPixelsShowLegend": {
+    "description": "Year in pixels option: show the 5-color legend."
+  },
+  "homeWidgetYearPixelsShowSummary": "Year summary",
+  "@homeWidgetYearPixelsShowSummary": {
+    "description": "Year in pixels option: show the summary line on 4x4."
+  },
+  "homeWidgetFocusTitle": "Today's focus",
+  "@homeWidgetFocusTitle": {
+    "description": "Focus widget title."
+  },
+  "homeWidgetFocusStart": "Start focus",
+  "@homeWidgetFocusStart": {
+    "description": "Focus widget button: start a focus session."
+  },
+  "homeWidgetFocusStartShort": "Start",
+  "@homeWidgetFocusStartShort": {
+    "description": "Focus widget 4x1 compact start button."
+  },
+  "homeWidgetFocusMinutesUnit": "min",
+  "@homeWidgetFocusMinutesUnit": {
+    "description": "Focus widget: minutes unit label inside the ring."
+  },
+  "homeWidgetFocusMinutesShort": "{count} min",
+  "@homeWidgetFocusMinutesShort": {
+    "description": "Focus widget session duration in minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusSummary": "Focused {minutes} min today",
+  "@homeWidgetFocusSummary": {
+    "description": "Focus widget 4x1 headline.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusGoalRounds": "Goal {goal} · {rounds} rounds",
+  "@homeWidgetFocusGoalRounds": {
+    "description": "Focus widget 4x1 subtitle with daily goal and completed rounds.",
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusRounds": "{count, plural, =1{1 round} other{{count} rounds}}",
+  "@homeWidgetFocusRounds": {
+    "description": "Focus widget 4x2 badge for completed rounds today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusEmpty": "No focus sessions today",
+  "@homeWidgetFocusEmpty": {
+    "description": "Focus widget 4x2 empty session list placeholder."
+  },
+  "homeWidgetFocusDailyGoal": "Daily goal",
+  "@homeWidgetFocusDailyGoal": {
+    "description": "Focus widget option: daily focus goal in minutes."
+  },
+  "homeWidgetFocusShowSessions": "Today's sessions",
+  "@homeWidgetFocusShowSessions": {
+    "description": "Focus widget option: list today's completed focus sessions on 4x2."
+  },
+  "homeWidgetFocusUntitled": "Focus session",
+  "@homeWidgetFocusUntitled": {
+    "description": "Focus widget: label for a focus session not linked to a to-do."
+  },
+  "homeWidgetNotebookEmpty": "No writable notebooks yet",
+  "@homeWidgetNotebookEmpty": {
+    "description": "Notebook widget empty state."
+  },
+  "homeWidgetNotebookGoalDay": "Today's goal",
+  "@homeWidgetNotebookGoalDay": {
+    "description": "Notebook widget: daily writing goal label."
+  },
+  "homeWidgetNotebookGoalWeek": "Weekly goal",
+  "@homeWidgetNotebookGoalWeek": {
+    "description": "Notebook widget: weekly writing goal label."
+  },
+  "homeWidgetNotebookGoalMonth": "Monthly goal",
+  "@homeWidgetNotebookGoalMonth": {
+    "description": "Notebook widget: monthly writing goal label."
+  },
+  "homeWidgetNotebookGoalShortDay": "Today {current} / {target}",
+  "@homeWidgetNotebookGoalShortDay": {
+    "description": "Notebook widget 2x2: daily goal progress.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookGoalShortWeek": "Week {current} / {target}",
+  "@homeWidgetNotebookGoalShortWeek": {
+    "description": "Notebook widget 2x2: weekly goal progress.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookGoalShortMonth": "Month {current} / {target}",
+  "@homeWidgetNotebookGoalShortMonth": {
+    "description": "Notebook widget 2x2: monthly goal progress.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookCount": "{count, plural, =1{1 entry} other{{count} entries}}",
+  "@homeWidgetNotebookCount": {
+    "description": "Notebook widget: total entry count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookUpdated": "Updated {date}",
+  "@homeWidgetNotebookUpdated": {
+    "description": "Notebook widget 4x2: when the notebook was last updated.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetNotebookLastDate": "Last {date}",
+  "@homeWidgetNotebookLastDate": {
+    "description": "Notebook widget 2x2: last entry date when no goal is set.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetNotebookShowGoal": "Writing goal",
+  "@homeWidgetNotebookShowGoal": {
+    "description": "Notebook widget option: show writing goal progress."
+  },
+  "homeWidgetNotebookShowDesc": "Description",
+  "@homeWidgetNotebookShowDesc": {
+    "description": "Notebook widget option: show notebook description on 4x2."
+  },
+  "homeWidgetNotebookPick": "Notebook",
+  "@homeWidgetNotebookPick": {
+    "description": "Notebook widget option: which notebook to display."
+  },
+  "homeWidgetNotebookPickAuto": "First notebook",
+  "@homeWidgetNotebookPickAuto": {
+    "description": "Notebook widget option: follow the first writable notebook."
+  },
+  "homeWidgetTimePeriod": "Small size shows",
+  "@homeWidgetTimePeriod": {
+    "description": "Time progress widget option: which period to show on 2x2 and 4x1."
+  },
+  "homeWidgetTimeDay": "Today",
+  "@homeWidgetTimeDay": {
+    "description": "Time progress widget: today row label."
+  },
+  "homeWidgetTimeWeek": "Week",
+  "@homeWidgetTimeWeek": {
+    "description": "Time progress widget: this week row label."
+  },
+  "homeWidgetTimeMonth": "Month",
+  "@homeWidgetTimeMonth": {
+    "description": "Time progress widget: this month row label."
+  },
+  "homeWidgetTimeYear": "Year",
+  "@homeWidgetTimeYear": {
+    "description": "Time progress widget: this year row label."
+  },
+  "homeWidgetTimePassed": "Passed",
+  "@homeWidgetTimePassed": {
+    "description": "Time progress widget 2x2 subtitle."
+  },
+  "homeWidgetTimePassedLabel": "{period} passed",
+  "@homeWidgetTimePassedLabel": {
+    "description": "Time progress widget 4x1 title.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetTimeDaysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@homeWidgetTimeDaysLeft": {
+    "description": "Time progress widget: remaining days in the period.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetTimeHoursLeft": "{count, plural, =1{1 hour left} other{{count} hours left}}",
+  "@homeWidgetTimeHoursLeft": {
+    "description": "Time progress widget: remaining hours in today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetGlanceShowStreak": "Writing streak",
+  "@homeWidgetGlanceShowStreak": {
+    "description": "At-a-glance widget option: show writing streak tile."
+  },
+  "homeWidgetGlanceShowAnniversary": "Next anniversary",
+  "@homeWidgetGlanceShowAnniversary": {
+    "description": "At-a-glance widget option: show next anniversary on 4x4."
+  },
+  "homeWidgetGlanceShowOnThisDay": "On this day",
+  "@homeWidgetGlanceShowOnThisDay": {
+    "description": "At-a-glance widget option: show on-this-day memory on 4x4."
+  },
+  "homeWidgetWeekShowWords": "Word bars",
+  "@homeWidgetWeekShowWords": {
+    "description": "This-week widget option: show vertical word count bars on 4x2."
+  },
+  "homeWidgetYearsAgoShort": "{years}y ago",
+  "@homeWidgetYearsAgoShort": {
+    "description": "On-this-day 2x2 compact pill: N years ago.",
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetSampleNotebookName": "Travel notes",
+  "@homeWidgetSampleNotebookName": {
+    "description": "Sample content in widget previews: notebook name."
+  },
+  "homeWidgetSampleNotebookDesc": "Cities visited, food tasted, people met along the way.",
+  "@homeWidgetSampleNotebookDesc": {
+    "description": "Sample content in widget previews: notebook description."
+  },
+  "homeWidgetSampleFocus1": "Weekly report",
+  "@homeWidgetSampleFocus1": {
+    "description": "Sample content in widget previews: focus session title."
+  },
+  "homeWidgetSampleFocus2": "Reading",
+  "@homeWidgetSampleFocus2": {
+    "description": "Sample content in widget previews: focus session title."
   },
   "mindMapRootPlaceholder": "Central topic",
   "@mindMapRootPlaceholder": {
@@ -22321,5 +23080,535 @@
   "settingsDefaultMediaThumbnailSubtitle": "Newly added images and videos use compact thumbnail size by default",
   "@settingsDefaultMediaThumbnailSubtitle": {
     "description": "Subtitle of the \"Insert images & videos as thumbnails\" switch."
-  }
+  },
+  "aiTaskTodos": "To-do breakdown & organizing",
+  "@aiTaskTodos": {"description": "Model routing: name of the to-do task (break a to-do into steps, organize text into to-dos)."},
+  "aiModuleTodos": "To-do helper",
+  "@aiModuleTodos": {"description": "AI settings: switch for the to-do helper module."},
+  "aiModuleTodosSubtitle": "Break a to-do into steps, and turn a paragraph into several to-dos",
+  "@aiModuleTodosSubtitle": {"description": "AI settings: subtitle of the to-do helper module switch."},
+  "aiPromptTodoSystem": "This task is helping the user plan their to-dos: rely only on what they give you, do not invent details, and keep it short and directly actionable.",
+  "@aiPromptTodoSystem": {"description": "AI prompt (sent to the model): task line of the system prompt for the to-do helper."},
+  "aiPromptTodoStepsInstruction": "Break the to-do below into 3 to 8 concrete, actionable steps in the order they should be done. Write one step per line with no numbering, bullets or explanations, each at most 12 words; do not repeat existing steps. Output only the steps.",
+  "@aiPromptTodoStepsInstruction": {"description": "AI prompt (sent to the model): asks to break a to-do into steps, one per line."},
+  "aiPromptTodoFieldTitle": "To-do",
+  "@aiPromptTodoFieldTitle": {"description": "AI prompt (sent to the model): label before the to-do title."},
+  "aiPromptTodoFieldNote": "Note",
+  "@aiPromptTodoFieldNote": {"description": "AI prompt (sent to the model): label before the to-do note."},
+  "aiPromptTodoExistingSteps": "Existing steps:\n{steps}",
+  "@aiPromptTodoExistingSteps": {"description": "AI prompt (sent to the model): the steps the to-do already has, one per line.", "placeholders": {"steps": {"type": "String"}}},
+  "aiPromptTodoOrganizeInstruction": "Turn the text below into separate to-dos, one concrete thing each, in the original order. Write each to-do as one JSON object per line (JSON Lines); do not wrap them in an array or a code block, and output nothing else. Fields: title is a short to-do title without the date, time or list name; date is the due date as YYYY-MM-DD, working out phrases like \"tomorrow\" or \"next Wednesday\" from today, omitted if not mentioned; time is the due time as HH:mm (24-hour), only when there is a date; priority is an integer from 0 to 3 (3 is the most important), only when the text says how urgent it is; list must be one of the user's lists copied exactly, omitted if none fits; tags are 0 to 3 short tags, preferring the user's existing to-do tags. Each line looks like:",
+  "@aiPromptTodoOrganizeInstruction": {"description": "AI prompt (sent to the model): asks to turn a paragraph into to-dos as JSON Lines; the line format follows it."},
+  "aiPromptTodoToday": "Today is {date}.",
+  "@aiPromptTodoToday": {"description": "AI prompt (sent to the model): today's date, to resolve relative dates.", "placeholders": {"date": {"type": "String"}}},
+  "aiPromptTodoLists": "The user's lists: {names}",
+  "@aiPromptTodoLists": {"description": "AI prompt (sent to the model): the names of the user's to-do lists.", "placeholders": {"names": {"type": "String"}}},
+  "aiPromptTodoTags": "The user's existing to-do tags: {names}",
+  "@aiPromptTodoTags": {"description": "AI prompt (sent to the model): the user's existing to-do tags (not diary tags).", "placeholders": {"names": {"type": "String"}}},
+  "todoAiBreakdown": "AI breakdown",
+  "@todoAiBreakdown": {"description": "To-do details: button on the steps card that asks AI to break the to-do into steps."},
+  "todoAiOrganize": "Organize into to-dos with AI",
+  "@todoAiOrganize": {"description": "Quick add: tooltip of the button that asks AI to turn the typed text into several to-dos."},
+  "todoAiStepsTitle": "Suggested steps",
+  "@todoAiStepsTitle": {"description": "To-do details: heading of the AI step suggestions."},
+  "todoAiOrganizeTitle": "Suggested to-dos",
+  "@todoAiOrganizeTitle": {"description": "Quick add: heading of the to-dos organized by AI."},
+  "todoAiGenerating": "Generating…",
+  "@todoAiGenerating": {"description": "To-do AI suggestions: shown while the model is still writing."},
+  "todoAiDiscard": "Discard",
+  "@todoAiDiscard": {"description": "To-do AI suggestions: button that throws the suggestions away."},
+  "todoAiUseSteps": "{count, plural, =1{Add 1 step} other{Add {count} steps}}",
+  "@todoAiUseSteps": {"description": "To-do details: button that adds the ticked AI steps to the to-do.", "placeholders": {"count": {"type": "int"}}},
+  "todoAiAddTodos": "{count, plural, =1{Add 1 to-do} other{Add {count} to-dos}}",
+  "@todoAiAddTodos": {"description": "Quick add: button that creates the ticked AI to-dos at once.", "placeholders": {"count": {"type": "int"}}},
+  "todoAiNothing": "Nothing usable came back. Try rewording it.",
+  "@todoAiNothing": {"description": "To-do AI suggestions: the model finished without anything usable."},
+  "todoAiKeep": "Keep “{title}”",
+  "@todoAiKeep": {"description": "To-do AI suggestions: screen reader label of the checkbox that keeps one suggestion.", "placeholders": {"title": {"type": "String"}}},
+  "todoFocusTitle": "Focus",
+  "@todoFocusTitle": {"description": "Focus timer page title."},
+  "todoFocusAction": "Start focus",
+  "@todoFocusAction": {"description": "Menu item / shortcut that starts a focus session for this to-do."},
+  "todoFocusPhaseFocus": "Focus · round {round} of {total}",
+  "@todoFocusPhaseFocus": {"description": "Focus page: label above the ring while focusing, with the round in the cycle.", "placeholders": {"round": {"type": "int"}, "total": {"type": "int"}}},
+  "todoFocusPhaseShortBreak": "Short break",
+  "@todoFocusPhaseShortBreak": {"description": "Focus page: label while on a short break."},
+  "todoFocusPhaseLongBreak": "Long break",
+  "@todoFocusPhaseLongBreak": {"description": "Focus page: label while on a long break."},
+  "todoFocusPaused": "Paused",
+  "@todoFocusPaused": {"description": "Focus page: shown under the time while paused."},
+  "todoFocusPause": "Pause",
+  "@todoFocusPause": {"description": "Focus page: pause button."},
+  "todoFocusResume": "Resume",
+  "@todoFocusResume": {"description": "Focus page: resume button."},
+  "todoFocusExtend": "Add 5 minutes",
+  "@todoFocusExtend": {"description": "Focus page: button that adds five minutes."},
+  "todoFocusStop": "End",
+  "@todoFocusStop": {"description": "Focus page: button that ends the session early (what was focused is kept)."},
+  "todoFocusSkipBreak": "Skip break",
+  "@todoFocusSkipBreak": {"description": "Focus page: button that skips the break."},
+  "todoFocusDoneTitle": "Focus done",
+  "@todoFocusDoneTitle": {"description": "Focus page: heading when a focus session has run out."},
+  "todoFocusDoneBody": "{count, plural, =1{Focused for 1 minute} other{Focused for {count} minutes}}",
+  "@todoFocusDoneBody": {"description": "Focus page: how long the finished session was.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusStartBreak": "{count, plural, =1{Take a 1-minute break} other{Take a {count}-minute break}}",
+  "@todoFocusStartBreak": {"description": "Focus page: button that starts the break of this many minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusAgain": "Another round",
+  "@todoFocusAgain": {"description": "Focus page: button that starts another focus round right away."},
+  "todoFocusCompleteTodo": "Complete this to-do",
+  "@todoFocusCompleteTodo": {"description": "Focus page: button that completes the to-do that was focused on."},
+  "todoFocusBreakDoneTitle": "Break's over",
+  "@todoFocusBreakDoneTitle": {"description": "Focus page: heading when a break has run out."},
+  "todoFocusStart": "{count, plural, =1{Focus for 1 minute} other{Focus for {count} minutes}}",
+  "@todoFocusStart": {"description": "Focus page: button that starts focusing for this many minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusStoppedNotice": "{count, plural, =1{Kept 1 minute of focus} other{Kept {count} minutes of focus}}",
+  "@todoFocusStoppedNotice": {"description": "Snack bar after ending a focus session early, with the minutes kept.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusHoursMinutes": "{hours} h {minutes} min",
+  "@todoFocusHoursMinutes": {"description": "A focus duration with hours and minutes.", "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
+  "todoFocusMinutes": "{count} min",
+  "@todoFocusMinutes": {"description": "A focus duration under an hour.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusTotal": "Focused {duration} in total",
+  "@todoFocusTotal": {"description": "To-do details: how long has been spent focusing on it in total.", "placeholders": {"duration": {"type": "String"}}},
+  "todoReviewFocusWeek": "{duration} of focus this week",
+  "@todoReviewFocusWeek": {"description": "Completed view / explore card: focus time this week.", "placeholders": {"duration": {"type": "String"}}},
+  "todoFocusBannerRunning": "Focusing · {time}",
+  "@todoFocusBannerRunning": {"description": "To-dos page: pill shown while focusing, with the time left.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusBannerBreak": "On a break · {time}",
+  "@todoFocusBannerBreak": {"description": "To-dos page: pill shown during a break, with the time left.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusBannerPaused": "Focus paused",
+  "@todoFocusBannerPaused": {"description": "To-dos page: pill shown while the focus timer is paused."},
+  "todoFocusBannerEnded": "Time's up — tap to continue",
+  "@todoFocusBannerEnded": {"description": "To-dos page: pill shown when a focus or break has run out."},
+  "todoFocusChannelName": "Focus timer",
+  "@todoFocusChannelName": {"description": "Notification channel for the focus timer (Android system settings)."},
+  "todoFocusChannelDescription": "Countdown and end alerts for focus and breaks",
+  "@todoFocusChannelDescription": {"description": "Description of the focus timer notification channel."},
+  "todoFocusRunningTitle": "Focusing · {title}",
+  "@todoFocusRunningTitle": {"description": "Countdown notification title while focusing on a to-do.", "placeholders": {"title": {"type": "String"}}},
+  "todoFocusRunningUntitled": "Focusing",
+  "@todoFocusRunningUntitled": {"description": "Countdown notification title while focusing without a to-do."},
+  "todoFocusBreakRunningTitle": "On a break",
+  "@todoFocusBreakRunningTitle": {"description": "Countdown notification title during a break."},
+  "todoFocusEndTitle": "Focus done",
+  "@todoFocusEndTitle": {"description": "Notification when a focus session has run out."},
+  "todoFocusEndBody": "{count, plural, =1{1 minute of focus — time for a break} other{{count} minutes of focus — time for a break}}",
+  "@todoFocusEndBody": {"description": "Body of the focus-done notification.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusBreakEndTitle": "Break's over",
+  "@todoFocusBreakEndTitle": {"description": "Notification when a break has run out."},
+  "todoFocusBreakEndBody": "Start the next round when you're ready",
+  "@todoFocusBreakEndBody": {"description": "Body of the break-over notification."},
+  "todoSettingsFocusGroup": "Focus timer",
+  "@todoSettingsFocusGroup": {"description": "To-do settings: group heading for the focus timer."},
+  "todoSettingsFocusLength": "Focus length (minutes)",
+  "@todoSettingsFocusLength": {"description": "To-do settings: focus length, in minutes."},
+  "todoSettingsShortBreak": "Short break (minutes)",
+  "@todoSettingsShortBreak": {"description": "To-do settings: short break length, in minutes."},
+  "todoSettingsLongBreak": "Long break (minutes)",
+  "@todoSettingsLongBreak": {"description": "To-do settings: long break length, in minutes."},
+  "todoSettingsLongBreakEvery": "Long break after every … rounds",
+  "@todoSettingsLongBreakEvery": {"description": "To-do settings: how many focus rounds before a long break."},
+  "settingsFeaturesTodoFocus": "Focus timer",
+  "@settingsFeaturesTodoFocus": {"description": "Feature management: switch for the focus timer, nested under To-dos."},
+  "settingsFeaturesTodoFocusSubtitle": "Pomodoro-style focus and breaks, with time kept per to-do",
+  "@settingsFeaturesTodoFocusSubtitle": {"description": "Feature management: subtitle of the focus timer switch."},
+  "todoFocusRounds": "{count, plural, =1{1 round} other{{count} rounds}}",
+  "@todoFocusRounds": {"description": "To-do settings: a number of focus rounds (long break interval).", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusEndsAt": "Ends at {time}",
+  "@todoFocusEndsAt": {"description": "Focus page: estimated wall-clock finish time shown inside the dial.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusTodayTotal": "Today · {duration}",
+  "@todoFocusTodayTotal": {"description": "Focus page: total focus time logged today.", "placeholders": {"duration": {"type": "String"}}},
+  "todoFocusReadyHint": "Ready to focus",
+  "@todoFocusReadyHint": {"description": "Focus page idle state: quiet eyebrow label above the preview duration."},
+  "todoFocusFreeSession": "Free focus",
+  "@todoFocusFreeSession": {"description": "Focus page idle state: label when focusing without a linked to-do."},
+  "todoFocusPickTodo": "Choose a to-do",
+  "@todoFocusPickTodo": {"description": "Focus page idle state: action and sheet title to pick a to-do to focus on."},
+  "todoFocusNoOpenTodos": "No open to-dos yet",
+  "@todoFocusNoOpenTodos": {"description": "Focus page to-do picker: empty message when there are no unfinished to-dos."},
+  "todoFocusRhythm": "Focus rhythm",
+  "@todoFocusRhythm": {"description": "Focus page: tooltip and bottom sheet title for focus/break duration settings."},
+  "todoFocusZenEnter": "Minimal view",
+  "@todoFocusZenEnter": {"description": "Focus page: tooltip to hide extra details and keep only the timer."},
+  "todoFocusZenExit": "Show details",
+  "@todoFocusZenExit": {"description": "Focus page: tooltip to exit minimal view and show task details."},
+  "todoFocusRhythmSummary": "{focus}m focus · {shortBreak}m break · long break every {every}",
+  "@todoFocusRhythmSummary": {"description": "Focus page idle state: one-line summary of the configured Pomodoro rhythm.", "placeholders": {"focus": {"type": "int"}, "shortBreak": {"type": "int"}, "every": {"type": "int"}}},
+  "todoFocusExtendShort": "+5m",
+  "@todoFocusExtendShort": {"description": "Focus page: compact label on the quick +5 minutes button."},
+  "todoFocusKeyboardHint": "Space pause/resume · + add 5 min · Esc back",
+  "@todoFocusKeyboardHint": {"description": "Focus page on desktop: subtle keyboard shortcut hint."},
+  "todoFocusOpenTodoDetails": "Open to-do details",
+  "@todoFocusOpenTodoDetails": {"description": "Focus page task card: tooltip for opening the linked to-do's detail sheet."},
+  "todoFocusCustomize": "Customize focus",
+  "@todoFocusCustomize": {"description": "Focus page: tooltip and sheet title for customizing focus appearance and rhythm."},
+  "todoFocusReset": "Reset",
+  "@todoFocusReset": {"description": "Focus customize sheet: button to reset all focus settings to defaults."},
+  "todoFocusResetConfirm": "Tap again to reset",
+  "@todoFocusResetConfirm": {"description": "Focus customize sheet: confirmation state label on the reset button."},
+  "todoFocusResetDone": "Reset to default appearance and rhythm",
+  "@todoFocusResetDone": {"description": "Focus page: snack bar after resetting focus settings."},
+  "todoFocusLinkTodoTitle": "Link to-do",
+  "@todoFocusLinkTodoTitle": {"description": "Focus page: sheet title for picking a linked to-do."},
+  "todoFocusZenNeedRunning": "Start focusing to enter minimal view",
+  "@todoFocusZenNeedRunning": {"description": "Focus page: snack bar shown when tapping minimal view while idle or ended."},
+  "todoFocusPhaseShortBreakMin": "Short break · {minutes} min",
+  "@todoFocusPhaseShortBreakMin": {"description": "Focus page: phase pill label during a short break with duration.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusPhaseLongBreakMin": "Long break · {minutes} min",
+  "@todoFocusPhaseLongBreakMin": {"description": "Focus page: phase pill label during a long break with duration.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusRoundCompleted": "Round {round} complete",
+  "@todoFocusRoundCompleted": {"description": "Focus page: phase pill label when a focus round completes.", "placeholders": {"round": {"type": "int"}}},
+  "todoFocusDurationLabel": "Focus length",
+  "@todoFocusDurationLabel": {"description": "Focus dial: eyebrow label in idle state."},
+  "todoFocusInProgress": "Focusing",
+  "@todoFocusInProgress": {"description": "Focus dial: eyebrow label during focus when percentage is hidden."},
+  "todoFocusPercentDone": "{percent}% done",
+  "@todoFocusPercentDone": {"description": "Focus dial: eyebrow label showing elapsed percentage.", "placeholders": {"percent": {"type": "int"}}},
+  "todoFocusShortBreakRunning": "On break",
+  "@todoFocusShortBreakRunning": {"description": "Focus dial: eyebrow label during a short break."},
+  "todoFocusLongBreakRunning": "Long break",
+  "@todoFocusLongBreakRunning": {"description": "Focus dial: eyebrow label during a long break."},
+  "todoFocusBreathInhale": "Breathe in",
+  "@todoFocusBreathInhale": {"description": "Focus dial: breathing guide inhale cue during breaks."},
+  "todoFocusBreathExhale": "Breathe out",
+  "@todoFocusBreathExhale": {"description": "Focus dial: breathing guide exhale cue during breaks."},
+  "todoFocusStartNowEndsAt": "Start now, ends at {time}",
+  "@todoFocusStartNowEndsAt": {"description": "Focus dial: idle subtitle showing estimated finish time.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusEndsAtCompact": "Ends at {time}",
+  "@todoFocusEndsAtCompact": {"description": "Focus dial: running subtitle showing estimated finish time.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusElapsedMinutes": "Focused {count} min",
+  "@todoFocusElapsedMinutes": {"description": "Focus dial: paused subtitle showing elapsed focus minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusCountupTotal": "{minutes} min total",
+  "@todoFocusCountupTotal": {"description": "Focus dial: count-up subtitle showing planned total minutes.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusCountupTotalEndsAt": "{minutes} min total · ends at {time}",
+  "@todoFocusCountupTotalEndsAt": {"description": "Focus dial: count-up subtitle showing total minutes and end time.", "placeholders": {"minutes": {"type": "int"}, "time": {"type": "String"}}},
+  "todoFocusBreakTipWalk": "Stand up and look into the distance",
+  "@todoFocusBreakTipWalk": {"description": "Focus dial: rotating break reminder tip 1."},
+  "todoFocusBreakTipWater": "Drink some water and stretch your shoulders",
+  "@todoFocusBreakTipWater": {"description": "Focus dial: rotating break reminder tip 2."},
+  "todoFocusBreakTipEyes": "Close your eyes and rest a moment",
+  "@todoFocusBreakTipEyes": {"description": "Focus dial: rotating break reminder tip 3."},
+  "todoFocusMinuteUnit": "m",
+  "@todoFocusMinuteUnit": {"description": "Focus dial: compact minute unit shown next to digits when seconds are hidden."},
+  "todoFocusHourUnit": "h",
+  "@todoFocusHourUnit": {"description": "Focus today card: compact hour unit shown next to big numbers."},
+  "todoFocusMinutesUnit": "min",
+  "@todoFocusMinutesUnit": {"description": "Focus today card: compact minutes unit shown next to big numbers when under an hour."},
+  "todoFocusHoursOnly": "{hours, plural, =1{1 hr} other{{hours} hr}}",
+  "@todoFocusHoursOnly": {"description": "Focus duration formatted as whole hours without trailing zero minutes.", "placeholders": {"hours": {"type": "int"}}},
+  "todoFocusDragHint": "Drag along the dial in 5-min steps",
+  "@todoFocusDragHint": {"description": "Focus page idle state: hint below preset duration chips."},
+  "todoFocusDragHintCustom": "Custom {minutes} min · drag dial to adjust",
+  "@todoFocusDragHintCustom": {"description": "Focus page idle state: hint shown when duration is not one of the quick presets.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusStartAction": "Start focus",
+  "@todoFocusStartAction": {"description": "Focus page: primary start button label in idle state."},
+  "todoFocusHoldToStopLabel": "Stop (hold)",
+  "@todoFocusHoldToStopLabel": {"description": "Focus page: accessible label for stop button when hold-to-stop is on."},
+  "todoFocusHoldToStopHint": "Hold to end this session",
+  "@todoFocusHoldToStopHint": {"description": "Focus page: snack bar shown when tapping stop briefly while hold-to-stop is enabled."},
+  "todoFocusSkipShort": "Skip",
+  "@todoFocusSkipShort": {"description": "Focus page: compact label on the skip break side button."},
+  "todoFocusExtendFloat": "+5 min",
+  "@todoFocusExtendFloat": {"description": "Focus page: floating tag animated above the +5 button."},
+  "todoFocusMaxDurationNotice": "Maximum focus length is {hours} hours",
+  "@todoFocusMaxDurationNotice": {"description": "Focus page: snack bar when attempting to extend beyond maximum duration.", "placeholders": {"hours": {"type": "int"}}},
+  "todoFocusTooShortNotice": "Under 1 minute — not logged",
+  "@todoFocusTooShortNotice": {"description": "Focus page: snack bar when ending a focus session under 60 seconds."},
+  "todoFocusBreakSkipped": "Break skipped",
+  "@todoFocusBreakSkipped": {"description": "Focus page: snack bar after skipping a break."},
+  "todoFocusNoTodoTitle": "No linked to-do",
+  "@todoFocusNoTodoTitle": {"description": "Focus page: card title when no to-do is selected in idle state."},
+  "todoFocusNoTodoSubtitle": "Timer only, not logged to a to-do",
+  "@todoFocusNoTodoSubtitle": {"description": "Focus page: subtitle when no to-do is selected."},
+  "todoFocusRunNoTodoTitle": "No linked to-do",
+  "@todoFocusRunNoTodoTitle": {"description": "Focus page: running task card title when focusing without a to-do."},
+  "todoFocusRunNoTodoSubtitle": "Tap to pick one and log this session to it",
+  "@todoFocusRunNoTodoSubtitle": {"description": "Focus page: running task card subtitle when focusing without a to-do."},
+  "todoFocusCycleCardTitle": "{every} rounds per set · Round {round}",
+  "@todoFocusCycleCardTitle": {"description": "Focus page idle rhythm card title.", "placeholders": {"every": {"type": "int"}, "round": {"type": "int"}}},
+  "todoFocusCycleCardMeta": "Focus {focus} · Short {shortBreak} · Long {longBreak} min",
+  "@todoFocusCycleCardMeta": {"description": "Focus page idle rhythm card subtitle.", "placeholders": {"focus": {"type": "int"}, "shortBreak": {"type": "int"}, "longBreak": {"type": "int"}}},
+  "todoFocusTodayHeading": "Focused today",
+  "@todoFocusTodayHeading": {"description": "Focus page idle today timeline card heading."},
+  "todoFocusSessionsCount": "{count, plural, =1{1 session} other{{count} sessions}}",
+  "@todoFocusSessionsCount": {"description": "Focus page: count of focus sessions logged today.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusStepsAllDone": "All steps completed",
+  "@todoFocusStepsAllDone": {"description": "Focus page: snack bar when the last step in the task card is checked off."},
+  "todoFocusEndedBreakTitle": "Refreshed",
+  "@todoFocusEndedBreakTitle": {"description": "Focus page: heading when a break finishes."},
+  "todoFocusEndedFocusSub": "{duration} · Round {round} / {total}",
+  "@todoFocusEndedFocusSub": {"description": "Focus page: subtitle under completed focus heading.", "placeholders": {"duration": {"type": "String"}, "round": {"type": "int"}, "total": {"type": "int"}}},
+  "todoFocusEndedBreakSub": "Up next: Round {round} / {total} · {minutes} min",
+  "@todoFocusEndedBreakSub": {"description": "Focus page: subtitle under completed break heading.", "placeholders": {"round": {"type": "int"}, "total": {"type": "int"}, "minutes": {"type": "int"}}},
+  "todoFocusSummaryTodo": "To-do",
+  "@todoFocusSummaryTodo": {"description": "Focus ended summary row label for the linked to-do."},
+  "todoFocusSummaryToday": "Today",
+  "@todoFocusSummaryToday": {"description": "Focus ended summary row label for today total."},
+  "todoFocusSummaryCycle": "This set",
+  "@todoFocusSummaryCycle": {"description": "Focus ended summary row label for current round journey."},
+  "todoFocusStartLongBreak": "Long break {count} min",
+  "@todoFocusStartLongBreak": {"description": "Focus page: button to start a long break of this many minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusTodoCompleted": "To-do completed",
+  "@todoFocusTodoCompleted": {"description": "Focus ended panel: disabled label after completing the linked to-do."},
+  "todoFocusAutoStartCancel": "Auto-starting in {seconds}s · Cancel",
+  "@todoFocusAutoStartCancel": {"description": "Focus ended panel: cancel button for 5-second auto-advance countdown.", "placeholders": {"seconds": {"type": "int"}}},
+  "todoFocusTabLook": "Look",
+  "@todoFocusTabLook": {"description": "Focus customize sheet tab: appearance."},
+  "todoFocusTabDigits": "Digits",
+  "@todoFocusTabDigits": {"description": "Focus customize sheet tab: typography and digits."},
+  "todoFocusTabMotion": "Motion",
+  "@todoFocusTabMotion": {"description": "Focus customize sheet tab: motion."},
+  "todoFocusTabSound": "Sound",
+  "@todoFocusTabSound": {"description": "Focus customize sheet tab: sound."},
+  "todoFocusTabRhythm": "Rhythm",
+  "@todoFocusTabRhythm": {"description": "Focus customize sheet tab: pomodoro rhythm and flow."},
+  "todoFocusSecPresets": "Presets",
+  "@todoFocusSecPresets": {"description": "Focus customize sheet section: theme presets."},
+  "todoFocusSecDial": "Dial",
+  "@todoFocusSecDial": {"description": "Focus customize sheet section: dial style."},
+  "todoFocusSecShape": "Shape",
+  "@todoFocusSecShape": {"description": "Focus customize sheet section: container shapes."},
+  "todoFocusSecColor": "Color",
+  "@todoFocusSecColor": {"description": "Focus customize sheet section: color seed."},
+  "todoFocusSecBackdrop": "Backdrop",
+  "@todoFocusSecBackdrop": {"description": "Focus customize sheet section: ambient shapes and zen backdrop."},
+  "todoFocusSecTypography": "Typography",
+  "@todoFocusSecTypography": {"description": "Focus customize sheet section: digit weight, width, and scale."},
+  "todoFocusSecCountMode": "Counting",
+  "@todoFocusSecCountMode": {"description": "Focus customize sheet section: countdown vs count-up."},
+  "todoFocusSecDigitAnim": "Digit transition",
+  "@todoFocusSecDigitAnim": {"description": "Focus customize sheet section: digit transition animation."},
+  "todoFocusSecDisplay": "Display",
+  "@todoFocusSecDisplay": {"description": "Focus customize sheet section: visibility toggles."},
+  "todoFocusSecMotionStyle": "Motion style",
+  "@todoFocusSecMotionStyle": {"description": "Focus customize sheet section: expressive vs standard motion."},
+  "todoFocusSecMotionDetails": "Details",
+  "@todoFocusSecMotionDetails": {"description": "Focus customize sheet section: motion detail toggles."},
+  "todoFocusSecAmbience": "Ambience",
+  "@todoFocusSecAmbience": {"description": "Focus customize sheet section: ambient sound."},
+  "todoFocusSecSoundPrompts": "Cues",
+  "@todoFocusSecSoundPrompts": {"description": "Focus customize sheet section: chime and tick toggles."},
+  "todoFocusSecDurations": "Durations",
+  "@todoFocusSecDurations": {"description": "Focus customize sheet section: focus and break lengths."},
+  "todoFocusSecFlow": "Flow",
+  "@todoFocusSecFlow": {"description": "Focus customize sheet section: automation and behavior toggles."},
+  "todoFocusPresetPetal": "Petal",
+  "@todoFocusPresetPetal": {"description": "Focus theme preset name: Petal."},
+  "todoFocusPresetPetalSub": "Wave · Default",
+  "@todoFocusPresetPetalSub": {"description": "Focus theme preset subtitle for Petal."},
+  "todoFocusPresetTide": "Tide",
+  "@todoFocusPresetTide": {"description": "Focus theme preset name: Tide."},
+  "todoFocusPresetWatch": "Watch",
+  "@todoFocusPresetWatch": {"description": "Focus theme preset name: Watch."},
+  "todoFocusPresetTomato": "Tomato",
+  "@todoFocusPresetTomato": {"description": "Focus theme preset name: Tomato."},
+  "todoFocusPresetGrove": "Grove",
+  "@todoFocusPresetGrove": {"description": "Focus theme preset name: Grove."},
+  "todoFocusPresetBlank": "Blank",
+  "@todoFocusPresetBlank": {"description": "Focus theme preset name: Blank."},
+  "todoFocusDialWave": "Wave",
+  "@todoFocusDialWave": {"description": "Focus dial style name: Wave."},
+  "todoFocusDialLiquid": "Liquid",
+  "@todoFocusDialLiquid": {"description": "Focus dial style name: Liquid."},
+  "todoFocusDialTicks": "Ticks",
+  "@todoFocusDialTicks": {"description": "Focus dial style name: Ticks."},
+  "todoFocusDialSector": "Sector",
+  "@todoFocusDialSector": {"description": "Focus dial style name: Sector."},
+  "todoFocusDialBeads": "Beads",
+  "@todoFocusDialBeads": {"description": "Focus dial style name: Minute beads."},
+  "todoFocusDialMinimal": "Minimal",
+  "@todoFocusDialMinimal": {"description": "Focus dial style name: Minimal."},
+  "todoFocusStateFocus": "Focus",
+  "@todoFocusStateFocus": {"description": "Focus shape target tab: focusing."},
+  "todoFocusStateBreak": "Break",
+  "@todoFocusStateBreak": {"description": "Focus shape target tab: break."},
+  "todoFocusStatePause": "Paused",
+  "@todoFocusStatePause": {"description": "Focus shape target tab: paused."},
+  "todoFocusStateDone": "Done",
+  "@todoFocusStateDone": {"description": "Focus shape target tab: completed."},
+  "todoFocusShapeCircle": "Circle",
+  "@todoFocusShapeCircle": {"description": "Focus container shape name: Circle."},
+  "todoFocusShapeSquircle": "Squircle",
+  "@todoFocusShapeSquircle": {"description": "Focus container shape name: Squircle."},
+  "todoFocusShapeCookie4": "4-sided cookie",
+  "@todoFocusShapeCookie4": {"description": "Focus container shape name: 4-sided cookie."},
+  "todoFocusShapeCookie6": "6-sided cookie",
+  "@todoFocusShapeCookie6": {"description": "Focus container shape name: 6-sided cookie."},
+  "todoFocusShapeCookie9": "9-sided cookie",
+  "@todoFocusShapeCookie9": {"description": "Focus container shape name: 9-sided cookie."},
+  "todoFocusShapeCookie12": "12-sided cookie",
+  "@todoFocusShapeCookie12": {"description": "Focus container shape name: 12-sided cookie."},
+  "todoFocusShapeClover4": "4-leaf clover",
+  "@todoFocusShapeClover4": {"description": "Focus container shape name: 4-leaf clover."},
+  "todoFocusShapeClover8": "8-leaf clover",
+  "@todoFocusShapeClover8": {"description": "Focus container shape name: 8-leaf clover."},
+  "todoFocusShapeFlower": "Flower",
+  "@todoFocusShapeFlower": {"description": "Focus container shape name: Flower."},
+  "todoFocusShapePuffy": "Puffy",
+  "@todoFocusShapePuffy": {"description": "Focus container shape name: Puffy."},
+  "todoFocusShapeSunny": "Sunny",
+  "@todoFocusShapeSunny": {"description": "Focus container shape name: Sunny."},
+  "todoFocusShapeVerySunny": "Radiant",
+  "@todoFocusShapeVerySunny": {"description": "Focus container shape name: Very sunny."},
+  "todoFocusShapeSoftBurst": "Soft burst",
+  "@todoFocusShapeSoftBurst": {"description": "Focus container shape name: Soft burst."},
+  "todoFocusShapeBurst": "Burst",
+  "@todoFocusShapeBurst": {"description": "Focus container shape name: Burst."},
+  "todoFocusShapePentagon": "Pentagon",
+  "@todoFocusShapePentagon": {"description": "Focus container shape name: Pentagon."},
+  "todoFocusShapeHexagon": "Hexagon",
+  "@todoFocusShapeHexagon": {"description": "Focus container shape name: Hexagon."},
+  "todoFocusShapeDiamond": "Diamond",
+  "@todoFocusShapeDiamond": {"description": "Focus container shape name: Diamond."},
+  "todoFocusShapeTriangle": "Triangle",
+  "@todoFocusShapeTriangle": {"description": "Focus container shape name: Triangle."},
+  "todoFocusSeedApp": "App",
+  "@todoFocusSeedApp": {"description": "Focus color seed name: follow app theme."},
+  "todoFocusSeedOcean": "Ocean",
+  "@todoFocusSeedOcean": {"description": "Focus color seed name: Ocean."},
+  "todoFocusSeedTeal": "Teal",
+  "@todoFocusSeedTeal": {"description": "Focus color seed name: Teal."},
+  "todoFocusSeedForest": "Forest",
+  "@todoFocusSeedForest": {"description": "Focus color seed name: Forest."},
+  "todoFocusSeedOlive": "Olive",
+  "@todoFocusSeedOlive": {"description": "Focus color seed name: Olive."},
+  "todoFocusSeedAmber": "Amber",
+  "@todoFocusSeedAmber": {"description": "Focus color seed name: Amber."},
+  "todoFocusSeedTomato": "Tomato",
+  "@todoFocusSeedTomato": {"description": "Focus color seed name: Tomato."},
+  "todoFocusSeedRose": "Rose",
+  "@todoFocusSeedRose": {"description": "Focus color seed name: Rose."},
+  "todoFocusSeedViolet": "Violet",
+  "@todoFocusSeedViolet": {"description": "Focus color seed name: Violet."},
+  "todoFocusSeedGray": "Graphite",
+  "@todoFocusSeedGray": {"description": "Focus color seed name: Graphite."},
+  "todoFocusBreakTertiary": "Use tertiary color on breaks",
+  "@todoFocusBreakTertiary": {"description": "Focus look toggle: switch to tertiary color role during breaks."},
+  "todoFocusAmbientShapes": "Floating background shapes",
+  "@todoFocusAmbientShapes": {"description": "Focus look toggle: subtle drifting organic shapes behind the dial."},
+  "todoFocusZenBackdrop": "Minimal view backdrop",
+  "@todoFocusZenBackdrop": {"description": "Focus look setting: backdrop color mode in minimal view."},
+  "todoFocusZenBackdropTheme": "Match theme",
+  "@todoFocusZenBackdropTheme": {"description": "Focus zen backdrop option: follow app theme."},
+  "todoFocusZenBackdropDark": "Deep dark",
+  "@todoFocusZenBackdropDark": {"description": "Focus zen backdrop option: dark immersive backdrop."},
+  "todoFocusDigitWeight": "Weight",
+  "@todoFocusDigitWeight": {"description": "Focus digits slider: variable font weight."},
+  "todoFocusDigitWidth": "Width",
+  "@todoFocusDigitWidth": {"description": "Focus digits slider: variable font width."},
+  "todoFocusDigitScale": "Size",
+  "@todoFocusDigitScale": {"description": "Focus digits slider: scale factor."},
+  "todoFocusWeightThin": "Thin",
+  "@todoFocusWeightThin": {"description": "Focus digit weight label: Thin."},
+  "todoFocusWeightExtraLight": "ExtraLight",
+  "@todoFocusWeightExtraLight": {"description": "Focus digit weight label: ExtraLight."},
+  "todoFocusWeightLight": "Light",
+  "@todoFocusWeightLight": {"description": "Focus digit weight label: Light."},
+  "todoFocusWeightRegular": "Regular",
+  "@todoFocusWeightRegular": {"description": "Focus digit weight label: Regular."},
+  "todoFocusWeightMedium": "Medium",
+  "@todoFocusWeightMedium": {"description": "Focus digit weight label: Medium."},
+  "todoFocusWeightSemiBold": "SemiBold",
+  "@todoFocusWeightSemiBold": {"description": "Focus digit weight label: SemiBold."},
+  "todoFocusWeightBold": "Bold",
+  "@todoFocusWeightBold": {"description": "Focus digit weight label: Bold."},
+  "todoFocusWeightExtraBold": "ExtraBold",
+  "@todoFocusWeightExtraBold": {"description": "Focus digit weight label: ExtraBold."},
+  "todoFocusWeightBlack": "Black",
+  "@todoFocusWeightBlack": {"description": "Focus digit weight label: Black."},
+  "todoFocusWidthNarrow": "Condensed",
+  "@todoFocusWidthNarrow": {"description": "Focus digit width label: Condensed."},
+  "todoFocusWidthNormal": "Normal",
+  "@todoFocusWidthNormal": {"description": "Focus digit width label: Normal."},
+  "todoFocusWidthWide": "Expanded",
+  "@todoFocusWidthWide": {"description": "Focus digit width label: Expanded."},
+  "todoFocusModeCountdown": "Countdown",
+  "@todoFocusModeCountdown": {"description": "Focus count mode: countdown."},
+  "todoFocusModeCountup": "Count up",
+  "@todoFocusModeCountup": {"description": "Focus count mode: count up."},
+  "todoFocusAnimRoll": "Roll",
+  "@todoFocusAnimRoll": {"description": "Focus digit transition: rolling per digit."},
+  "todoFocusAnimFade": "Fade",
+  "@todoFocusAnimFade": {"description": "Focus digit transition: fade and scale."},
+  "todoFocusAnimNone": "Instant",
+  "@todoFocusAnimNone": {"description": "Focus digit transition: instant swap."},
+  "todoFocusShowSeconds": "Show seconds",
+  "@todoFocusShowSeconds": {"description": "Focus digits toggle: show seconds."},
+  "todoFocusShowSecondsSub": "Show minutes only when off",
+  "@todoFocusShowSecondsSub": {"description": "Focus digits toggle subtitle for show seconds."},
+  "todoFocusShowPercent": "Show progress",
+  "@todoFocusShowPercent": {"description": "Focus digits toggle: show completion percentage."},
+  "todoFocusShowEndTime": "Show end time",
+  "@todoFocusShowEndTime": {"description": "Focus digits toggle: show estimated end time."},
+  "todoFocusMotionExpressive": "Expressive",
+  "@todoFocusMotionExpressive": {"description": "Focus motion scheme option: expressive springs."},
+  "todoFocusMotionStandard": "Standard",
+  "@todoFocusMotionStandard": {"description": "Focus motion scheme option: standard springs."},
+  "todoFocusWaveAmp": "Wave amplitude",
+  "@todoFocusWaveAmp": {"description": "Focus motion slider: wave amplitude multiplier."},
+  "todoFocusWaveFlat": "Flat",
+  "@todoFocusWaveFlat": {"description": "Focus motion slider value label when wave amplitude is 0."},
+  "todoFocusShapeSpin": "Shape rotation",
+  "@todoFocusShapeSpin": {"description": "Focus motion slider: container rotation speed multiplier."},
+  "todoFocusShapeStill": "Still",
+  "@todoFocusShapeStill": {"description": "Focus motion slider value label when shape rotation is 0."},
+  "todoFocusBreathing": "Break breathing guide",
+  "@todoFocusBreathing": {"description": "Focus motion toggle: breathing cadence during breaks."},
+  "todoFocusBreathingSub": "4s inhale, 6s exhale",
+  "@todoFocusBreathingSub": {"description": "Focus motion toggle subtitle for breathing guide."},
+  "todoFocusCelebrate": "Completion confetti",
+  "@todoFocusCelebrate": {"description": "Focus motion toggle: celebration ring and confetti."},
+  "todoFocusPausePulse": "Paused digit pulse",
+  "@todoFocusPausePulse": {"description": "Focus motion toggle: gentle digit opacity pulse while paused."},
+  "todoFocusAmbienceNone": "Off",
+  "@todoFocusAmbienceNone": {"description": "Focus ambient sound option: none."},
+  "todoFocusAmbienceRain": "Rain",
+  "@todoFocusAmbienceRain": {"description": "Focus ambient sound option: rain."},
+  "todoFocusAmbienceOcean": "Ocean",
+  "@todoFocusAmbienceOcean": {"description": "Focus ambient sound option: ocean."},
+  "todoFocusAmbienceBrown": "Brown noise",
+  "@todoFocusAmbienceBrown": {"description": "Focus ambient sound option: brown noise."},
+  "todoFocusAmbienceFire": "Campfire",
+  "@todoFocusAmbienceFire": {"description": "Focus ambient sound option: campfire."},
+  "todoFocusAmbienceVolume": "Ambience volume",
+  "@todoFocusAmbienceVolume": {"description": "Focus sound slider: ambient audio volume."},
+  "todoFocusChimeVolume": "Chime volume",
+  "@todoFocusChimeVolume": {"description": "Focus sound slider: completion chime volume."},
+  "todoFocusTickVolume": "Tick volume",
+  "@todoFocusTickVolume": {"description": "Focus sound slider: second tick and dial click volume."},
+  "todoFocusSoundChime": "Completion chime",
+  "@todoFocusSoundChime": {"description": "Focus sound toggle: play chime when a round finishes."},
+  "todoFocusSoundTick": "Second tick",
+  "@todoFocusSoundTick": {"description": "Focus sound toggle: subtle click every second."},
+  "todoFocusSoundDuringBreak": "Keep ambience on during breaks",
+  "@todoFocusSoundDuringBreak": {"description": "Focus sound toggle: continue ambient audio during breaks."},
+  "todoFocusSoundTestChime": "Preview chime",
+  "@todoFocusSoundTestChime": {"description": "Focus sound button: test the completion chime."},
+  "todoFocusDurationFocus": "Focus",
+  "@todoFocusDurationFocus": {"description": "Focus rhythm slider label: focus duration."},
+  "todoFocusDurationShortBreak": "Short break",
+  "@todoFocusDurationShortBreak": {"description": "Focus rhythm slider label: short break duration."},
+  "todoFocusDurationLongBreak": "Long break",
+  "@todoFocusDurationLongBreak": {"description": "Focus rhythm slider label: long break duration."},
+  "todoFocusDurationLongBreakEvery": "Long break interval",
+  "@todoFocusDurationLongBreakEvery": {"description": "Focus rhythm slider label: rounds between long breaks."},
+  "todoFocusEveryNRounds": "Every {count} rounds",
+  "@todoFocusEveryNRounds": {"description": "Focus rhythm slider value label for long break interval.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusCycleTotalSummary": "{every} rounds, ~{total} total ({focus} focusing)",
+  "@todoFocusCycleTotalSummary": {"description": "Focus rhythm preview summary line.", "placeholders": {"every": {"type": "int"}, "total": {"type": "String"}, "focus": {"type": "String"}}},
+  "todoFocusAutoStartBreak": "Auto-start breaks",
+  "@todoFocusAutoStartBreak": {"description": "Focus rhythm flow toggle: automatically begin break after focus."},
+  "todoFocusAutoStartBreakSub": "5-second countdown to cancel",
+  "@todoFocusAutoStartBreakSub": {"description": "Focus rhythm flow toggle subtitle for auto-start break."},
+  "todoFocusAutoStartFocus": "Auto-start next round",
+  "@todoFocusAutoStartFocus": {"description": "Focus rhythm flow toggle: automatically begin next focus after break."},
+  "todoFocusAutoStartFocusSub": "5-second countdown to cancel",
+  "@todoFocusAutoStartFocusSub": {"description": "Focus rhythm flow toggle subtitle for auto-start focus."},
+  "todoFocusHoldToStop": "Hold to stop",
+  "@todoFocusHoldToStop": {"description": "Focus rhythm flow toggle: require long press on stop button."},
+  "todoFocusHoldToStopSub": "Prevents accidental taps",
+  "@todoFocusHoldToStopSub": {"description": "Focus rhythm flow toggle subtitle for hold to stop."},
+  "todoFocusKeepScreenOn": "Keep screen awake",
+  "@todoFocusKeepScreenOn": {"description": "Focus rhythm flow toggle: keep screen on while timer is active."},
+  "todoFocusKeepScreenOnSub": "Restores system setting when paused or done",
+  "@todoFocusKeepScreenOnSub": {"description": "Focus rhythm flow toggle subtitle for keep screen on."}
 }

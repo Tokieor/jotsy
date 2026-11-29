@@ -78,7 +78,7 @@
 | 改动涉及 | 先读（`docs/rules/` 下） |
 |---|---|
 | 平台门控与桌面替代、宽窗口与双栏、键鼠快捷键与右键菜单 | `platform_desktop.md` |
-| 文字选区菜单、软键盘升降时的重建、拖动排序手柄、单向横向拖动 | `ui_components.md` |
+| 文字选区菜单、提示条避让底部栏、软键盘升降时的重建、拖动排序手柄、单向横向拖动 | `ui_components.md` |
 | 背景、玻璃材质、页面底色、提示条与小控件的玻璃主题 | `app_surface.md` |
 | 日记卡片样式、心情颜色、预览页样式、导航栏样式、日记页浮岛顶栏 | `appearance_styles.md` |
 | 编辑器与正文（块文档、排版、格式、表格、代码块、工具栏、键盘） | `editor.md` |
@@ -113,12 +113,12 @@
 - 必须：组件统一继承 Material 3 Expressive 主题（`useMaterial3: true`）；单选按钮组用 `ExpressiveButtonGroup`，等待状态用 `ExpressiveLoadingIndicator`。
 - 必须：动画时长与曲线只取 `ExpressiveMotion` token，并尊重系统减少动画设置；禁止在 UI 层新增 `Duration(milliseconds: …)` 动画时长（防抖 / 超时不受限）。
 - 必须：按钮 `textStyle` 由主题文字样式派生，禁止传裸 `TextStyle`（会丢应用字体，Linux 上中文变方块）。
-- 必须：新增图标用 `font_awesome_flutter`；返回按钮统一 `FontAwesomeIcons.angleLeft`、尺寸 18；富文本工具栏与设置预览图标同源。
+- 必须：新增图标用 `font_awesome_flutter`；返回按钮统一 `FontAwesomeIcons.angleLeft`、尺寸 18；更多按钮统一 `FontAwesomeIcons.ellipsisVertical`；富文本工具栏与设置预览图标同源。
 - 必须：亮暗主题都保证文字与图标可读；颜色优先用 `colorScheme` 语义色，禁止用 `Colors.white/black` 做固定前景或背景。
 - 例外：用户自定义的卡片 / 预览页颜色属于用户数据，但必须有暗色值并做对比度兜底。
 - 禁止：应用界面与默认样式使用任何渐变；同一区域叠加多层重模糊。
 - 例外：用户主动开启的卡片两色渐变；代码块配色、提示块底色与取色面板色谱（见 `editor.md`）。
-- 必须：启动品牌图形原生端与 Flutter 端同源，改一端同步另一端；首页首屏新增区块经 `LaunchReveal` 编排（DESIGN.md §4.3）。
+- 必须：启动品牌图形原生端与 Flutter 端同源，改一端同步另一端；闪屏随主题色的分档主题由 `launch_splash_theme_test.dart` 生成，禁止手改；首页首屏新增区块经 `LaunchReveal` 编排（DESIGN.md §4.3）。
 
 ### 背景与玻璃
 - 必须：有 Scaffold 的新页面经 `AppPageBackground(area:)` 画背景，底色只取 `AppPageBackdrop`，禁止写死主题 surface。
@@ -132,6 +132,7 @@
 - 例外：桌面日记卡片右键菜单与首页多选顶栏“更多”菜单最多 5 项，仍用弹出菜单。
 - 必须：文字选区菜单只经 `lib/ui/widgets/text_selection_menu/`（输入框传 `appTextContextMenuBuilder`），禁止在外面使用 SDK 选区工具栏（`text_selection_menu_source_test.dart` 兜底）。
 - 必须：`SnackBar` 只经 `HomeHintVisibilityScope.showTrackedSnackBar`；带 `action` 的必须显式 `persist: false`，禁止另起计时器关闭。
+- 必须：浮动提示条不得遮挡底部悬浮工具栏、多选操作栏或底部面板；优先把底栏放进 `Scaffold.bottomNavigationBar`，放在 `body` 内的底部可交互浮层须经 `SnackBarClearanceHost` + `SnackBarClearanceArea` 避让，禁止在调用处硬编码 `SnackBar(margin: ...)` 补偿（细则见 `ui_components.md`）。
 - 必须：键盘升降时大组件不得逐帧重建：禁止在页面 / 面板 build 里直接读 `MediaQuery.viewInsetsOf`，改用 `ui_components.md` 列出的替代组件。
 
 ### 加载与图片

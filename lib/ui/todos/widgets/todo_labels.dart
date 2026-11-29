@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:node_diary/l10n/app_localizations.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/services/todo_reminders/todo_reminder_format.dart';
 import '../models/todo_settings.dart';
 import '../models/todo_view.dart';
 import '../viewmodels/todo_priority_colors.dart';
@@ -22,6 +23,23 @@ abstract final class TodoLabels {
         TodoSmartView.inbox => l10n.todoViewInbox,
         TodoSmartView.completed => l10n.todoViewCompleted,
       };
+
+  /// 视图的名称：智能视图为其名称，清单为清单名（在 [lists] 里找不到时为
+  /// [missing]），标签为标签名。
+  static String viewName(
+    AppLocalizations l10n,
+    TodoView view,
+    Iterable<TodoListRow> lists, {
+    required String missing,
+  }) {
+    if (view.tag case final tag?) return tag;
+    final listId = view.listId;
+    if (listId == null) return smartView(l10n, view.smart!);
+    for (final list in lists) {
+      if (list.listId == listId) return list.name;
+    }
+    return missing;
+  }
 
   static FaIconData smartViewIcon(TodoSmartView view) => switch (view) {
     TodoSmartView.today => FontAwesomeIcons.solidSun,
@@ -94,21 +112,7 @@ abstract final class TodoLabels {
     AppLocalizations l10n,
     DateTime day,
     DateTime today,
-  ) {
-    final diff = DateTime.utc(
-      day.year,
-      day.month,
-      day.day,
-    ).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
-    if (diff == 0) return l10n.todoDueToday;
-    if (diff == 1) return l10n.todoDueTomorrow;
-    if (diff == -1) return l10n.todoDueYesterday;
-    if (diff > 1 && diff < 7) {
-      return DateFormat.EEEE(l10n.localeName).format(day);
-    }
-    if (day.year == today.year) return l10n.formatMonthDay(day);
-    return l10n.formatFullDate(day);
-  }
+  ) => formatTodoRelativeDay(l10n, day, today);
 
   /// 截止日（与时刻）的说法，如“明天 15:00”“11月20日”。
   static String due(

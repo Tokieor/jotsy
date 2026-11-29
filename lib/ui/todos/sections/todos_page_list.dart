@@ -5,21 +5,37 @@ import 'package:node_diary/l10n/app_localizations.dart';
 import '../../../app/theme/app_breakpoints.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/database/app_database.dart';
+import '../../app_surface/widgets/app_glass_scope.dart';
+import '../../diaries/controllers/diary_list_switch_motion.dart';
+import '../../diaries/widgets/diary_list_switch_reveal.dart';
 import '../../widgets/delayed_loading_indicator.dart';
 import '../../widgets/empty_hint.dart';
-import '../models/todo_settings.dart';
+import '../../widgets/expressive_entrance.dart';
+import '../../widgets/list_make_room.dart';
 import '../models/todo_view.dart';
+import '../viewmodels/todo_day_plan.dart';
 import '../viewmodels/todo_groups.dart';
+import '../viewmodels/todo_review_stats.dart';
+import '../viewmodels/todo_list_entries.dart';
 import '../widgets/todo_inline_add_row.dart';
 import '../widgets/todo_labels.dart';
 import '../widgets/todo_quick_add_sheet.dart';
+import '../widgets/todo_review_summary.dart';
+import '../widgets/todo_row_drag.dart';
+import '../widgets/todo_focus_banner.dart';
 import '../widgets/todo_view_hero.dart';
+import '../widgets/todo_week_strip.dart';
+import 'todo_list_callbacks.dart';
 import 'todo_list_slivers.dart';
 
-/// 待办页的列表列：页头留白 → 概览卡（[TodoViewHero]）→ 各组（
-/// [buildTodoListSlivers]，内联新建插在未完成与已完成之间）→ 末尾给 FAB 与
+/// 待办页的列表列：页头留白 → 概览卡（[TodoViewHero]）→ 各组
+/// （[TodoListSlivers]，内联新建插在未完成与已完成之间）→ 末尾给 FAB 与
 /// 玻璃底栏的空位。还在加载时为延迟出现的加载指示；没有任何一组时，内联
 /// 新建之后是空状态。
+///
+/// 每个视图有自己的滚动位置（按视图键存进 PageStorage，切回来时停在原
+/// 处）。概览卡、各项与空状态都挂着视图切换的退场 / 错峰入场
+/// （[switchMotion]，概览卡是第 0 项）。
 ///
 /// 内联新建在输入时（[inlineEditing]）列表底部让出被键盘盖住的一段：首页
 /// Scaffold 不随键盘缩小，不让的话列表末尾的输入框会被键盘盖住；让出后视口
@@ -29,17 +45,18 @@ Widget buildTodosPageList({
   required TodoView view,
   required DateTime today,
   required List<TodoGroup>? groups,
+  required List<TodoListEntry>? entries,
   required List<TodoRow>? open,
   required List<TodoRow>? completed,
   required Map<TodoSmartView, int> counts,
   required Map<String, TodoListRow> listsById,
   required Map<String?, TodoListProgress> progress,
-  required TodoSettings settings,
   required bool wide,
   required double width,
   required double topInset,
   required double bottomInset,
   required bool inlineEditing,
+  required bool reorderable,
   required Set<String> collapsed,
   required ValueChanged<String> onToggleCollapsed,
   required TodoListRowState rowState,
@@ -48,9 +65,13 @@ Widget buildTodosPageList({
   required Key inlineAddKey,
   required ValueChanged<bool> onInlineEditingChanged,
   required VoidCallback? onEditList,
+  required MakeRoomController makeRoom,
+  required DiaryListSwitchMotion switchMotion,
+  required VoidCallback onPlanToday,
+  required ValueChanged<DateTime> onPickDay,
+  required void Function(DateTime day, TodoDragPayload payload)? onDropOnDay,
 }) {
   final l10n = context.l10n;
-  final scheme = Theme.of(context).colorScheme;
   final gutter = wide
       ? AppSpacing.l
       : AppContentWidth.gutter(width, AppContentWidth.reading);
@@ -62,6 +83,8 @@ Widget buildTodosPageList({
   final heroCount = switch (view.smart) {
     TodoSmartView.completed => completed?.length ?? 0,
     final smart? => counts[smart] ?? 0,
+    null when view.tag != null =>
+      groups?.fold<int>(0, (int sum, TodoGroup g) => sum + g.rows.length) ?? 0,
     null => 0,
   };
   final inlineAdd = inlinePreset == null
@@ -73,71 +96,139 @@ Widget buildTodosPageList({
           preset: inlinePreset,
           onEditingChanged: onInlineEditingChanged,
         );
+  Widget reveal(int index, Widget child, {bool glass = false}) =>
+      DiaryListSwitchReveal(
+        motion: switchMotion,
+        index: index,
+        glass: glass,
+        child: child,
+      );
 
   final slivers = <Widget>[
     SliverToBoxAdapter(child: SizedBox(height: topInset)),
     SliverPadding(
+      padding: padding.copyWith(top: 0, bottom: 0),
+      sliver: const SliverToBoxAdapter(child: TodoFocusBanner()),
+    ),
+    SliverPadding(
       padding: padding.copyWith(bottom: AppSpacing.xs),
       sliver: SliverToBoxAdapter(
-        child: TodoViewHero(
-          view: view,
-          today: today,
-          summary: summary,
-          count: heroCount,
-          list: listId == null ? null : listsById[listId],
-          progress: view.isSingleList ? progress[listId] : null,
-          onEditList: onEditList,
-        ),
-      ),
-    ),
-    if (groups == null)
-      const SliverFillRemaining(
-        hasScrollBody: false,
-        child: DelayedLoadingIndicator(),
-      )
-    else if (groups.isEmpty) ...<Widget>[
-      if (inlineAdd != null)
-        SliverPadding(
-          padding: padding.copyWith(top: AppSpacing.m),
-          sliver: SliverToBoxAdapter(child: inlineAdd),
-        ),
-      SliverFillRemaining(
-        hasScrollBody: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
-          child: EmptyHint(
-            icon: view.smart == null
-                ? FontAwesomeIcons.listCheck
-                : TodoLabels.smartViewIcon(view.smart!),
-            message: switch (view.smart) {
-              TodoSmartView.today => l10n.todoEmptyToday,
-              TodoSmartView.completed => l10n.todoEmptyCompleted,
-              _ => l10n.todoEmptyList,
+        child: reveal(
+          0,
+          glass: AppGlass.of(context).isGlass(AppGlassComponent.cards),
+          TodoViewHero(
+            view: view,
+            today: today,
+            summary: summary,
+            count: heroCount,
+            list: listId == null ? null : listsById[listId],
+            progress: view.isSingleList ? progress[listId] : null,
+            onEditList: onEditList,
+            onPlanToday:
+                view.smart == TodoSmartView.today &&
+                    open != null &&
+                    !TodoDayPlan.build(open, today).isEmpty
+                ? onPlanToday
+                : null,
+            footer: switch (view.smart) {
+              TodoSmartView.planned => TodoWeekStrip(
+                today: today,
+                counts: TodoWeekStrip.countsOf(open ?? const <TodoRow>[]),
+                onPickDay: onPickDay,
+                onDrop: onDropOnDay,
+              ),
+              TodoSmartView.completed when completed != null =>
+                TodoReviewSummary(
+                  stats: TodoReviewStats.build(completed, today),
+                  today: today,
+                ),
+              _ => null,
             },
           ),
         ),
       ),
-    ] else
-      ...buildTodoListSlivers(
+    ),
+    if (groups == null || entries == null)
+      const SliverFillRemaining(
+        hasScrollBody: false,
+        child: DelayedLoadingIndicator(),
+      )
+    else ...<Widget>[
+      TodoListSlivers(
         groups: groups,
+        entries: entries,
+        doneKind: switch (view.smart) {
+          TodoSmartView.today => TodoGroupKind.completedToday,
+          _ when view.isSingleList => TodoGroupKind.completed,
+          _ => null,
+        },
+        reorderable: reorderable,
         listsById: listsById,
         showListOnRows: !view.isSingleList,
-        reorderable: view.isSingleList && settings.sort == TodoSortMode.manual,
         today: today,
         collapsed: collapsed,
         onToggleCollapsed: onToggleCollapsed,
-        horizontalPadding: gutter,
-        scheme: scheme,
-        state: rowState,
         callbacks: callbacks,
+        state: rowState,
+        makeRoom: makeRoom,
+        switchMotion: switchMotion,
+        horizontalPadding: gutter,
+        firstRevealIndex: 1,
         inlineAdd: inlineAdd,
       ),
+      if (groups.isEmpty)
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
+            child: reveal(
+              2,
+              // 最后一条完成 / 移走后淡入上移，而不是硬切出现。
+              ExpressiveEntrance(child: _emptyHint(l10n, view)),
+            ),
+          ),
+        ),
+    ],
     // FAB、玻璃底栏与多选操作栏下方留出空间，最后一条能完整滚出来。
     SliverToBoxAdapter(child: SizedBox(height: 112 + bottomInset)),
   ];
   return _KeyboardGap(
     enabled: inlineEditing,
-    child: CustomScrollView(slivers: slivers),
+    child: CustomScrollView(
+      // 按视图存滚动位置：切回来时停在原处，换到别的视图从头开始。
+      key: PageStorageKey<String>('todos_list_${view.key}'),
+      slivers: slivers,
+    ),
+  );
+}
+
+/// 按视图的空状态：主句说这里现在是空的，第二行说这里会出现什么、怎么
+/// 开始（内联新建就在它上面）。
+Widget _emptyHint(AppLocalizations l10n, TodoView view) {
+  final (String message, String detail) = switch (view.smart) {
+    TodoSmartView.today => (l10n.todoEmptyToday, l10n.todoEmptyTodayHint),
+    TodoSmartView.planned => (l10n.todoEmptyPlanned, l10n.todoEmptyPlannedHint),
+    TodoSmartView.important => (
+      l10n.todoEmptyImportant,
+      l10n.todoEmptyImportantHint,
+    ),
+    TodoSmartView.all => (l10n.todoEmptyAll, l10n.todoEmptyAllHint),
+    TodoSmartView.inbox => (l10n.todoEmptyInbox, l10n.todoEmptyInboxHint),
+    TodoSmartView.completed => (
+      l10n.todoEmptyCompleted,
+      l10n.todoEmptyCompletedHint,
+    ),
+    null when view.tag != null => (l10n.todoEmptyTag, l10n.todoEmptyTagHint),
+    null => (l10n.todoEmptyList, l10n.todoEmptyListHint),
+  };
+  return EmptyHint(
+    icon: view.tag != null
+        ? FontAwesomeIcons.tag
+        : view.smart == null
+        ? FontAwesomeIcons.listCheck
+        : TodoLabels.smartViewIcon(view.smart!),
+    message: message,
+    detail: detail,
   );
 }
 

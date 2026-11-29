@@ -2,16 +2,34 @@ import Cocoa
 import FlutterMacOS
 
 class MainFlutterWindow: NSWindow {
+  private static let frameAutosaveKey = "MainFlutterWindow"
+  private static let defaultContentSize = NSSize(width: 1280, height: 800)
+  private static let minContentSize = NSSize(width: 360, height: 600)
+
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
-    let windowFrame = self.frame
     self.contentViewController = flutterViewController
-    self.setFrame(windowFrame, display: true)
-    // 记住窗口大小与位置：AppKit 按这个名字把 frame 存进应用偏好，
-    // 下次启动时自动恢复（Flutter 的 macOS 模板默认不做这件事）。
-    _ = self.setFrameAutosaveName("JotsyMainWindow")
-    // 缩到很小时窗口不能被压扁到看不见内容，给一个下限。
-    self.minSize = NSSize(width: 360, height: 280)
+    // Match Linux/Windows minimum logical viewport so compact layouts never clip.
+    // 宽度比上游默认（400）再窄一点：这台机器上习惯把窗口收窄到侧边。
+    self.contentMinSize = Self.minContentSize
+
+    if !self.setFrameUsingName(Self.frameAutosaveKey) {
+      var targetSize = Self.defaultContentSize
+      if let visibleFrame = (self.screen ?? NSScreen.main)?.visibleFrame {
+        let contentBounds = self.contentRect(forFrameRect: visibleFrame)
+        targetSize.width = min(
+          targetSize.width,
+          max(Self.minContentSize.width, contentBounds.width)
+        )
+        targetSize.height = min(
+          targetSize.height,
+          max(Self.minContentSize.height, contentBounds.height)
+        )
+      }
+      self.setContentSize(targetSize)
+      self.center()
+    }
+    self.setFrameAutosaveName(Self.frameAutosaveKey)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
 

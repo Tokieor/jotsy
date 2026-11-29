@@ -2,7 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import 'todo_focus_settings.dart';
 import 'todo_view.dart';
+
+export 'todo_focus_settings.dart';
 
 /// 清单与智能视图里待办的排序方式。枚举名即持久化值。
 enum TodoSortMode {
@@ -18,6 +21,15 @@ enum TodoSortMode {
 
   /// 新建的在前。
   created,
+}
+
+/// 手机上往行首方向滑（LTR 为左滑）一行待办做什么。枚举名即持久化值。
+enum TodoSwipeAction {
+  /// 删除（可撤销，默认）。
+  delete,
+
+  /// 改期：弹出截止日面板，这一行弹回原位。
+  reschedule,
 }
 
 /// 待办的偏好。
@@ -44,9 +56,15 @@ class TodoSettings {
     this.snoozeMinutes = 10,
     this.hideContentOnLockScreen = false,
     this.smartParse = true,
+    this.swipeLeft = TodoSwipeAction.delete,
+    this.focus = TodoFocusSettings.defaults,
+    this.digestMinute,
   });
 
   static const TodoSettings defaults = TodoSettings();
+
+  /// 打开每日摘要时默认的时刻（8:00）。
+  static const int defaultDigestMinute = 8 * 60;
 
   /// 稍后提醒可选的时长（分钟）。
   static const List<int> snoozeChoices = <int>[5, 10, 15, 30, 60];
@@ -76,6 +94,16 @@ class TodoSettings {
   /// `parseTodoQuickInput`）。
   final bool smartParse;
 
+  /// 左滑（RTL 为右滑）一行待办的动作。
+  final TodoSwipeAction swipeLeft;
+
+  /// 专注计时的节奏（存在 `focus` 对象里，见 [TodoFocusSettings]）。
+  final TodoFocusSettings focus;
+
+  /// 每日摘要的时刻（一天中的分钟数）；null 为关（默认）。见
+  /// `planTodoDigests`。
+  final int? digestMinute;
+
   /// 打开时显示的视图；认不出（含清单已删）时由调用方回到“今天”。
   TodoView get defaultView => TodoView.parse(defaultViewKey) ?? TodoView.today;
 
@@ -90,6 +118,9 @@ class TodoSettings {
   static const _keySnooze = 'snoozeMinutes';
   static const _keyHideContent = 'hideContentOnLockScreen';
   static const _keySmartParse = 'smartParse';
+  static const _keySwipeLeft = 'swipeLeft';
+  static const _keyFocus = 'focus';
+  static const _keyDigest = 'digestMinute';
 
   static TodoSettings decode(String? raw) {
     if (raw == null || raw.trim().isEmpty) return defaults;
@@ -105,6 +136,7 @@ class TodoSettings {
     final snooze = map[_keySnooze];
     final list = map[_keyDefaultList];
     final view = map[_keyDefaultView];
+    final digest = map[_keyDigest];
     return TodoSettings(
       showCompleted: map[_keyShowCompleted] is bool
           ? map[_keyShowCompleted] as bool
@@ -126,6 +158,13 @@ class TodoSettings {
       smartParse: map[_keySmartParse] is bool
           ? map[_keySmartParse] as bool
           : defaults.smartParse,
+      swipeLeft:
+          TodoSwipeAction.values.asNameMap()[map[_keySwipeLeft]] ??
+          defaults.swipeLeft,
+      focus: TodoFocusSettings.fromJson(map[_keyFocus]),
+      digestMinute: digest is int && digest >= 0 && digest < 24 * 60
+          ? digest
+          : null,
     );
   }
 
@@ -152,6 +191,10 @@ class TodoSettings {
       _keySnooze: snoozeMinutes,
       _keyHideContent: hideContentOnLockScreen,
       _keySmartParse: smartParse,
+      _keySwipeLeft: swipeLeft.name,
+      if (focus != TodoFocusSettings.defaults) _keyFocus: focus.toJson(),
+      // 关着时不写：旧版本写出的设置与升级后逐字节相同。
+      if (digestMinute != null) _keyDigest: digestMinute,
     });
   }
 
@@ -165,6 +208,10 @@ class TodoSettings {
     int? snoozeMinutes,
     bool? hideContentOnLockScreen,
     bool? smartParse,
+    TodoSwipeAction? swipeLeft,
+    TodoFocusSettings? focus,
+    int? digestMinute,
+    bool clearDigest = false,
   }) {
     return TodoSettings(
       showCompleted: showCompleted ?? this.showCompleted,
@@ -178,6 +225,9 @@ class TodoSettings {
       hideContentOnLockScreen:
           hideContentOnLockScreen ?? this.hideContentOnLockScreen,
       smartParse: smartParse ?? this.smartParse,
+      swipeLeft: swipeLeft ?? this.swipeLeft,
+      focus: focus ?? this.focus,
+      digestMinute: clearDigest ? null : (digestMinute ?? this.digestMinute),
     );
   }
 
@@ -191,7 +241,10 @@ class TodoSettings {
       other.allDayReminderMinute == allDayReminderMinute &&
       other.snoozeMinutes == snoozeMinutes &&
       other.hideContentOnLockScreen == hideContentOnLockScreen &&
-      other.smartParse == smartParse;
+      other.smartParse == smartParse &&
+      other.swipeLeft == swipeLeft &&
+      other.focus == focus &&
+      other.digestMinute == digestMinute;
 
   @override
   int get hashCode => Object.hash(
@@ -203,5 +256,8 @@ class TodoSettings {
     snoozeMinutes,
     hideContentOnLockScreen,
     smartParse,
+    swipeLeft,
+    focus,
+    digestMinute,
   );
 }

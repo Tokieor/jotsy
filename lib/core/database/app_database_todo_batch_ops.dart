@@ -4,7 +4,7 @@ part of 'app_database.dart';
 enum TodoBatchField {
   /// 截止日、截止时刻、提醒、重复与稍后提醒：批量改日期会连带去掉重复、
   /// 改为全天时去掉只对有时刻的待办有效的提醒、作废稍后提醒，撤销要一起
-  /// 写回。
+  /// 写回；推迟次数（`metadata` 里的一个键）也回到改之前。
   due,
 
   /// 所在清单与拖动顺序（移到别的清单时排到那里的最前）。
@@ -12,6 +12,13 @@ enum TodoBatchField {
 
   /// 优先级。
   priority,
+
+  /// 标签（`metadata` 里的 `tags` 一个键；批量加标签、标签改名 / 合并 /
+  /// 删除的撤销）。
+  tags,
+
+  /// 所在分区（`metadata` 里的 `sectionId` 一个键；批量移到分区的撤销）。
+  section,
 }
 
 /// 待办的批量写入：多选后的完成、改日期 / 清单 / 优先级，以及它们的撤销。
@@ -23,7 +30,7 @@ enum TodoBatchField {
 /// 1. 每个方法各在一个事务里执行（watch 流只推送一次，提醒只重排一次），
 ///    空列表直接返回、不开事务；
 /// 2. 每行的规则与单条方法完全一致，并复用单条方法的事务内写法
-///    （`_completeTodoRow`、`_todoDueChange`、`_topTodoOrder`）；
+///    （`_completeTodoRow`、`_todoDueChangeFor`、`_topTodoOrder`）；
 /// 3. 逐项修改每行只写这一组列外加 `updated_at`，不整行写回；值本来就相同
 ///    的行不写：局域网同步按整条记录“后写者胜”，平白刷新 `updated_at` 会让
 ///    这台设备上没改过的旧值盖掉另一台设备在别的字段上的编辑；
@@ -86,7 +93,7 @@ mixin _AppDatabaseTodoBatchOps
       final now = DateTime.now();
       final changed = <TodoRow>[];
       for (final row in await _todosByIds(ids)) {
-        var change = _todoDueChange(row, date: date, minute: minute);
+        var change = _todoDueChangeFor(row, date: date, minute: minute);
         var remindersChanged = false;
         if (allDay) {
           // 与详情页改日期时同一口径：按解码后的提醒过滤，条数变了才写。
@@ -202,6 +209,10 @@ mixin _AppDatabaseTodoBatchOps
             reminders: Value(row.reminders),
             repeat: Value(row.repeat),
             snoozedUntil: Value(row.snoozedUntil),
+            metadata: await _restoredMetadataKey(
+              row,
+              TodoMetadataKeys.postponeCount,
+            ),
           ),
           TodoBatchField.list => TodosCompanion(
             listId: Value(row.listId),
@@ -210,12 +221,39 @@ mixin _AppDatabaseTodoBatchOps
           TodoBatchField.priority => TodosCompanion(
             priority: Value(row.priority),
           ),
+          TodoBatchField.tags => TodosCompanion(
+            metadata: await _restoredMetadataKey(row, TodoTags.metadataKey),
+          ),
+          TodoBatchField.section => TodosCompanion(
+            metadata: await _restoredMetadataKey(row, TodoSections.todoKey),
+          ),
         };
+        // 只回写 metadata 的一个键时，值本来就一样就不写（不刷新 updated_at）。
+        if ((field == TodoBatchField.tags || field == TodoBatchField.section) &&
+            !change.metadata.present) {
+          continue;
+        }
         await (update(todos)..where((t) => t.todoId.equals(row.todoId))).write(
           change.copyWith(updatedAt: Value(now)),
         );
       }
     });
+  }
+
+  /// 撤销时 `metadata` 里的 [key] 回到 [before] 时的值（只改这一个键，别的
+  /// 键以库里现在的为准）；本来就一样时不写。改期的推迟次数与标签共用。
+  Future<Value<String>> _restoredMetadataKey(TodoRow before, String key) async {
+    final current = await getTodo(before.todoId);
+    if (current == null) return const Value.absent();
+    final was = decodeTodoMetadata(before.metadata)[key];
+    final map = decodeTodoMetadata(current.metadata);
+    if (jsonEncode(map[key]) == jsonEncode(was)) return const Value.absent();
+    if (was == null) {
+      map.remove(key);
+    } else {
+      map[key] = was;
+    }
+    return Value(jsonEncode(map));
   }
 
   /// [rows] 所在的清单里仍然存在的那些（业务 id；收集箱不是一行，不在内）。

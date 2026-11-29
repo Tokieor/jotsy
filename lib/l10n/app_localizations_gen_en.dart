@@ -16533,9 +16533,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todoGroupTomorrow => 'Tomorrow';
 
   @override
-  String get todoGroupNextDays => 'Next 7 days';
-
-  @override
   String get todoGroupLater => 'Later';
 
   @override
@@ -16561,6 +16558,473 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todoEmptySearch => 'No matching to-dos';
+
+  @override
+  String get todoEmptyTodayHint => 'To-dos due today show up here';
+
+  @override
+  String get todoEmptyPlanned => 'Nothing scheduled';
+
+  @override
+  String get todoEmptyPlannedHint =>
+      'Give a to-do a date and it lands here, sorted by day';
+
+  @override
+  String get todoEmptyImportant => 'No high-priority to-dos';
+
+  @override
+  String get todoEmptyImportantHint =>
+      'Add !!! while typing, or set High priority in details';
+
+  @override
+  String get todoEmptyAll => 'All clear';
+
+  @override
+  String get todoEmptyAllHint => 'Every unfinished to-do shows up here';
+
+  @override
+  String get todoEmptyInbox => 'Your inbox is empty';
+
+  @override
+  String get todoEmptyInboxHint => 'To-dos without a list land here';
+
+  @override
+  String get todoEmptyCompletedHint => 'Finished to-dos are kept here by day';
+
+  @override
+  String get todoEmptyListHint => 'Add your first to-do above';
+
+  @override
+  String todoDueInMinutes(int minutes) {
+    return 'In $minutes min';
+  }
+
+  @override
+  String get todoStepsExpand => 'Show steps';
+
+  @override
+  String get todoStepsCollapse => 'Hide steps';
+
+  @override
+  String get todoReschedule => 'Reschedule';
+
+  @override
+  String get todoSettingsSwipeLeft => 'Swipe left';
+
+  @override
+  String get todoStreakTitle => 'Streak';
+
+  @override
+  String todoStreakSummary(int total, int streak) {
+    return '$total done · $streak on time in a row';
+  }
+
+  @override
+  String todoStreakGridLabel(int weeks) {
+    return 'Completions over the last $weeks weeks';
+  }
+
+  @override
+  String todoStreakRangeWeeks(int weeks) {
+    return 'Last $weeks weeks';
+  }
+
+  @override
+  String get todoStreakLegendNotDone => 'Not done';
+
+  @override
+  String get todoStreakLegendDone => 'Done';
+
+  @override
+  String todoStreakDayCompleted(String date) {
+    return '$date · Completed';
+  }
+
+  @override
+  String todoStreakDayCompletedTimes(String date, int count) {
+    return '$date · Completed $count times';
+  }
+
+  @override
+  String todoStreakDayMissed(String date) {
+    return '$date · Not completed';
+  }
+
+  @override
+  String get todoStepsAllDoneComplete => 'Complete this to-do too';
+
+  @override
+  String get todoStepActions => 'Step actions';
+
+  @override
+  String get todoStepToTodo => 'Make it a to-do';
+
+  @override
+  String get todoStepToTodoNotice => 'Turned into a to-do';
+
+  @override
+  String get todoStepReorder => 'Drag to reorder the step';
+
+  @override
+  String todoNoteChecklistToSteps(int count) {
+    return 'Turn checklist lines into steps ($count)';
+  }
+
+  @override
+  String todoNoteOpenLink(String host) {
+    return 'Open $host';
+  }
+
+  @override
+  String todoPostponedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Postponed $count times',
+      one: 'Postponed once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoSeriesDoneCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done $count times',
+      one: 'Done once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoOccurrenceContext(String date) {
+    return 'Completed this cycle · Next: $date';
+  }
+
+  @override
+  String get todoOccurrenceContextEnded =>
+      'Completed occurrence of a repeating to-do';
+
+  @override
+  String get todoViewNextOccurrence => 'View next';
+
+  @override
+  String get todoUncompletedRolledBackNotice => 'Restored to this cycle';
+
+  @override
+  String get todoUncompletedStandaloneNotice =>
+      'Reopened as a one-time to-do; repeating schedule unchanged';
+
+  @override
+  String todoQuickAddedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count added',
+      one: '1 added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoQuickAddedUndo => 'Undo add';
+
+  @override
+  String todoQuickSplitPrompt(int count) {
+    return 'Split into $count to-dos?';
+  }
+
+  @override
+  String get todoQuickSplit => 'Split';
+
+  @override
+  String get todoQuickKeepOne => 'Keep as one';
+
+  @override
+  String get todoDueThisWeekend => 'This weekend';
+
+  @override
+  String get todoDueInAWeek => 'In a week';
+
+  @override
+  String get todoPlanToday => 'Plan today';
+
+  @override
+  String get todoPlanOverdue => 'Overdue';
+
+  @override
+  String get todoPlanSoon => 'Due soon';
+
+  @override
+  String get todoPlanImportant => 'Important, no date';
+
+  @override
+  String get todoPlanRecent => 'Recently added';
+
+  @override
+  String get todoPlanAddToToday => 'Add to today';
+
+  @override
+  String get todoPlanEmpty => 'Nothing left to plan';
+
+  @override
+  String todoPlanPostponedHint(int count) {
+    return 'Postponed $count times — break it down or let it go?';
+  }
+
+  @override
+  String todoPlanAddedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get todoWeekPrev => 'Previous week';
+
+  @override
+  String get todoWeekNext => 'Next week';
+
+  @override
+  String todoWeekDaySummary(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to-dos',
+      one: '1 to-do',
+      zero: 'nothing due',
+    );
+    return '$date, $_temp0';
+  }
+
+  @override
+  String todoReviewWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count done this week',
+      one: '1 done this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoReviewStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoReviewChartLabel =>
+      'To-dos done each day over the last 7 days';
+
+  @override
+  String get exploreModuleTodos => 'To-dos';
+
+  @override
+  String get exploreModuleTodosDesc =>
+      'What\'s left today, done this week and your streak';
+
+  @override
+  String get exploreTodosOpen => 'Open to-dos';
+
+  @override
+  String get todoSearchFilterOpen => 'Open';
+
+  @override
+  String get todoSearchFilterHigh => 'High priority';
+
+  @override
+  String get todoSearchFilterDated => 'Has date';
+
+  @override
+  String get todoSearchFilterStatus => 'Status';
+
+  @override
+  String get todoFieldTags => 'Tags';
+
+  @override
+  String get todoTagSearchHint => 'Find or create a tag';
+
+  @override
+  String todoTagCreate(String name) {
+    return 'Create “$name”';
+  }
+
+  @override
+  String get todoTagRecent => 'Recently used';
+
+  @override
+  String get todoTagsEmptyHint =>
+      'Type @tag while adding a to-do, or create one above.';
+
+  @override
+  String todoTagLimitHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count tags per to-do',
+      one: 'Up to 1 tag per to-do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoTagsManageTitle => 'Manage tags';
+
+  @override
+  String get todoTagsManageEmpty => 'No tags yet';
+
+  @override
+  String todoTagUsage(int open, int total) {
+    return '$open open · $total in all';
+  }
+
+  @override
+  String get todoTagRename => 'Rename tag';
+
+  @override
+  String get todoTagRenameHint =>
+      'Using an existing tag\'s name merges the two.';
+
+  @override
+  String todoTagDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String todoTagDeleteMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It is removed from $count to-dos. The to-dos stay.',
+      one: 'It is removed from 1 to-do. The to-do stays.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoTagRenamedNotice(String name) {
+    return 'Renamed to “$name”';
+  }
+
+  @override
+  String todoTagMergedNotice(String name) {
+    return 'Merged into “$name”';
+  }
+
+  @override
+  String todoTagDeletedNotice(String name) {
+    return 'Deleted “$name”';
+  }
+
+  @override
+  String get todoBatchAddTag => 'Add tag';
+
+  @override
+  String todoBatchTaggedNotice(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added “$name” to $count to-dos',
+      one: 'Added “$name” to 1 to-do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoEmptyTag => 'Nothing with this tag';
+
+  @override
+  String get todoEmptyTagHint => 'To-dos you add here get this tag.';
+
+  @override
+  String todoTagsMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more tags',
+      one: '1 more tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFieldSection => 'Section';
+
+  @override
+  String get todoSectionNone => 'No section';
+
+  @override
+  String get todoSectionAdd => 'Add section';
+
+  @override
+  String get todoSectionNew => 'New section';
+
+  @override
+  String get todoSectionRename => 'Rename section';
+
+  @override
+  String get todoSectionNameHint => 'Section name';
+
+  @override
+  String get todoSectionMoveUp => 'Move up';
+
+  @override
+  String get todoSectionMoveDown => 'Move down';
+
+  @override
+  String get todoSectionDelete => 'Delete section';
+
+  @override
+  String todoSectionDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get todoSectionDeleteBody => 'Its to-dos move to “No section”.';
+
+  @override
+  String todoSectionDeleteWithTodos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Also delete its $count to-dos',
+      one: 'Also delete its 1 to-do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoSectionDeletedNotice(String name) {
+    return 'Deleted section “$name”';
+  }
+
+  @override
+  String todoSectionAddTo(String name) {
+    return 'Add to “$name”';
+  }
+
+  @override
+  String get todoSectionActions => 'Section options';
+
+  @override
+  String get todoBatchMoveToSection => 'Move to section';
+
+  @override
+  String todoBatchSectionMoved(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Moved $count to-dos to “$name”',
+      one: 'Moved 1 to-do to “$name”',
+    );
+    return '$_temp0';
+  }
 
   @override
   String todoSortLabel(String mode) {
@@ -17067,6 +17531,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'The lock screen only shows that there\'s a reminder; unlock to see what it is';
 
   @override
+  String get todoSettingsDigest => 'Daily digest';
+
+  @override
+  String get todoSettingsDigestSubtitle =>
+      'A notification each day with how many to-dos are due and how many are overdue';
+
+  @override
+  String get todoSettingsDigestTime => 'Digest time';
+
+  @override
+  String todoDigestTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to-dos for today',
+      one: '1 to-do for today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoDigestOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
   String get todoSettingsDesktopNote =>
       'On computers, reminders only appear while Jotsy is open. Reminders that come due while it\'s closed won\'t pop up.';
 
@@ -17075,7 +17565,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todoSettingsReliabilityBody =>
-      'Some phone systems restrict apps in the background. If reminders often don\'t ring or arrive late, allow Jotsy to auto-start, turn off battery optimization for Jotsy, and make sure the Notifications and Alarms & reminders permissions are on in system settings.';
+      'Reminders are scheduled with system alarms and do not need Jotsy to stay open in the background. On some Android phones, clearing apps or battery savers can still block wakeups—check the items above to keep reminders on time.';
+
+  @override
+  String get todoSettingsBattery => 'Battery optimization';
+
+  @override
+  String get todoSettingsBatteryUnrestricted => 'Unrestricted';
+
+  @override
+  String get todoSettingsBatteryRestricted => 'Restricted. Tap to allow';
+
+  @override
+  String get todoSettingsBatterySubtitle =>
+      'Turn off battery optimization so reminders ring even when Jotsy isn\'t running in the background';
+
+  @override
+  String get todoSettingsExactPermission => 'Alarms & reminders';
+
+  @override
+  String get todoSettingsAutoStart => 'Auto-start & background settings';
+
+  @override
+  String get todoSettingsAutoStartSubtitle =>
+      'If your phone still blocks alarms after clearing recent apps, allow auto-start and unrestricted background usage here';
+
+  @override
+  String get todoSettingsReliabilityReady => 'Enabled';
+
+  @override
+  String get todoSettingsReliabilityAction => 'Tap to set up';
 
   @override
   String get todoReminderPermissionDenied =>
@@ -17224,9 +17743,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todoMoveOverdueToToday => 'Move all to today';
-
-  @override
-  String get todoMoveToToday => 'Move to today';
 
   @override
   String get todoMoveToList => 'Move to list…';
@@ -18028,7 +18544,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeWidgetQuickActions => 'Actions';
 
   @override
-  String get homeWidgetQuickActionsHint => 'Up to 4. The first one stands out.';
+  String get homeWidgetQuickActionsHint => 'Up to 5. The first one stands out.';
 
   @override
   String get homeWidgetQuickActionWrite => 'Write';
@@ -18504,6 +19020,406 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeWidgetSampleAnniversary2 => 'Mom\'s birthday';
+
+  @override
+  String get homeWidgetKindGlance => 'At a glance';
+
+  @override
+  String get homeWidgetKindGlanceDescription =>
+      'Today\'s date, writing streak, to-dos, mood and memories in one bento card.';
+
+  @override
+  String get homeWidgetKindWeek => 'This week';
+
+  @override
+  String get homeWidgetKindWeekDescription =>
+      'Seven days at a glance: daily mood, written days and word bars.';
+
+  @override
+  String get homeWidgetKindYearPixels => 'Year in pixels';
+
+  @override
+  String get homeWidgetKindYearPixelsDescription =>
+      'Every day of the year as a colored mood pixel, or twelve mini calendars.';
+
+  @override
+  String get homeWidgetKindFocus => 'Focus';
+
+  @override
+  String get homeWidgetKindFocusDescription =>
+      'Today\'s focus minutes against your daily goal, with one-tap start.';
+
+  @override
+  String get homeWidgetKindNotebook => 'Notebook';
+
+  @override
+  String get homeWidgetKindNotebookDescription =>
+      'A notebook cover on your home screen, with goal progress and a quick write button.';
+
+  @override
+  String get homeWidgetKindTimeProgress => 'Time progress';
+
+  @override
+  String get homeWidgetKindTimeProgressDescription =>
+      'How much of today, this week, this month and this year has passed.';
+
+  @override
+  String get homeWidgetLockedDetail =>
+      'Tap to unlock. Anniversaries, to-dos and stats stay visible.';
+
+  @override
+  String get homeWidgetOpenToSetup => 'Open Jotsy to set up';
+
+  @override
+  String homeWidgetWeekNumber(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String homeWidgetWordsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetGlanceStreakLabel => 'Streak';
+
+  @override
+  String get homeWidgetGlanceTodoLabel => 'To-dos';
+
+  @override
+  String get homeWidgetGlanceMoodLabel => 'Today\'s mood';
+
+  @override
+  String homeWidgetGlanceStreakUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days streak',
+      one: 'day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetMonthMoodCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moods logged',
+      one: '1 mood logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetTodosRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left',
+      one: '1 left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetTodosCompletedGroup => 'Completed';
+
+  @override
+  String get homeWidgetTodosOpenAll => 'Open to-dos';
+
+  @override
+  String get homeWidgetStatsBestLabel => 'Best';
+
+  @override
+  String homeWidgetStatsStreakHeading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetStatsRecordBeat(int best, int need) {
+    return 'Best $best days · $need more to beat it';
+  }
+
+  @override
+  String get homeWidgetStatsRecordNew => 'New personal best!';
+
+  @override
+  String get homeWidgetStatsMonthlyGoal => 'Monthly goal';
+
+  @override
+  String get homeWidgetStatsMonthlyGoalOff => 'Off';
+
+  @override
+  String get homeWidgetStatsMonthlyGoalHint =>
+      'Shown as a wavy progress bar on 4×4.';
+
+  @override
+  String homeWidgetStatsGoalProgress(int current, int goal) {
+    return '$current / $goal entries';
+  }
+
+  @override
+  String get homeWidgetStatsMonthShort => 'Month';
+
+  @override
+  String get homeWidgetStatsMonthWordsShort => 'Words';
+
+  @override
+  String get homeWidgetStatsYearShort => 'Year';
+
+  @override
+  String get homeWidgetStatsHalfYear => 'Past 6 months';
+
+  @override
+  String homeWidgetStatsMonthSummary(String entries, String words) {
+    return '$entries entries · $words words';
+  }
+
+  @override
+  String get homeWidgetPhotoShape => 'Shape';
+
+  @override
+  String get homeWidgetPhotoShapeFull => 'Full';
+
+  @override
+  String get homeWidgetPhotoShapeClover => 'Clover';
+
+  @override
+  String get homeWidgetPhotoShapeCookie12 => '12-petal';
+
+  @override
+  String get homeWidgetPhotoShapeCookie9 => '9-petal';
+
+  @override
+  String homeWidgetYearPixelsTitle(String year) {
+    return '$year in pixels';
+  }
+
+  @override
+  String get homeWidgetYearPixelsSad => 'Low';
+
+  @override
+  String get homeWidgetYearPixelsHappy => 'Great';
+
+  @override
+  String homeWidgetYearPixelsLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days logged',
+      one: '1 day logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetYearPixelsHappyShare(String percent) {
+    return 'Good days $percent';
+  }
+
+  @override
+  String get homeWidgetYearPixelsShowLegend => 'Color legend';
+
+  @override
+  String get homeWidgetYearPixelsShowSummary => 'Year summary';
+
+  @override
+  String get homeWidgetFocusTitle => 'Today\'s focus';
+
+  @override
+  String get homeWidgetFocusStart => 'Start focus';
+
+  @override
+  String get homeWidgetFocusStartShort => 'Start';
+
+  @override
+  String get homeWidgetFocusMinutesUnit => 'min';
+
+  @override
+  String homeWidgetFocusMinutesShort(int count) {
+    return '$count min';
+  }
+
+  @override
+  String homeWidgetFocusSummary(int minutes) {
+    return 'Focused $minutes min today';
+  }
+
+  @override
+  String homeWidgetFocusGoalRounds(int goal, int rounds) {
+    return 'Goal $goal · $rounds rounds';
+  }
+
+  @override
+  String homeWidgetFocusRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetFocusEmpty => 'No focus sessions today';
+
+  @override
+  String get homeWidgetFocusDailyGoal => 'Daily goal';
+
+  @override
+  String get homeWidgetFocusShowSessions => 'Today\'s sessions';
+
+  @override
+  String get homeWidgetFocusUntitled => 'Focus session';
+
+  @override
+  String get homeWidgetNotebookEmpty => 'No writable notebooks yet';
+
+  @override
+  String get homeWidgetNotebookGoalDay => 'Today\'s goal';
+
+  @override
+  String get homeWidgetNotebookGoalWeek => 'Weekly goal';
+
+  @override
+  String get homeWidgetNotebookGoalMonth => 'Monthly goal';
+
+  @override
+  String homeWidgetNotebookGoalShortDay(int current, int target) {
+    return 'Today $current / $target';
+  }
+
+  @override
+  String homeWidgetNotebookGoalShortWeek(int current, int target) {
+    return 'Week $current / $target';
+  }
+
+  @override
+  String homeWidgetNotebookGoalShortMonth(int current, int target) {
+    return 'Month $current / $target';
+  }
+
+  @override
+  String homeWidgetNotebookCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetNotebookUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String homeWidgetNotebookLastDate(String date) {
+    return 'Last $date';
+  }
+
+  @override
+  String get homeWidgetNotebookShowGoal => 'Writing goal';
+
+  @override
+  String get homeWidgetNotebookShowDesc => 'Description';
+
+  @override
+  String get homeWidgetNotebookPick => 'Notebook';
+
+  @override
+  String get homeWidgetNotebookPickAuto => 'First notebook';
+
+  @override
+  String get homeWidgetTimePeriod => 'Small size shows';
+
+  @override
+  String get homeWidgetTimeDay => 'Today';
+
+  @override
+  String get homeWidgetTimeWeek => 'Week';
+
+  @override
+  String get homeWidgetTimeMonth => 'Month';
+
+  @override
+  String get homeWidgetTimeYear => 'Year';
+
+  @override
+  String get homeWidgetTimePassed => 'Passed';
+
+  @override
+  String homeWidgetTimePassedLabel(String period) {
+    return '$period passed';
+  }
+
+  @override
+  String homeWidgetTimeDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetTimeHoursLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours left',
+      one: '1 hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetGlanceShowStreak => 'Writing streak';
+
+  @override
+  String get homeWidgetGlanceShowAnniversary => 'Next anniversary';
+
+  @override
+  String get homeWidgetGlanceShowOnThisDay => 'On this day';
+
+  @override
+  String get homeWidgetWeekShowWords => 'Word bars';
+
+  @override
+  String homeWidgetYearsAgoShort(int years) {
+    return '${years}y ago';
+  }
+
+  @override
+  String get homeWidgetSampleNotebookName => 'Travel notes';
+
+  @override
+  String get homeWidgetSampleNotebookDesc =>
+      'Cities visited, food tasted, people met along the way.';
+
+  @override
+  String get homeWidgetSampleFocus1 => 'Weekly report';
+
+  @override
+  String get homeWidgetSampleFocus2 => 'Reading';
 
   @override
   String get mindMapRootPlaceholder => 'Central topic';
@@ -19548,4 +20464,959 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDefaultMediaThumbnailSubtitle =>
       'Newly added images and videos use compact thumbnail size by default';
+
+  @override
+  String get aiTaskTodos => 'To-do breakdown & organizing';
+
+  @override
+  String get aiModuleTodos => 'To-do helper';
+
+  @override
+  String get aiModuleTodosSubtitle =>
+      'Break a to-do into steps, and turn a paragraph into several to-dos';
+
+  @override
+  String get aiPromptTodoSystem =>
+      'This task is helping the user plan their to-dos: rely only on what they give you, do not invent details, and keep it short and directly actionable.';
+
+  @override
+  String get aiPromptTodoStepsInstruction =>
+      'Break the to-do below into 3 to 8 concrete, actionable steps in the order they should be done. Write one step per line with no numbering, bullets or explanations, each at most 12 words; do not repeat existing steps. Output only the steps.';
+
+  @override
+  String get aiPromptTodoFieldTitle => 'To-do';
+
+  @override
+  String get aiPromptTodoFieldNote => 'Note';
+
+  @override
+  String aiPromptTodoExistingSteps(String steps) {
+    return 'Existing steps:\n$steps';
+  }
+
+  @override
+  String get aiPromptTodoOrganizeInstruction =>
+      'Turn the text below into separate to-dos, one concrete thing each, in the original order. Write each to-do as one JSON object per line (JSON Lines); do not wrap them in an array or a code block, and output nothing else. Fields: title is a short to-do title without the date, time or list name; date is the due date as YYYY-MM-DD, working out phrases like \"tomorrow\" or \"next Wednesday\" from today, omitted if not mentioned; time is the due time as HH:mm (24-hour), only when there is a date; priority is an integer from 0 to 3 (3 is the most important), only when the text says how urgent it is; list must be one of the user\'s lists copied exactly, omitted if none fits; tags are 0 to 3 short tags, preferring the user\'s existing to-do tags. Each line looks like:';
+
+  @override
+  String aiPromptTodoToday(String date) {
+    return 'Today is $date.';
+  }
+
+  @override
+  String aiPromptTodoLists(String names) {
+    return 'The user\'s lists: $names';
+  }
+
+  @override
+  String aiPromptTodoTags(String names) {
+    return 'The user\'s existing to-do tags: $names';
+  }
+
+  @override
+  String get todoAiBreakdown => 'AI breakdown';
+
+  @override
+  String get todoAiOrganize => 'Organize into to-dos with AI';
+
+  @override
+  String get todoAiStepsTitle => 'Suggested steps';
+
+  @override
+  String get todoAiOrganizeTitle => 'Suggested to-dos';
+
+  @override
+  String get todoAiGenerating => 'Generating…';
+
+  @override
+  String get todoAiDiscard => 'Discard';
+
+  @override
+  String todoAiUseSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count steps',
+      one: 'Add 1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoAiAddTodos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count to-dos',
+      one: 'Add 1 to-do',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoAiNothing => 'Nothing usable came back. Try rewording it.';
+
+  @override
+  String todoAiKeep(String title) {
+    return 'Keep “$title”';
+  }
+
+  @override
+  String get todoFocusTitle => 'Focus';
+
+  @override
+  String get todoFocusAction => 'Start focus';
+
+  @override
+  String todoFocusPhaseFocus(int round, int total) {
+    return 'Focus · round $round of $total';
+  }
+
+  @override
+  String get todoFocusPhaseShortBreak => 'Short break';
+
+  @override
+  String get todoFocusPhaseLongBreak => 'Long break';
+
+  @override
+  String get todoFocusPaused => 'Paused';
+
+  @override
+  String get todoFocusPause => 'Pause';
+
+  @override
+  String get todoFocusResume => 'Resume';
+
+  @override
+  String get todoFocusExtend => 'Add 5 minutes';
+
+  @override
+  String get todoFocusStop => 'End';
+
+  @override
+  String get todoFocusSkipBreak => 'Skip break';
+
+  @override
+  String get todoFocusDoneTitle => 'Focus done';
+
+  @override
+  String todoFocusDoneBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Focused for $count minutes',
+      one: 'Focused for 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusStartBreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Take a $count-minute break',
+      one: 'Take a 1-minute break',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusAgain => 'Another round';
+
+  @override
+  String get todoFocusCompleteTodo => 'Complete this to-do';
+
+  @override
+  String get todoFocusBreakDoneTitle => 'Break\'s over';
+
+  @override
+  String todoFocusStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Focus for $count minutes',
+      one: 'Focus for 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusStoppedNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kept $count minutes of focus',
+      one: 'Kept 1 minute of focus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String todoFocusMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String todoFocusTotal(String duration) {
+    return 'Focused $duration in total';
+  }
+
+  @override
+  String todoReviewFocusWeek(String duration) {
+    return '$duration of focus this week';
+  }
+
+  @override
+  String todoFocusBannerRunning(String time) {
+    return 'Focusing · $time';
+  }
+
+  @override
+  String todoFocusBannerBreak(String time) {
+    return 'On a break · $time';
+  }
+
+  @override
+  String get todoFocusBannerPaused => 'Focus paused';
+
+  @override
+  String get todoFocusBannerEnded => 'Time\'s up — tap to continue';
+
+  @override
+  String get todoFocusChannelName => 'Focus timer';
+
+  @override
+  String get todoFocusChannelDescription =>
+      'Countdown and end alerts for focus and breaks';
+
+  @override
+  String todoFocusRunningTitle(String title) {
+    return 'Focusing · $title';
+  }
+
+  @override
+  String get todoFocusRunningUntitled => 'Focusing';
+
+  @override
+  String get todoFocusBreakRunningTitle => 'On a break';
+
+  @override
+  String get todoFocusEndTitle => 'Focus done';
+
+  @override
+  String todoFocusEndBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes of focus — time for a break',
+      one: '1 minute of focus — time for a break',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusBreakEndTitle => 'Break\'s over';
+
+  @override
+  String get todoFocusBreakEndBody => 'Start the next round when you\'re ready';
+
+  @override
+  String get todoSettingsFocusGroup => 'Focus timer';
+
+  @override
+  String get todoSettingsFocusLength => 'Focus length (minutes)';
+
+  @override
+  String get todoSettingsShortBreak => 'Short break (minutes)';
+
+  @override
+  String get todoSettingsLongBreak => 'Long break (minutes)';
+
+  @override
+  String get todoSettingsLongBreakEvery => 'Long break after every … rounds';
+
+  @override
+  String get settingsFeaturesTodoFocus => 'Focus timer';
+
+  @override
+  String get settingsFeaturesTodoFocusSubtitle =>
+      'Pomodoro-style focus and breaks, with time kept per to-do';
+
+  @override
+  String todoFocusRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusEndsAt(String time) {
+    return 'Ends at $time';
+  }
+
+  @override
+  String todoFocusTodayTotal(String duration) {
+    return 'Today · $duration';
+  }
+
+  @override
+  String get todoFocusReadyHint => 'Ready to focus';
+
+  @override
+  String get todoFocusFreeSession => 'Free focus';
+
+  @override
+  String get todoFocusPickTodo => 'Choose a to-do';
+
+  @override
+  String get todoFocusNoOpenTodos => 'No open to-dos yet';
+
+  @override
+  String get todoFocusRhythm => 'Focus rhythm';
+
+  @override
+  String get todoFocusZenEnter => 'Minimal view';
+
+  @override
+  String get todoFocusZenExit => 'Show details';
+
+  @override
+  String todoFocusRhythmSummary(int focus, int shortBreak, int every) {
+    return '${focus}m focus · ${shortBreak}m break · long break every $every';
+  }
+
+  @override
+  String get todoFocusExtendShort => '+5m';
+
+  @override
+  String get todoFocusKeyboardHint =>
+      'Space pause/resume · + add 5 min · Esc back';
+
+  @override
+  String get todoFocusOpenTodoDetails => 'Open to-do details';
+
+  @override
+  String get todoFocusCustomize => 'Customize focus';
+
+  @override
+  String get todoFocusReset => 'Reset';
+
+  @override
+  String get todoFocusResetConfirm => 'Tap again to reset';
+
+  @override
+  String get todoFocusResetDone => 'Reset to default appearance and rhythm';
+
+  @override
+  String get todoFocusLinkTodoTitle => 'Link to-do';
+
+  @override
+  String get todoFocusZenNeedRunning => 'Start focusing to enter minimal view';
+
+  @override
+  String todoFocusPhaseShortBreakMin(int minutes) {
+    return 'Short break · $minutes min';
+  }
+
+  @override
+  String todoFocusPhaseLongBreakMin(int minutes) {
+    return 'Long break · $minutes min';
+  }
+
+  @override
+  String todoFocusRoundCompleted(int round) {
+    return 'Round $round complete';
+  }
+
+  @override
+  String get todoFocusDurationLabel => 'Focus length';
+
+  @override
+  String get todoFocusInProgress => 'Focusing';
+
+  @override
+  String todoFocusPercentDone(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String get todoFocusShortBreakRunning => 'On break';
+
+  @override
+  String get todoFocusLongBreakRunning => 'Long break';
+
+  @override
+  String get todoFocusBreathInhale => 'Breathe in';
+
+  @override
+  String get todoFocusBreathExhale => 'Breathe out';
+
+  @override
+  String todoFocusStartNowEndsAt(String time) {
+    return 'Start now, ends at $time';
+  }
+
+  @override
+  String todoFocusEndsAtCompact(String time) {
+    return 'Ends at $time';
+  }
+
+  @override
+  String todoFocusElapsedMinutes(int count) {
+    return 'Focused $count min';
+  }
+
+  @override
+  String todoFocusCountupTotal(int minutes) {
+    return '$minutes min total';
+  }
+
+  @override
+  String todoFocusCountupTotalEndsAt(int minutes, String time) {
+    return '$minutes min total · ends at $time';
+  }
+
+  @override
+  String get todoFocusBreakTipWalk => 'Stand up and look into the distance';
+
+  @override
+  String get todoFocusBreakTipWater =>
+      'Drink some water and stretch your shoulders';
+
+  @override
+  String get todoFocusBreakTipEyes => 'Close your eyes and rest a moment';
+
+  @override
+  String get todoFocusMinuteUnit => 'm';
+
+  @override
+  String get todoFocusHourUnit => 'h';
+
+  @override
+  String get todoFocusMinutesUnit => 'min';
+
+  @override
+  String todoFocusHoursOnly(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hr',
+      one: '1 hr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusDragHint => 'Drag along the dial in 5-min steps';
+
+  @override
+  String todoFocusDragHintCustom(int minutes) {
+    return 'Custom $minutes min · drag dial to adjust';
+  }
+
+  @override
+  String get todoFocusStartAction => 'Start focus';
+
+  @override
+  String get todoFocusHoldToStopLabel => 'Stop (hold)';
+
+  @override
+  String get todoFocusHoldToStopHint => 'Hold to end this session';
+
+  @override
+  String get todoFocusSkipShort => 'Skip';
+
+  @override
+  String get todoFocusExtendFloat => '+5 min';
+
+  @override
+  String todoFocusMaxDurationNotice(int hours) {
+    return 'Maximum focus length is $hours hours';
+  }
+
+  @override
+  String get todoFocusTooShortNotice => 'Under 1 minute — not logged';
+
+  @override
+  String get todoFocusBreakSkipped => 'Break skipped';
+
+  @override
+  String get todoFocusNoTodoTitle => 'No linked to-do';
+
+  @override
+  String get todoFocusNoTodoSubtitle => 'Timer only, not logged to a to-do';
+
+  @override
+  String get todoFocusRunNoTodoTitle => 'No linked to-do';
+
+  @override
+  String get todoFocusRunNoTodoSubtitle =>
+      'Tap to pick one and log this session to it';
+
+  @override
+  String todoFocusCycleCardTitle(int every, int round) {
+    return '$every rounds per set · Round $round';
+  }
+
+  @override
+  String todoFocusCycleCardMeta(int focus, int shortBreak, int longBreak) {
+    return 'Focus $focus · Short $shortBreak · Long $longBreak min';
+  }
+
+  @override
+  String get todoFocusTodayHeading => 'Focused today';
+
+  @override
+  String todoFocusSessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '1 session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusStepsAllDone => 'All steps completed';
+
+  @override
+  String get todoFocusEndedBreakTitle => 'Refreshed';
+
+  @override
+  String todoFocusEndedFocusSub(String duration, int round, int total) {
+    return '$duration · Round $round / $total';
+  }
+
+  @override
+  String todoFocusEndedBreakSub(int round, int total, int minutes) {
+    return 'Up next: Round $round / $total · $minutes min';
+  }
+
+  @override
+  String get todoFocusSummaryTodo => 'To-do';
+
+  @override
+  String get todoFocusSummaryToday => 'Today';
+
+  @override
+  String get todoFocusSummaryCycle => 'This set';
+
+  @override
+  String todoFocusStartLongBreak(int count) {
+    return 'Long break $count min';
+  }
+
+  @override
+  String get todoFocusTodoCompleted => 'To-do completed';
+
+  @override
+  String todoFocusAutoStartCancel(int seconds) {
+    return 'Auto-starting in ${seconds}s · Cancel';
+  }
+
+  @override
+  String get todoFocusTabLook => 'Look';
+
+  @override
+  String get todoFocusTabDigits => 'Digits';
+
+  @override
+  String get todoFocusTabMotion => 'Motion';
+
+  @override
+  String get todoFocusTabSound => 'Sound';
+
+  @override
+  String get todoFocusTabRhythm => 'Rhythm';
+
+  @override
+  String get todoFocusSecPresets => 'Presets';
+
+  @override
+  String get todoFocusSecDial => 'Dial';
+
+  @override
+  String get todoFocusSecShape => 'Shape';
+
+  @override
+  String get todoFocusSecColor => 'Color';
+
+  @override
+  String get todoFocusSecBackdrop => 'Backdrop';
+
+  @override
+  String get todoFocusSecTypography => 'Typography';
+
+  @override
+  String get todoFocusSecCountMode => 'Counting';
+
+  @override
+  String get todoFocusSecDigitAnim => 'Digit transition';
+
+  @override
+  String get todoFocusSecDisplay => 'Display';
+
+  @override
+  String get todoFocusSecMotionStyle => 'Motion style';
+
+  @override
+  String get todoFocusSecMotionDetails => 'Details';
+
+  @override
+  String get todoFocusSecAmbience => 'Ambience';
+
+  @override
+  String get todoFocusSecSoundPrompts => 'Cues';
+
+  @override
+  String get todoFocusSecDurations => 'Durations';
+
+  @override
+  String get todoFocusSecFlow => 'Flow';
+
+  @override
+  String get todoFocusPresetPetal => 'Petal';
+
+  @override
+  String get todoFocusPresetPetalSub => 'Wave · Default';
+
+  @override
+  String get todoFocusPresetTide => 'Tide';
+
+  @override
+  String get todoFocusPresetWatch => 'Watch';
+
+  @override
+  String get todoFocusPresetTomato => 'Tomato';
+
+  @override
+  String get todoFocusPresetGrove => 'Grove';
+
+  @override
+  String get todoFocusPresetBlank => 'Blank';
+
+  @override
+  String get todoFocusDialWave => 'Wave';
+
+  @override
+  String get todoFocusDialLiquid => 'Liquid';
+
+  @override
+  String get todoFocusDialTicks => 'Ticks';
+
+  @override
+  String get todoFocusDialSector => 'Sector';
+
+  @override
+  String get todoFocusDialBeads => 'Beads';
+
+  @override
+  String get todoFocusDialMinimal => 'Minimal';
+
+  @override
+  String get todoFocusStateFocus => 'Focus';
+
+  @override
+  String get todoFocusStateBreak => 'Break';
+
+  @override
+  String get todoFocusStatePause => 'Paused';
+
+  @override
+  String get todoFocusStateDone => 'Done';
+
+  @override
+  String get todoFocusShapeCircle => 'Circle';
+
+  @override
+  String get todoFocusShapeSquircle => 'Squircle';
+
+  @override
+  String get todoFocusShapeCookie4 => '4-sided cookie';
+
+  @override
+  String get todoFocusShapeCookie6 => '6-sided cookie';
+
+  @override
+  String get todoFocusShapeCookie9 => '9-sided cookie';
+
+  @override
+  String get todoFocusShapeCookie12 => '12-sided cookie';
+
+  @override
+  String get todoFocusShapeClover4 => '4-leaf clover';
+
+  @override
+  String get todoFocusShapeClover8 => '8-leaf clover';
+
+  @override
+  String get todoFocusShapeFlower => 'Flower';
+
+  @override
+  String get todoFocusShapePuffy => 'Puffy';
+
+  @override
+  String get todoFocusShapeSunny => 'Sunny';
+
+  @override
+  String get todoFocusShapeVerySunny => 'Radiant';
+
+  @override
+  String get todoFocusShapeSoftBurst => 'Soft burst';
+
+  @override
+  String get todoFocusShapeBurst => 'Burst';
+
+  @override
+  String get todoFocusShapePentagon => 'Pentagon';
+
+  @override
+  String get todoFocusShapeHexagon => 'Hexagon';
+
+  @override
+  String get todoFocusShapeDiamond => 'Diamond';
+
+  @override
+  String get todoFocusShapeTriangle => 'Triangle';
+
+  @override
+  String get todoFocusSeedApp => 'App';
+
+  @override
+  String get todoFocusSeedOcean => 'Ocean';
+
+  @override
+  String get todoFocusSeedTeal => 'Teal';
+
+  @override
+  String get todoFocusSeedForest => 'Forest';
+
+  @override
+  String get todoFocusSeedOlive => 'Olive';
+
+  @override
+  String get todoFocusSeedAmber => 'Amber';
+
+  @override
+  String get todoFocusSeedTomato => 'Tomato';
+
+  @override
+  String get todoFocusSeedRose => 'Rose';
+
+  @override
+  String get todoFocusSeedViolet => 'Violet';
+
+  @override
+  String get todoFocusSeedGray => 'Graphite';
+
+  @override
+  String get todoFocusBreakTertiary => 'Use tertiary color on breaks';
+
+  @override
+  String get todoFocusAmbientShapes => 'Floating background shapes';
+
+  @override
+  String get todoFocusZenBackdrop => 'Minimal view backdrop';
+
+  @override
+  String get todoFocusZenBackdropTheme => 'Match theme';
+
+  @override
+  String get todoFocusZenBackdropDark => 'Deep dark';
+
+  @override
+  String get todoFocusDigitWeight => 'Weight';
+
+  @override
+  String get todoFocusDigitWidth => 'Width';
+
+  @override
+  String get todoFocusDigitScale => 'Size';
+
+  @override
+  String get todoFocusWeightThin => 'Thin';
+
+  @override
+  String get todoFocusWeightExtraLight => 'ExtraLight';
+
+  @override
+  String get todoFocusWeightLight => 'Light';
+
+  @override
+  String get todoFocusWeightRegular => 'Regular';
+
+  @override
+  String get todoFocusWeightMedium => 'Medium';
+
+  @override
+  String get todoFocusWeightSemiBold => 'SemiBold';
+
+  @override
+  String get todoFocusWeightBold => 'Bold';
+
+  @override
+  String get todoFocusWeightExtraBold => 'ExtraBold';
+
+  @override
+  String get todoFocusWeightBlack => 'Black';
+
+  @override
+  String get todoFocusWidthNarrow => 'Condensed';
+
+  @override
+  String get todoFocusWidthNormal => 'Normal';
+
+  @override
+  String get todoFocusWidthWide => 'Expanded';
+
+  @override
+  String get todoFocusModeCountdown => 'Countdown';
+
+  @override
+  String get todoFocusModeCountup => 'Count up';
+
+  @override
+  String get todoFocusAnimRoll => 'Roll';
+
+  @override
+  String get todoFocusAnimFade => 'Fade';
+
+  @override
+  String get todoFocusAnimNone => 'Instant';
+
+  @override
+  String get todoFocusShowSeconds => 'Show seconds';
+
+  @override
+  String get todoFocusShowSecondsSub => 'Show minutes only when off';
+
+  @override
+  String get todoFocusShowPercent => 'Show progress';
+
+  @override
+  String get todoFocusShowEndTime => 'Show end time';
+
+  @override
+  String get todoFocusMotionExpressive => 'Expressive';
+
+  @override
+  String get todoFocusMotionStandard => 'Standard';
+
+  @override
+  String get todoFocusWaveAmp => 'Wave amplitude';
+
+  @override
+  String get todoFocusWaveFlat => 'Flat';
+
+  @override
+  String get todoFocusShapeSpin => 'Shape rotation';
+
+  @override
+  String get todoFocusShapeStill => 'Still';
+
+  @override
+  String get todoFocusBreathing => 'Break breathing guide';
+
+  @override
+  String get todoFocusBreathingSub => '4s inhale, 6s exhale';
+
+  @override
+  String get todoFocusCelebrate => 'Completion confetti';
+
+  @override
+  String get todoFocusPausePulse => 'Paused digit pulse';
+
+  @override
+  String get todoFocusAmbienceNone => 'Off';
+
+  @override
+  String get todoFocusAmbienceRain => 'Rain';
+
+  @override
+  String get todoFocusAmbienceOcean => 'Ocean';
+
+  @override
+  String get todoFocusAmbienceBrown => 'Brown noise';
+
+  @override
+  String get todoFocusAmbienceFire => 'Campfire';
+
+  @override
+  String get todoFocusAmbienceVolume => 'Ambience volume';
+
+  @override
+  String get todoFocusChimeVolume => 'Chime volume';
+
+  @override
+  String get todoFocusTickVolume => 'Tick volume';
+
+  @override
+  String get todoFocusSoundChime => 'Completion chime';
+
+  @override
+  String get todoFocusSoundTick => 'Second tick';
+
+  @override
+  String get todoFocusSoundDuringBreak => 'Keep ambience on during breaks';
+
+  @override
+  String get todoFocusSoundTestChime => 'Preview chime';
+
+  @override
+  String get todoFocusDurationFocus => 'Focus';
+
+  @override
+  String get todoFocusDurationShortBreak => 'Short break';
+
+  @override
+  String get todoFocusDurationLongBreak => 'Long break';
+
+  @override
+  String get todoFocusDurationLongBreakEvery => 'Long break interval';
+
+  @override
+  String todoFocusEveryNRounds(int count) {
+    return 'Every $count rounds';
+  }
+
+  @override
+  String todoFocusCycleTotalSummary(int every, String total, String focus) {
+    return '$every rounds, ~$total total ($focus focusing)';
+  }
+
+  @override
+  String get todoFocusAutoStartBreak => 'Auto-start breaks';
+
+  @override
+  String get todoFocusAutoStartBreakSub => '5-second countdown to cancel';
+
+  @override
+  String get todoFocusAutoStartFocus => 'Auto-start next round';
+
+  @override
+  String get todoFocusAutoStartFocusSub => '5-second countdown to cancel';
+
+  @override
+  String get todoFocusHoldToStop => 'Hold to stop';
+
+  @override
+  String get todoFocusHoldToStopSub => 'Prevents accidental taps';
+
+  @override
+  String get todoFocusKeepScreenOn => 'Keep screen awake';
+
+  @override
+  String get todoFocusKeepScreenOnSub =>
+      'Restores system setting when paused or done';
 }

@@ -729,6 +729,30 @@ void main() {
       expect((await db.getTodo(id))!.completedAt, isNull);
       await undo('reopen_todos', reopened);
       expect((await db.getTodo(id))!.completedAt, isNotNull);
+
+      // 重复待办最近一次的已完成副本：reopen_todos 回滚原计划，撤销再恢复。
+      final seriesId = await db.createTodo(
+        TodoInput(
+          title: '喝水',
+          dueDate: DateTime(2026, 11, 10),
+          repeat: TodoRepeatRule(
+            frequency: TodoRepeatFrequency.daily,
+            anchor: DateTime(2026, 11, 10),
+          ),
+        ),
+      );
+      final copyId = (await db.completeTodo(
+        seriesId,
+        now: DateTime(2026, 11, 10, 9),
+      ))!.copyId!;
+      final rolled = await run('reopen_todos', {
+        'ids': [copyId],
+      });
+      expect((await db.getTodo(seriesId))!.dueDate, '2026-11-10');
+      expect(await db.getTodo(copyId), isNull);
+      await undo('reopen_todos', rolled);
+      expect((await db.getTodo(seriesId))!.dueDate, '2026-11-11');
+      expect((await db.getTodo(copyId))!.completedAt, isNotNull);
       final open = await db.createTodo(const TodoInput(title: '没完成'));
       expect(
         () => run('reopen_todos', {
@@ -962,6 +986,26 @@ void main() {
       expect((same.data! as Map)['already_set'], ['todo_show_completed']);
       expect(same.undo, {'previous': <String, Object?>{}});
     });
+
+    test(
+      'change_settings turns the daily digest on, sets its time and off',
+      () async {
+        TodoSettings todos() =>
+            TodoSettings.decode(settings.todoSettingsRawNotifier.value);
+
+        await run('change_settings', {'todo_daily_digest': true});
+        expect(todos().digestMinute, TodoSettings.defaultDigestMinute);
+
+        await run('change_settings', {'todo_daily_digest_time': '07:30'});
+        expect(todos().digestMinute, 7 * 60 + 30);
+
+        await run('change_settings', {'todo_daily_digest': true});
+        expect(todos().digestMinute, 7 * 60 + 30, reason: '已开着时保留时间');
+
+        await run('change_settings', {'todo_daily_digest': false});
+        expect(todos().digestMinute, isNull);
+      },
+    );
 
     test(
       'features toggle and undo; notebooks with private ones stay on',

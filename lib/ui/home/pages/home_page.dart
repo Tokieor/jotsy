@@ -18,6 +18,7 @@ import 'package:node_diary/ui/diaries/pages/diaries_page.dart';
 import 'package:node_diary/ui/diaries/controllers/diary_create_entry_flow.dart';
 import 'package:node_diary/ui/explore/pages/explore_page.dart';
 import 'package:node_diary/ui/todos/controllers/todo_navigation.dart';
+import 'package:node_diary/ui/todos/models/todo_view.dart';
 import 'package:node_diary/ui/todos/providers/todo_reminder_providers.dart';
 import 'package:node_diary/ui/todos/pages/todos_page.dart';
 import 'package:node_diary/ui/widgets/scroll_chrome_hider.dart';
@@ -56,6 +57,7 @@ import '../../../app/theme/expressive_motion.dart';
 import '../../../app/theme/expressive_surfaces.dart';
 import '../../widgets/glass/glass_reveal.dart';
 import '../../widgets/launch_reveal.dart';
+import '../../widgets/snack_bar_clearance.dart';
 import '../../ai/controllers/ai_chat_return_flow.dart';
 import '../../../core/services/home_widgets/home_widget_launch.dart';
 import '../../home_widgets/controllers/home_widget_launch_router.dart';
@@ -365,10 +367,15 @@ class _HomePageState extends ConsumerState<HomePage> {
     ref.read(todoNotificationOpenRequestProvider.notifier).consume();
     final index = _tabs.indexOf(HomeTab.todos);
     if (index < 0) return;
+    // 每日摘要（todoId 为空）：切到待办 Tab 的“今天”，不打开详情。
+    final digest = todoId.isEmpty;
+    if (digest) {
+      ref.read(todoViewRequestProvider.notifier).request(TodoView.today);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       await _controller.switchToIndex(index);
-      if (mounted) await openTodoDetail(context, todoId);
+      if (mounted && !digest) await openTodoDetail(context, todoId);
     });
   }
 
@@ -668,27 +675,33 @@ class _HomePageState extends ConsumerState<HomePage> {
                 // BackdropGroup 共用一次背景读取（两者都 grouped）：原先
                 // 各读一次，滑动时多一次整片回读。
                 builder: (BuildContext context) => BackdropGroup(
-                  child: Scaffold(
-                    backgroundColor: AppPagedBackground.shellColorOf(context),
+                  child: SnackBarClearanceHost(
                     resizeToAvoidBottomInset: false,
-                    // 底栏悬浮在内容之上：内容延伸到屏幕底部，从胶囊下方
-                    // 透出。没有底栏时内容止于窗口底部。
-                    extendBody: hasBottomBar,
-                    body: wide
-                        ? _buildWideBody(
-                            navItems: navItems,
-                            barStyle: barStyle,
-                            content: content,
-                          )
-                        : content,
-                    bottomNavigationBar: !hasBottomBar
-                        ? null
-                        : _buildBottomBar(
-                            navItems: navItems,
-                            barStyle: barStyle,
-                            barBehavior: barBehavior,
-                            inlineCreate: inlineCreate,
-                          ),
+                    bottomBarExtent: hasBottomBar
+                        ? HomeBottomBar.floatingSlotExtent(context, barStyle)
+                        : 0,
+                    child: Scaffold(
+                      backgroundColor: AppPagedBackground.shellColorOf(context),
+                      resizeToAvoidBottomInset: false,
+                      // 底栏悬浮在内容之上：内容延伸到屏幕底部，从胶囊下方
+                      // 透出。没有底栏时内容止于窗口底部。
+                      extendBody: hasBottomBar,
+                      body: wide
+                          ? _buildWideBody(
+                              navItems: navItems,
+                              barStyle: barStyle,
+                              content: content,
+                            )
+                          : content,
+                      bottomNavigationBar: !hasBottomBar
+                          ? null
+                          : _buildBottomBar(
+                              navItems: navItems,
+                              barStyle: barStyle,
+                              barBehavior: barBehavior,
+                              inlineCreate: inlineCreate,
+                            ),
+                    ),
                   ),
                 ),
               ),

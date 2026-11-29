@@ -12,12 +12,16 @@ enum TodoGroupKind {
   today,
   tomorrow,
 
-  /// 后天起七天内。
-  nextDays,
+  /// 计划视图里后天起七天内的某一天（[TodoGroup.day]）。
+  day,
   later,
 
   /// “全部”视图里按清单分的一组（[TodoGroup.listId] 为 null 即收集箱）。
   list,
+
+  /// 清单视图里的一个分区（[TodoGroup.section]）；可折叠、可为空（标题
+  /// 照常出现，便于往里加）。
+  section,
 
   /// 清单底部可折叠的已完成。
   completed,
@@ -37,6 +41,7 @@ class TodoGroup {
     required this.rows,
     this.listId,
     this.day,
+    this.section,
   });
 
   final TodoGroupKind kind;
@@ -44,10 +49,15 @@ class TodoGroup {
   final String? listId;
   final DateTime? day;
 
+  /// [TodoGroupKind.section] 的分区。
+  final TodoSection? section;
+
   /// 稳定的键：切换视图、增删条目时分组标题与折叠状态按它对应。
   String get key => switch (kind) {
     TodoGroupKind.list => 'list:${listId ?? ''}',
     TodoGroupKind.completedDay => 'day:${day!.toIso8601String()}',
+    TodoGroupKind.day => 'due:${day!.toIso8601String()}',
+    TodoGroupKind.section => 'section:${section!.id}',
     _ => kind.name,
   };
 }
@@ -58,11 +68,15 @@ class TodoGroup {
 /// 完成的在前）、清单顺序 [listOrder]、排序方式与“今天” [today]（本地零点）；
 /// 输出：要显示的各组，空组不出现。
 ///
-/// - 今天：逾期 / 今天两组，[showCompleted] 时底部再加今天完成的一组；计划：逾期 / 今天 / 明天 / 未来七天 / 更晚。这两
-///   个视图里“手动”排序按截止时刻（全天的在前），其余排序方式照常；
+/// - 今天：逾期 / 今天两组，[showCompleted] 时底部再加今天完成的一组；计划：
+///   逾期 / 今天 / 明天 / 之后七天内每天一组 / 更晚。这两个视图里“手动”排序
+///   按截止时刻（全天的在前），其余排序方式照常；
 /// - 重要：高优先级的一组；
 /// - 全部：按清单分组，收集箱在前，清单按拖动顺序，空清单不出现；
 /// - 收集箱与清单：未完成一组，[showCompleted] 时底部再加这个清单的已完成；
+///   清单有分区（[sections]）时，未分区的（含认不出分区的）在最上面一组，
+///   再是各分区一组（按分区顺序，空的也在）；[sectionOf] 给出拖动后还没
+///   推送回来的分区（没有时按行上的）；
 /// - 已完成：按完成日期分组（最近的在前）。
 List<TodoGroup> buildTodoGroups({
   required TodoView view,
@@ -72,6 +86,8 @@ List<TodoGroup> buildTodoGroups({
   required TodoSortMode sort,
   required DateTime today,
   required bool showCompleted,
+  List<TodoSection> sections = const <TodoSection>[],
+  String? Function(TodoRow row)? sectionOf,
 }) {
   final todayText = formatAnniversaryDate(today);
   final tomorrowText = formatAnniversaryDate(
@@ -83,6 +99,8 @@ List<TodoGroup> buildTodoGroups({
 
   List<TodoGroup> dated(List<TodoRow> rows, {required bool future}) {
     final buckets = <TodoGroupKind, List<TodoRow>>{};
+    // 七天内每天一组（按日期字符串，正好按日子先后）。
+    final days = <String, List<TodoRow>>{};
     for (final row in rows) {
       final due = row.dueDate;
       if (due == null) continue;
@@ -96,23 +114,43 @@ List<TodoGroup> buildTodoGroups({
       } else if (due == tomorrowText) {
         kind = TodoGroupKind.tomorrow;
       } else if (due.compareTo(weekText) <= 0) {
-        kind = TodoGroupKind.nextDays;
+        days.putIfAbsent(due, () => <TodoRow>[]).add(row);
+        continue;
       } else {
         kind = TodoGroupKind.later;
       }
       buckets.putIfAbsent(kind, () => <TodoRow>[]).add(row);
     }
     final effectiveSort = sort == TodoSortMode.manual ? TodoSortMode.due : sort;
+    TodoGroup? group(TodoGroupKind kind) => switch (buckets[kind]) {
+      final rows? => TodoGroup(
+        kind: kind,
+        rows: sortTodoRows(rows, effectiveSort),
+      ),
+      null => null,
+    };
     return <TodoGroup>[
-      for (final kind in const <TodoGroupKind>[
-        TodoGroupKind.overdue,
-        TodoGroupKind.today,
-        TodoGroupKind.tomorrow,
-        TodoGroupKind.nextDays,
-        TodoGroupKind.later,
-      ])
-        if (buckets[kind] case final rows?)
-          TodoGroup(kind: kind, rows: sortTodoRows(rows, effectiveSort)),
+      ?group(TodoGroupKind.overdue),
+      ?group(TodoGroupKind.today),
+      ?group(TodoGroupKind.tomorrow),
+      for (final day in days.keys.toList()..sort())
+        TodoGroup(
+          kind: TodoGroupKind.day,
+          day: parseAnniversaryDate(day),
+          rows: sortTodoRows(days[day]!, effectiveSort),
+        ),
+      ?group(TodoGroupKind.later),
+    ];
+  }
+
+  if (view.tag case final tag?) {
+    final rows = <TodoRow>[
+      for (final row in open)
+        if (TodoTags.contains(TodoTags.ofMetadataText(row.metadata), tag)) row,
+    ];
+    return <TodoGroup>[
+      if (rows.isNotEmpty)
+        TodoGroup(kind: TodoGroupKind.plain, rows: sortTodoRows(rows, sort)),
     ];
   }
 
@@ -187,11 +225,46 @@ List<TodoGroup> buildTodoGroups({
           for (final row in completed)
             if (inThisList(row)) row,
       ];
+      final doneGroup = done.isEmpty
+          ? null
+          : TodoGroup(
+              kind: TodoGroupKind.completed,
+              listId: listId,
+              rows: done,
+            );
+      if (listId == null || sections.isEmpty) {
+        return <TodoGroup>[
+          if (rows.isNotEmpty)
+            TodoGroup(
+              kind: TodoGroupKind.plain,
+              rows: sortTodoRows(rows, sort),
+            ),
+          ?doneGroup,
+        ];
+      }
+      final known = <String>{for (final section in sections) section.id};
+      final bySection = <String?, List<TodoRow>>{};
+      for (final row in rows) {
+        final id = sectionOf?.call(row) ?? TodoSections.idOfTodo(row.metadata);
+        bySection
+            .putIfAbsent(known.contains(id) ? id : null, () => <TodoRow>[])
+            .add(row);
+      }
+      final loose = bySection[null];
       return <TodoGroup>[
-        if (rows.isNotEmpty)
-          TodoGroup(kind: TodoGroupKind.plain, rows: sortTodoRows(rows, sort)),
-        if (done.isNotEmpty)
-          TodoGroup(kind: TodoGroupKind.completed, listId: listId, rows: done),
+        if (loose != null)
+          TodoGroup(kind: TodoGroupKind.plain, rows: sortTodoRows(loose, sort)),
+        for (final section in sections)
+          TodoGroup(
+            kind: TodoGroupKind.section,
+            listId: listId,
+            section: section,
+            rows: sortTodoRows(
+              bySection[section.id] ?? const <TodoRow>[],
+              sort,
+            ),
+          ),
+        ?doneGroup,
       ];
   }
 }

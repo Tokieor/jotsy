@@ -78,21 +78,29 @@ void main() {
     expect(_titles(result[1]), <String>['all day', 'later today']);
   });
 
-  test('planned buckets by time ranges', () {
+  test('planned groups each day within a week, then later', () {
     final result = groups(
       const TodoView.smart(TodoSmartView.planned),
       open: <TodoRow>[
         _todo('far', due: '2026-12-25'),
-        _todo('week', due: '2026-11-15'),
+        _todo('sunday', due: '2026-11-15'),
+        _todo('friday', due: '2026-11-13'),
+        _todo('friday too', due: '2026-11-13'),
         _todo('tomorrow', due: '2026-11-11'),
         _todo('none'),
       ],
     );
     expect(result.map((g) => g.kind), <TodoGroupKind>[
       TodoGroupKind.tomorrow,
-      TodoGroupKind.nextDays,
+      TodoGroupKind.day,
+      TodoGroupKind.day,
       TodoGroupKind.later,
     ]);
+    expect(result[1].day, DateTime(2026, 11, 13));
+    expect(_titles(result[1]), hasLength(2));
+    expect(result[2].day, DateTime(2026, 11, 15));
+    // 每天一组的键各不相同（折叠与动效按它对应）。
+    expect(result[1].key, isNot(result[2].key));
   });
 
   test('all groups by list with the inbox first and dangling lists in it', () {
@@ -207,8 +215,14 @@ void main() {
       snoozeMinutes: 30,
       hideContentOnLockScreen: true,
       smartParse: false,
+      swipeLeft: TodoSwipeAction.reschedule,
     );
     expect(TodoSettings.decode(custom.encode()), custom);
+    expect(
+      TodoSettings.decode('{"swipeLeft":"archive"}').swipeLeft,
+      TodoSwipeAction.delete,
+      reason: '认不出的左滑动作退回删除',
+    );
     expect(
       TodoSettings.decode('{"smartParse":"off"}').smartParse,
       isTrue,
@@ -222,6 +236,24 @@ void main() {
       TodoSettings.defaults,
     );
     expect(TodoSettings.decode('not json'), TodoSettings.defaults);
+  });
+
+  test('the daily digest time is kept only when it is on and valid', () {
+    const on = TodoSettings(digestMinute: 7 * 60 + 30);
+    expect(TodoSettings.decode(on.encode()).digestMinute, 7 * 60 + 30);
+    expect(
+      on.copyWith(clearDigest: true),
+      TodoSettings.defaults,
+      reason: '关掉后回到默认、设置键可以移除',
+    );
+    const other = TodoSettings(snoozeMinutes: 30);
+    expect(
+      other.encode(),
+      isNot(contains('digestMinute')),
+      reason: '关着时不写，旧设置升级后逐字节不变',
+    );
+    expect(TodoSettings.decode('{"digestMinute":1440}').digestMinute, isNull);
+    expect(TodoSettings.decode('{"digestMinute":"8:00"}').digestMinute, isNull);
   });
 
   test('sort moves old implicit manual to priority but keeps real choices', () {

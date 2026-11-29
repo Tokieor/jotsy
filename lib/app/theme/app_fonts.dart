@@ -9,6 +9,9 @@ const String kAppLightFontFamily = 'HarmonyOSSansSCLight';
 /// 内置字体的“较粗”档字族：同一批字体文件、整体重一档的字面映射。
 const String kAppHeavyFontFamily = 'HarmonyOSSansSCHeavy';
 
+/// 专注计时数字用的可变字体子集（Roboto Flex，仅数字与符号），见 `pubspec.yaml`。
+const String kFocusDigitsFontFamily = 'RobotoFlexDigits';
+
 /// 主题携带的字体选择：界面字体与日记内容字体。
 ///
 /// 输入：用户在“正文字体与排版”里选的字体及“用于整个界面”开关（由

@@ -17174,9 +17174,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get todoGroupTomorrow => 'Завтра';
 
   @override
-  String get todoGroupNextDays => 'Ближайшие 7 дней';
-
-  @override
   String get todoGroupLater => 'Позже';
 
   @override
@@ -17202,6 +17199,481 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get todoEmptySearch => 'Подходящих задач нет';
+
+  @override
+  String get todoEmptyTodayHint => 'Здесь появятся задачи на сегодня';
+
+  @override
+  String get todoEmptyPlanned => 'Нет запланированных задач';
+
+  @override
+  String get todoEmptyPlannedHint => 'Задачи с датой появятся здесь по дням';
+
+  @override
+  String get todoEmptyImportant => 'Нет задач с высоким приоритетом';
+
+  @override
+  String get todoEmptyImportantHint =>
+      'Добавьте !!! при вводе или выберите высокий приоритет';
+
+  @override
+  String get todoEmptyAll => 'Всё сделано';
+
+  @override
+  String get todoEmptyAllHint => 'Здесь появятся все невыполненные задачи';
+
+  @override
+  String get todoEmptyInbox => 'Входящие пусты';
+
+  @override
+  String get todoEmptyInboxHint => 'Сюда попадают задачи без списка';
+
+  @override
+  String get todoEmptyCompletedHint =>
+      'Выполненные задачи хранятся здесь по дням';
+
+  @override
+  String get todoEmptyListHint => 'Добавьте первую задачу выше';
+
+  @override
+  String todoDueInMinutes(int minutes) {
+    return 'Через $minutes мин';
+  }
+
+  @override
+  String get todoStepsExpand => 'Показать шаги';
+
+  @override
+  String get todoStepsCollapse => 'Скрыть шаги';
+
+  @override
+  String get todoReschedule => 'Перенести';
+
+  @override
+  String get todoSettingsSwipeLeft => 'Свайп влево';
+
+  @override
+  String get todoStreakTitle => 'История выполнения';
+
+  @override
+  String todoStreakSummary(int total, int streak) {
+    return 'Всего: $total · вовремя подряд: $streak';
+  }
+
+  @override
+  String todoStreakGridLabel(int weeks) {
+    return 'Выполнение за последние недели: $weeks';
+  }
+
+  @override
+  String todoStreakRangeWeeks(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Последние $weeks недели',
+      many: 'Последние $weeks недель',
+      few: 'Последние $weeks недели',
+      one: 'Последняя $weeks неделя',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoStreakLegendNotDone => 'Нет';
+
+  @override
+  String get todoStreakLegendDone => 'Готово';
+
+  @override
+  String todoStreakDayCompleted(String date) {
+    return '$date · Выполнено';
+  }
+
+  @override
+  String todoStreakDayCompletedTimes(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$date · Выполнено $count раза',
+      many: '$date · Выполнено $count раз',
+      few: '$date · Выполнено $count раза',
+      one: '$date · Выполнено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoStreakDayMissed(String date) {
+    return '$date · Не выполнено';
+  }
+
+  @override
+  String get todoStepsAllDoneComplete => 'Завершить и эту задачу';
+
+  @override
+  String get todoStepActions => 'Действия с шагом';
+
+  @override
+  String get todoStepToTodo => 'Сделать отдельной задачей';
+
+  @override
+  String get todoStepToTodoNotice => 'Шаг стал задачей';
+
+  @override
+  String get todoStepReorder => 'Перетащите, чтобы изменить порядок шага';
+
+  @override
+  String todoNoteChecklistToSteps(int count) {
+    return 'Превратить строки списка в шаги ($count)';
+  }
+
+  @override
+  String todoNoteOpenLink(String host) {
+    return 'Открыть $host';
+  }
+
+  @override
+  String todoPostponedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Перенесено $count раза',
+      many: 'Перенесено $count раз',
+      few: 'Перенесено $count раза',
+      one: 'Перенесено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoSeriesDoneCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Выполнено $count раза',
+      many: 'Выполнено $count раз',
+      few: 'Выполнено $count раза',
+      one: 'Выполнено $count раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoOccurrenceContext(String date) {
+    return 'Этот раз выполнен · Следующий: $date';
+  }
+
+  @override
+  String get todoOccurrenceContextEnded => 'Выполненный повтор задачи';
+
+  @override
+  String get todoViewNextOccurrence => 'Следующий';
+
+  @override
+  String get todoUncompletedRolledBackNotice =>
+      'Выполнение отменено, задача возвращена к этому повтору';
+
+  @override
+  String get todoUncompletedStandaloneNotice =>
+      'Восстановлено как разовая задача; расписание повторов не изменено';
+
+  @override
+  String todoQuickAddedCount(int count) {
+    return 'Добавлено: $count';
+  }
+
+  @override
+  String get todoQuickAddedUndo => 'Отменить добавление';
+
+  @override
+  String todoQuickSplitPrompt(int count) {
+    return 'Разбить на задачи ($count)?';
+  }
+
+  @override
+  String get todoQuickSplit => 'Разбить';
+
+  @override
+  String get todoQuickKeepOne => 'Оставить одной';
+
+  @override
+  String get todoDueThisWeekend => 'На выходных';
+
+  @override
+  String get todoDueInAWeek => 'Через неделю';
+
+  @override
+  String get todoPlanToday => 'Спланировать день';
+
+  @override
+  String get todoPlanOverdue => 'Просрочено';
+
+  @override
+  String get todoPlanSoon => 'Скоро срок';
+
+  @override
+  String get todoPlanImportant => 'Важное без даты';
+
+  @override
+  String get todoPlanRecent => 'Недавно добавлено';
+
+  @override
+  String get todoPlanAddToToday => 'На сегодня';
+
+  @override
+  String get todoPlanEmpty => 'Планировать больше нечего';
+
+  @override
+  String todoPlanPostponedHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Перенесено уже $count раза — разбить или отказаться?',
+      many: 'Перенесено уже $count раз — разбить или отказаться?',
+      few: 'Перенесено уже $count раза — разбить или отказаться?',
+      one: 'Перенесено уже $count раз — разбить или отказаться?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoPlanAddedOn(String date) {
+    return 'Добавлено: $date';
+  }
+
+  @override
+  String get todoWeekPrev => 'Предыдущая неделя';
+
+  @override
+  String get todoWeekNext => 'Следующая неделя';
+
+  @override
+  String todoWeekDaySummary(String date, int count) {
+    return '$date, задач: $count';
+  }
+
+  @override
+  String todoReviewWeekDone(int count) {
+    return 'Выполнено за неделю: $count';
+  }
+
+  @override
+  String todoReviewStreak(int days) {
+    return 'Дней подряд: $days';
+  }
+
+  @override
+  String get todoReviewChartLabel => 'Выполнено по дням за последние 7 дней';
+
+  @override
+  String get exploreModuleTodos => 'Задачи';
+
+  @override
+  String get exploreModuleTodosDesc =>
+      'Что осталось на сегодня, выполнено за неделю и серия дней';
+
+  @override
+  String get exploreTodosOpen => 'Открыть задачи';
+
+  @override
+  String get todoSearchFilterOpen => 'Открытые';
+
+  @override
+  String get todoSearchFilterHigh => 'Высокий приоритет';
+
+  @override
+  String get todoSearchFilterDated => 'С датой';
+
+  @override
+  String get todoSearchFilterStatus => 'Статус';
+
+  @override
+  String get todoFieldTags => 'Метки';
+
+  @override
+  String get todoTagSearchHint => 'Найти или создать метку';
+
+  @override
+  String todoTagCreate(String name) {
+    return 'Создать «$name»';
+  }
+
+  @override
+  String get todoTagRecent => 'Недавние';
+
+  @override
+  String get todoTagsEmptyHint =>
+      'Введите @метку при добавлении задачи или создайте её выше.';
+
+  @override
+  String todoTagLimitHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не больше $count метки на задачу',
+      many: 'Не больше $count меток на задачу',
+      few: 'Не больше $count меток на задачу',
+      one: 'Не больше $count метки на задачу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoTagsManageTitle => 'Управление метками';
+
+  @override
+  String get todoTagsManageEmpty => 'Меток пока нет';
+
+  @override
+  String todoTagUsage(int open, int total) {
+    return 'Открыто: $open · всего: $total';
+  }
+
+  @override
+  String get todoTagRename => 'Переименовать метку';
+
+  @override
+  String get todoTagRenameHint =>
+      'Если указать имя существующей метки, они объединятся.';
+
+  @override
+  String todoTagDeleteTitle(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String todoTagDeleteMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Метка будет снята с $count задачи. Сами задачи останутся.',
+      many: 'Метка будет снята с $count задач. Сами задачи останутся.',
+      few: 'Метка будет снята с $count задач. Сами задачи останутся.',
+      one: 'Метка будет снята с $count задачи. Сама задача останется.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoTagRenamedNotice(String name) {
+    return 'Переименовано в «$name»';
+  }
+
+  @override
+  String todoTagMergedNotice(String name) {
+    return 'Объединено с «$name»';
+  }
+
+  @override
+  String todoTagDeletedNotice(String name) {
+    return 'Метка «$name» удалена';
+  }
+
+  @override
+  String get todoBatchAddTag => 'Добавить метку';
+
+  @override
+  String todoBatchTaggedNotice(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Метка «$name» добавлена к $count задачи',
+      many: 'Метка «$name» добавлена к $count задачам',
+      few: 'Метка «$name» добавлена к $count задачам',
+      one: 'Метка «$name» добавлена к $count задаче',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoEmptyTag => 'С этой меткой задач нет';
+
+  @override
+  String get todoEmptyTagHint =>
+      'Задачи, добавленные здесь, получат эту метку.';
+
+  @override
+  String todoTagsMoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ещё $count метки',
+      many: 'Ещё $count меток',
+      few: 'Ещё $count метки',
+      one: 'Ещё $count метка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFieldSection => 'Раздел';
+
+  @override
+  String get todoSectionNone => 'Без раздела';
+
+  @override
+  String get todoSectionAdd => 'Добавить раздел';
+
+  @override
+  String get todoSectionNew => 'Новый раздел';
+
+  @override
+  String get todoSectionRename => 'Переименовать раздел';
+
+  @override
+  String get todoSectionNameHint => 'Название раздела';
+
+  @override
+  String get todoSectionMoveUp => 'Переместить выше';
+
+  @override
+  String get todoSectionMoveDown => 'Переместить ниже';
+
+  @override
+  String get todoSectionDelete => 'Удалить раздел';
+
+  @override
+  String todoSectionDeleteTitle(String name) {
+    return 'Удалить раздел «$name»?';
+  }
+
+  @override
+  String get todoSectionDeleteBody =>
+      'Задачи из него перейдут в «Без раздела».';
+
+  @override
+  String todoSectionDeleteWithTodos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалить и $count задачи в нём',
+      many: 'Удалить и $count задач в нём',
+      few: 'Удалить и $count задачи в нём',
+      one: 'Удалить и $count задачу в нём',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoSectionDeletedNotice(String name) {
+    return 'Раздел «$name» удалён';
+  }
+
+  @override
+  String todoSectionAddTo(String name) {
+    return 'Добавить в «$name»';
+  }
+
+  @override
+  String get todoSectionActions => 'Действия с разделом';
+
+  @override
+  String get todoBatchMoveToSection => 'Переместить в раздел';
+
+  @override
+  String todoBatchSectionMoved(int count, String name) {
+    return 'Перемещено в «$name»: $count';
+  }
 
   @override
   String todoSortLabel(String mode) {
@@ -17733,6 +18205,34 @@ class AppLocalizationsRu extends AppLocalizations {
       'На экране блокировки видно только, что есть напоминание; текст — после разблокировки';
 
   @override
+  String get todoSettingsDigest => 'Ежедневная сводка';
+
+  @override
+  String get todoSettingsDigestSubtitle =>
+      'Уведомление каждый день: сколько задач на сегодня и сколько просрочено';
+
+  @override
+  String get todoSettingsDigestTime => 'Время сводки';
+
+  @override
+  String todoDigestTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count задачи на сегодня',
+      many: '$count задач на сегодня',
+      few: '$count задачи на сегодня',
+      one: '$count задача на сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoDigestOverdue(int count) {
+    return 'Просрочено: $count';
+  }
+
+  @override
   String get todoSettingsDesktopNote =>
       'На компьютере напоминания появляются, только пока Jotsy открыт. Пока приложение закрыто, напоминания не всплывают.';
 
@@ -17742,7 +18242,38 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get todoSettingsReliabilityBody =>
-      'Некоторые системы ограничивают фоновые приложения. Если напоминания часто не срабатывают или опаздывают, разрешите Jotsy автозапуск, отключите для Jotsy оптимизацию батареи и проверьте, что разрешения «Уведомления» и «Будильники и напоминания» включены в настройках системы.';
+      'Напоминания планируются через системные будильники и не требуют, чтобы Jotsy оставался в фоне. Некоторые оболочки при очистке памяти или экономии заряда блокируют пробуждение — проверьте пункты выше.';
+
+  @override
+  String get todoSettingsBattery => 'Оптимизация батареи';
+
+  @override
+  String get todoSettingsBatteryUnrestricted => 'Без ограничений';
+
+  @override
+  String get todoSettingsBatteryRestricted =>
+      'Ограничено. Нажмите, чтобы разрешить';
+
+  @override
+  String get todoSettingsBatterySubtitle =>
+      'Отключите оптимизацию батареи, чтобы напоминания приходили вовремя, даже когда Jotsy закрыт';
+
+  @override
+  String get todoSettingsExactPermission => 'Будильники и напоминания';
+
+  @override
+  String get todoSettingsAutoStart => 'Автозапуск и работа в фоне';
+
+  @override
+  String get todoSettingsAutoStartSubtitle =>
+      'Откройте настройки системы и разрешите автозапуск, если телефон блокирует будильники после закрытия';
+
+  @override
+  String get todoSettingsReliabilityReady => 'Включено';
+
+  @override
+  String get todoSettingsReliabilityAction =>
+      'Выключено. Нажмите для настройки';
 
   @override
   String get todoReminderPermissionDenied =>
@@ -17892,9 +18423,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get todoMoveOverdueToToday => 'Всё на сегодня';
-
-  @override
-  String get todoMoveToToday => 'Перенести на сегодня';
 
   @override
   String get todoMoveToList => 'Переместить в список…';
@@ -18743,7 +19271,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeWidgetQuickActions => 'Действия';
 
   @override
-  String get homeWidgetQuickActionsHint => 'До 4. Первое выделяется.';
+  String get homeWidgetQuickActionsHint => 'До 5. Первое выделяется.';
 
   @override
   String get homeWidgetQuickActionWrite => 'Запись';
@@ -19230,6 +19758,425 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeWidgetSampleAnniversary2 => 'День рождения мамы';
+
+  @override
+  String get homeWidgetKindGlance => 'Обзор дня';
+
+  @override
+  String get homeWidgetKindGlanceDescription =>
+      'Дата, серия записей, задачи, настроение и воспоминания на одной плитке.';
+
+  @override
+  String get homeWidgetKindWeek => 'Эта неделя';
+
+  @override
+  String get homeWidgetKindWeekDescription =>
+      'Семь дней сразу: настроение, дни с записями и объём текста.';
+
+  @override
+  String get homeWidgetKindYearPixels => 'Год в пикселях';
+
+  @override
+  String get homeWidgetKindYearPixelsDescription =>
+      'Все 365 дней года в цветах настроения или двенадцать мини-календарей.';
+
+  @override
+  String get homeWidgetKindFocus => 'Фокус';
+
+  @override
+  String get homeWidgetKindFocusDescription =>
+      'Минуты фокуса за сегодня на кольце цели и запуск сессии в одно касание.';
+
+  @override
+  String get homeWidgetKindNotebook => 'Блокнот';
+
+  @override
+  String get homeWidgetKindNotebookDescription =>
+      'Обложка блокнота на главном экране, прогресс цели и кнопка быстрой записи.';
+
+  @override
+  String get homeWidgetKindTimeProgress => 'Ход времени';
+
+  @override
+  String get homeWidgetKindTimeProgressDescription =>
+      'Сколько прошло от дня, недели, месяца и года на волнистых шкалах.';
+
+  @override
+  String get homeWidgetLockedDetail =>
+      'Нажмите, чтобы разблокировать. Годовщины, задачи и статистика остаются видимыми.';
+
+  @override
+  String get homeWidgetOpenToSetup => 'Откройте Jotsy для настройки';
+
+  @override
+  String homeWidgetWeekNumber(int week) {
+    return 'Неделя $week';
+  }
+
+  @override
+  String homeWidgetWordsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count слова',
+      many: '$count слов',
+      few: '$count слова',
+      one: '$count слово',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetGlanceStreakLabel => 'Серия';
+
+  @override
+  String get homeWidgetGlanceTodoLabel => 'Задачи';
+
+  @override
+  String get homeWidgetGlanceMoodLabel => 'Настроение дня';
+
+  @override
+  String homeWidgetGlanceStreakUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'дня подряд',
+      many: 'дней подряд',
+      few: 'дня подряд',
+      one: 'день подряд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetMonthMoodCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Настроение $count дня',
+      many: 'Настроение $count дней',
+      few: 'Настроение $count дня',
+      one: 'Настроение $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetTodosRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count',
+      many: 'Осталось $count',
+      few: 'Осталось $count',
+      one: 'Осталась $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetTodosCompletedGroup => 'Выполнено';
+
+  @override
+  String get homeWidgetTodosOpenAll => 'Открыть задачи';
+
+  @override
+  String get homeWidgetStatsBestLabel => 'Рекорд';
+
+  @override
+  String homeWidgetStatsStreakHeading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Серия $count дня',
+      many: 'Серия $count дней',
+      few: 'Серия $count дня',
+      one: 'Серия $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetStatsRecordBeat(int best, int need) {
+    return 'Рекорд $best дн. · ещё $need до нового';
+  }
+
+  @override
+  String get homeWidgetStatsRecordNew => 'Новый личный рекорд!';
+
+  @override
+  String get homeWidgetStatsMonthlyGoal => 'Цель на месяц';
+
+  @override
+  String get homeWidgetStatsMonthlyGoalOff => 'Выкл.';
+
+  @override
+  String get homeWidgetStatsMonthlyGoalHint =>
+      'Показывается волнистой шкалой в размере 4×4.';
+
+  @override
+  String homeWidgetStatsGoalProgress(int current, int goal) {
+    return '$current / $goal';
+  }
+
+  @override
+  String get homeWidgetStatsMonthShort => 'Месяц';
+
+  @override
+  String get homeWidgetStatsMonthWordsShort => 'Слова';
+
+  @override
+  String get homeWidgetStatsYearShort => 'Год';
+
+  @override
+  String get homeWidgetStatsHalfYear => 'За полгода';
+
+  @override
+  String homeWidgetStatsMonthSummary(String entries, String words) {
+    return '$entries зап. · $words слов';
+  }
+
+  @override
+  String get homeWidgetPhotoShape => 'Форма';
+
+  @override
+  String get homeWidgetPhotoShapeFull => 'Во всю';
+
+  @override
+  String get homeWidgetPhotoShapeClover => 'Клевер';
+
+  @override
+  String get homeWidgetPhotoShapeCookie12 => 'Печенье 12';
+
+  @override
+  String get homeWidgetPhotoShapeCookie9 => 'Печенье 9';
+
+  @override
+  String homeWidgetYearPixelsTitle(String year) {
+    return 'Настроение $year';
+  }
+
+  @override
+  String get homeWidgetYearPixelsSad => 'Грустно';
+
+  @override
+  String get homeWidgetYearPixelsHappy => 'Отлично';
+
+  @override
+  String homeWidgetYearPixelsLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Записано $count дня',
+      many: 'Записано $count дней',
+      few: 'Записано $count дня',
+      one: 'Записан $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetYearPixelsHappyShare(String percent) {
+    return 'Хороших дней $percent';
+  }
+
+  @override
+  String get homeWidgetYearPixelsShowLegend => 'Показать легенду';
+
+  @override
+  String get homeWidgetYearPixelsShowSummary => 'Итоги года';
+
+  @override
+  String get homeWidgetFocusTitle => 'Фокус сегодня';
+
+  @override
+  String get homeWidgetFocusStart => 'Начать фокус';
+
+  @override
+  String get homeWidgetFocusStartShort => 'Старт';
+
+  @override
+  String get homeWidgetFocusMinutesUnit => 'мин';
+
+  @override
+  String homeWidgetFocusMinutesShort(int count) {
+    return '$count мин';
+  }
+
+  @override
+  String homeWidgetFocusSummary(int minutes) {
+    return 'Сегодня $minutes мин';
+  }
+
+  @override
+  String homeWidgetFocusGoalRounds(int goal, int rounds) {
+    return 'Цель $goal · $rounds раундов';
+  }
+
+  @override
+  String homeWidgetFocusRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count раунда',
+      many: '$count раундов',
+      few: '$count раунда',
+      one: '$count раунд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetFocusEmpty => 'Сегодня ещё нет сессий';
+
+  @override
+  String get homeWidgetFocusDailyGoal => 'Цель на день';
+
+  @override
+  String get homeWidgetFocusShowSessions => 'Сессии за сегодня';
+
+  @override
+  String get homeWidgetFocusUntitled => 'Свободный фокус';
+
+  @override
+  String get homeWidgetNotebookEmpty => 'Нет доступных блокнотов';
+
+  @override
+  String get homeWidgetNotebookGoalDay => 'Цель на день';
+
+  @override
+  String get homeWidgetNotebookGoalWeek => 'Цель на неделю';
+
+  @override
+  String get homeWidgetNotebookGoalMonth => 'Цель на месяц';
+
+  @override
+  String homeWidgetNotebookGoalShortDay(int current, int target) {
+    return 'Сегодня $current / $target';
+  }
+
+  @override
+  String homeWidgetNotebookGoalShortWeek(int current, int target) {
+    return 'Неделя $current / $target';
+  }
+
+  @override
+  String homeWidgetNotebookGoalShortMonth(int current, int target) {
+    return 'Месяц $current / $target';
+  }
+
+  @override
+  String homeWidgetNotebookCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записи',
+      many: '$count записей',
+      few: '$count записи',
+      one: '$count запись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetNotebookUpdated(String date) {
+    return 'Обновлено: $date';
+  }
+
+  @override
+  String homeWidgetNotebookLastDate(String date) {
+    return 'Последняя $date';
+  }
+
+  @override
+  String get homeWidgetNotebookShowGoal => 'Цель письма';
+
+  @override
+  String get homeWidgetNotebookShowDesc => 'Описание';
+
+  @override
+  String get homeWidgetNotebookPick => 'Блокнот';
+
+  @override
+  String get homeWidgetNotebookPickAuto => 'Первый блокнот';
+
+  @override
+  String get homeWidgetTimePeriod => 'В малом размере';
+
+  @override
+  String get homeWidgetTimeDay => 'Сегодня';
+
+  @override
+  String get homeWidgetTimeWeek => 'Неделя';
+
+  @override
+  String get homeWidgetTimeMonth => 'Месяц';
+
+  @override
+  String get homeWidgetTimeYear => 'Год';
+
+  @override
+  String get homeWidgetTimePassed => 'Прошло';
+
+  @override
+  String homeWidgetTimePassedLabel(String period) {
+    return '$period прошло';
+  }
+
+  @override
+  String homeWidgetTimeDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count дня',
+      many: 'Осталось $count дней',
+      few: 'Осталось $count дня',
+      one: 'Остался $count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeWidgetTimeHoursLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count часа',
+      many: 'Осталось $count часов',
+      few: 'Осталось $count часа',
+      one: 'Остался $count час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeWidgetGlanceShowStreak => 'Серия записей';
+
+  @override
+  String get homeWidgetGlanceShowAnniversary => 'Ближайшая годовщина';
+
+  @override
+  String get homeWidgetGlanceShowOnThisDay => 'В этот день';
+
+  @override
+  String get homeWidgetWeekShowWords => 'Столбцы слов';
+
+  @override
+  String homeWidgetYearsAgoShort(int years) {
+    return '$years г. назад';
+  }
+
+  @override
+  String get homeWidgetSampleNotebookName => 'Путевые заметки';
+
+  @override
+  String get homeWidgetSampleNotebookDesc => 'Города, еда и люди в дороге';
+
+  @override
+  String get homeWidgetSampleFocus1 => 'Еженедельный отчёт';
+
+  @override
+  String get homeWidgetSampleFocus2 => 'Чтение';
 
   @override
   String get mindMapRootPlaceholder => 'Центральная тема';
@@ -20292,4 +21239,980 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsDefaultMediaThumbnailSubtitle =>
       'Новые изображения и видео по умолчанию вставляются в виде компактных миниатюр';
+
+  @override
+  String get aiTaskTodos => 'Разбор и упорядочивание задач';
+
+  @override
+  String get aiModuleTodos => 'Помощник для задач';
+
+  @override
+  String get aiModuleTodosSubtitle =>
+      'Разбить задачу на шаги и превратить абзац в несколько задач';
+
+  @override
+  String get aiPromptTodoSystem =>
+      'Задача — помочь пользователю с задачами: опирайся только на то, что он дал, не придумывай подробностей, пиши кратко и так, чтобы можно было сразу приступить.';
+
+  @override
+  String get aiPromptTodoStepsInstruction =>
+      'Разбей задачу ниже на 3–8 конкретных выполнимых шагов в том порядке, в каком их нужно делать. По одному шагу в строке, без нумерации, маркеров и пояснений, не длиннее 12 слов; не повторяй уже существующие шаги. Выведи только сами шаги.';
+
+  @override
+  String get aiPromptTodoFieldTitle => 'Задача';
+
+  @override
+  String get aiPromptTodoFieldNote => 'Заметка';
+
+  @override
+  String aiPromptTodoExistingSteps(String steps) {
+    return 'Уже есть шаги:\n$steps';
+  }
+
+  @override
+  String get aiPromptTodoOrganizeInstruction =>
+      'Преврати текст ниже в отдельные задачи — по одному конкретному делу в каждой, в исходном порядке. Каждую задачу запиши одним JSON-объектом в строке (JSON Lines); не оборачивай их в массив или блок кода и ничего больше не выводи. Поля: title — короткое название задачи без даты, времени и названия списка; date — срок в формате YYYY-MM-DD, выражения вроде «завтра» или «в следующую среду» считай от сегодняшнего дня, если срок не упомянут — не пиши; time — время срока HH:mm (24 часа), только если есть дата; priority — целое число от 0 до 3 (3 — самое важное), только если в тексте сказано о срочности; list — ровно одно название из списков пользователя, если ничего не подходит — не пиши; tags — от 0 до 3 коротких меток, лучше из уже существующих меток задач пользователя. Формат каждой строки:';
+
+  @override
+  String aiPromptTodoToday(String date) {
+    return 'Сегодня $date.';
+  }
+
+  @override
+  String aiPromptTodoLists(String names) {
+    return 'Списки пользователя: $names';
+  }
+
+  @override
+  String aiPromptTodoTags(String names) {
+    return 'Существующие метки задач пользователя: $names';
+  }
+
+  @override
+  String get todoAiBreakdown => 'Разбить с ИИ';
+
+  @override
+  String get todoAiOrganize => 'Разложить на задачи с ИИ';
+
+  @override
+  String get todoAiStepsTitle => 'Предложенные шаги';
+
+  @override
+  String get todoAiOrganizeTitle => 'Предложенные задачи';
+
+  @override
+  String get todoAiGenerating => 'Генерация…';
+
+  @override
+  String get todoAiDiscard => 'Отбросить';
+
+  @override
+  String todoAiUseSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Добавить $count шага',
+      many: 'Добавить $count шагов',
+      few: 'Добавить $count шага',
+      one: 'Добавить $count шаг',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoAiAddTodos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Добавить $count задачи',
+      many: 'Добавить $count задач',
+      few: 'Добавить $count задачи',
+      one: 'Добавить $count задачу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoAiNothing =>
+      'Ничего подходящего не получилось. Попробуйте сформулировать иначе.';
+
+  @override
+  String todoAiKeep(String title) {
+    return 'Оставить «$title»';
+  }
+
+  @override
+  String get todoFocusTitle => 'Фокус';
+
+  @override
+  String get todoFocusAction => 'Начать фокус';
+
+  @override
+  String todoFocusPhaseFocus(int round, int total) {
+    return 'Фокус · раунд $round из $total';
+  }
+
+  @override
+  String get todoFocusPhaseShortBreak => 'Короткий перерыв';
+
+  @override
+  String get todoFocusPhaseLongBreak => 'Длинный перерыв';
+
+  @override
+  String get todoFocusPaused => 'Пауза';
+
+  @override
+  String get todoFocusPause => 'Пауза';
+
+  @override
+  String get todoFocusResume => 'Продолжить';
+
+  @override
+  String get todoFocusExtend => 'Ещё 5 минут';
+
+  @override
+  String get todoFocusStop => 'Завершить';
+
+  @override
+  String get todoFocusSkipBreak => 'Пропустить перерыв';
+
+  @override
+  String get todoFocusDoneTitle => 'Фокус завершён';
+
+  @override
+  String todoFocusDoneBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Фокус $count минуты',
+      many: 'Фокус $count минут',
+      few: 'Фокус $count минуты',
+      one: 'Фокус $count минуту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusStartBreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Перерыв $count минуты',
+      many: 'Перерыв $count минут',
+      few: 'Перерыв $count минуты',
+      one: 'Перерыв $count минуту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusAgain => 'Ещё раунд';
+
+  @override
+  String get todoFocusCompleteTodo => 'Выполнить задачу';
+
+  @override
+  String get todoFocusBreakDoneTitle => 'Перерыв окончен';
+
+  @override
+  String todoFocusStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Фокус на $count минуты',
+      many: 'Фокус на $count минут',
+      few: 'Фокус на $count минуты',
+      one: 'Фокус на $count минуту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusStoppedNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Записано $count минуты фокуса',
+      many: 'Записано $count минут фокуса',
+      few: 'Записаны $count минуты фокуса',
+      one: 'Записана $count минута фокуса',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusHoursMinutes(int hours, int minutes) {
+    return '$hours ч $minutes мин';
+  }
+
+  @override
+  String todoFocusMinutes(int count) {
+    return '$count мин';
+  }
+
+  @override
+  String todoFocusTotal(String duration) {
+    return 'Всего фокуса: $duration';
+  }
+
+  @override
+  String todoReviewFocusWeek(String duration) {
+    return 'Фокус за неделю: $duration';
+  }
+
+  @override
+  String todoFocusBannerRunning(String time) {
+    return 'Фокус · $time';
+  }
+
+  @override
+  String todoFocusBannerBreak(String time) {
+    return 'Перерыв · $time';
+  }
+
+  @override
+  String get todoFocusBannerPaused => 'Фокус на паузе';
+
+  @override
+  String get todoFocusBannerEnded => 'Время вышло — нажмите, чтобы продолжить';
+
+  @override
+  String get todoFocusChannelName => 'Таймер фокуса';
+
+  @override
+  String get todoFocusChannelDescription =>
+      'Обратный отсчёт и сигналы окончания фокуса и перерывов';
+
+  @override
+  String todoFocusRunningTitle(String title) {
+    return 'Фокус · $title';
+  }
+
+  @override
+  String get todoFocusRunningUntitled => 'Фокус';
+
+  @override
+  String get todoFocusBreakRunningTitle => 'Перерыв';
+
+  @override
+  String get todoFocusEndTitle => 'Фокус завершён';
+
+  @override
+  String todoFocusEndBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count минуты фокуса — пора отдохнуть',
+      many: '$count минут фокуса — пора отдохнуть',
+      few: '$count минуты фокуса — пора отдохнуть',
+      one: '$count минута фокуса — пора отдохнуть',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusBreakEndTitle => 'Перерыв окончен';
+
+  @override
+  String get todoFocusBreakEndBody =>
+      'Начните следующий раунд, когда будете готовы';
+
+  @override
+  String get todoSettingsFocusGroup => 'Таймер фокуса';
+
+  @override
+  String get todoSettingsFocusLength => 'Длительность фокуса (мин)';
+
+  @override
+  String get todoSettingsShortBreak => 'Короткий перерыв (мин)';
+
+  @override
+  String get todoSettingsLongBreak => 'Длинный перерыв (мин)';
+
+  @override
+  String get todoSettingsLongBreakEvery => 'Длинный перерыв каждые … раунда';
+
+  @override
+  String get settingsFeaturesTodoFocus => 'Таймер фокуса';
+
+  @override
+  String get settingsFeaturesTodoFocusSubtitle =>
+      'Фокус и перерывы по методу помидора с учётом времени по задачам';
+
+  @override
+  String todoFocusRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count раунда',
+      many: '$count раундов',
+      few: '$count раунда',
+      one: '$count раунд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todoFocusEndsAt(String time) {
+    return 'До $time';
+  }
+
+  @override
+  String todoFocusTodayTotal(String duration) {
+    return 'Сегодня · $duration';
+  }
+
+  @override
+  String get todoFocusReadyHint => 'Готово к фокусу';
+
+  @override
+  String get todoFocusFreeSession => 'Свободный фокус';
+
+  @override
+  String get todoFocusPickTodo => 'Выбрать задачу';
+
+  @override
+  String get todoFocusNoOpenTodos => 'Нет активных задач';
+
+  @override
+  String get todoFocusRhythm => 'Ритм фокуса';
+
+  @override
+  String get todoFocusZenEnter => 'Минимальный вид';
+
+  @override
+  String get todoFocusZenExit => 'Показать детали';
+
+  @override
+  String todoFocusRhythmSummary(int focus, int shortBreak, int every) {
+    return 'Фокус $focus мин · отдых $shortBreak мин · длинный каждые $every';
+  }
+
+  @override
+  String get todoFocusExtendShort => '+5 м';
+
+  @override
+  String get todoFocusKeyboardHint =>
+      'Пробел пауза/старт · + ещё 5 мин · Esc назад';
+
+  @override
+  String get todoFocusOpenTodoDetails => 'Открыть детали задачи';
+
+  @override
+  String get todoFocusCustomize => 'Настройка фокуса';
+
+  @override
+  String get todoFocusReset => 'Сбросить';
+
+  @override
+  String get todoFocusResetConfirm => 'Нажмите ещё раз для сброса';
+
+  @override
+  String get todoFocusResetDone => 'Настройки фокуса сброшены по умолчанию';
+
+  @override
+  String get todoFocusLinkTodoTitle => 'Связать задачу';
+
+  @override
+  String get todoFocusZenNeedRunning =>
+      'Запустите таймер для минимального вида';
+
+  @override
+  String todoFocusPhaseShortBreakMin(int minutes) {
+    return 'Перерыв · $minutes мин';
+  }
+
+  @override
+  String todoFocusPhaseLongBreakMin(int minutes) {
+    return 'Длинный перерыв · $minutes мин';
+  }
+
+  @override
+  String todoFocusRoundCompleted(int round) {
+    return 'Раунд $round завершён';
+  }
+
+  @override
+  String get todoFocusDurationLabel => 'Длительность';
+
+  @override
+  String get todoFocusInProgress => 'Фокус';
+
+  @override
+  String todoFocusPercentDone(int percent) {
+    return 'Готово $percent%';
+  }
+
+  @override
+  String get todoFocusShortBreakRunning => 'Перерыв';
+
+  @override
+  String get todoFocusLongBreakRunning => 'Длинный перерыв';
+
+  @override
+  String get todoFocusBreathInhale => 'Вдох';
+
+  @override
+  String get todoFocusBreathExhale => 'Выдох';
+
+  @override
+  String todoFocusStartNowEndsAt(String time) {
+    return 'Сейчас — до $time';
+  }
+
+  @override
+  String todoFocusEndsAtCompact(String time) {
+    return 'До $time';
+  }
+
+  @override
+  String todoFocusElapsedMinutes(int count) {
+    return 'В фокусе $count мин';
+  }
+
+  @override
+  String todoFocusCountupTotal(int minutes) {
+    return 'Всего $minutes мин';
+  }
+
+  @override
+  String todoFocusCountupTotalEndsAt(int minutes, String time) {
+    return 'Всего $minutes мин · до $time';
+  }
+
+  @override
+  String get todoFocusBreakTipWalk => 'Встаньте и посмотрите вдаль';
+
+  @override
+  String get todoFocusBreakTipWater => 'Выпейте воды и разомните плечи';
+
+  @override
+  String get todoFocusBreakTipEyes => 'Закройте глаза и немного отдохните';
+
+  @override
+  String get todoFocusMinuteUnit => 'мин';
+
+  @override
+  String get todoFocusHourUnit => 'ч';
+
+  @override
+  String get todoFocusMinutesUnit => 'мин';
+
+  @override
+  String todoFocusHoursOnly(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа',
+      many: '$hours часов',
+      few: '$hours часа',
+      one: '$hours час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusDragHint => 'Тяните по кругу с шагом 5 мин';
+
+  @override
+  String todoFocusDragHintCustom(int minutes) {
+    return 'Свои $minutes мин · тяните для настройки';
+  }
+
+  @override
+  String get todoFocusStartAction => 'Начать фокус';
+
+  @override
+  String get todoFocusHoldToStopLabel => 'Завершить (удерживать)';
+
+  @override
+  String get todoFocusHoldToStopHint => 'Удерживайте, чтобы завершить сеанс';
+
+  @override
+  String get todoFocusSkipShort => 'Пропуск';
+
+  @override
+  String get todoFocusExtendFloat => '+5 мин';
+
+  @override
+  String todoFocusMaxDurationNotice(int hours) {
+    return 'Максимальная длительность — $hours ч';
+  }
+
+  @override
+  String get todoFocusTooShortNotice => 'Меньше минуты — сеанс не сохранён';
+
+  @override
+  String get todoFocusBreakSkipped => 'Перерыв пропущен';
+
+  @override
+  String get todoFocusNoTodoTitle => 'Без задачи';
+
+  @override
+  String get todoFocusNoTodoSubtitle => 'Только таймер, без привязки к задаче';
+
+  @override
+  String get todoFocusRunNoTodoTitle => 'Задача не выбрана';
+
+  @override
+  String get todoFocusRunNoTodoSubtitle =>
+      'Нажмите, чтобы выбрать и записать сеанс';
+
+  @override
+  String todoFocusCycleCardTitle(int every, int round) {
+    return '$every в цикле · раунд $round';
+  }
+
+  @override
+  String todoFocusCycleCardMeta(int focus, int shortBreak, int longBreak) {
+    return 'Фокус $focus · кор. $shortBreak · длин. $longBreak мин';
+  }
+
+  @override
+  String get todoFocusTodayHeading => 'Сегодня в фокусе';
+
+  @override
+  String todoFocusSessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сеанса',
+      many: '$count сеансов',
+      few: '$count сеанса',
+      one: '$count сеанс',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todoFocusStepsAllDone => 'Все шаги выполнены';
+
+  @override
+  String get todoFocusEndedBreakTitle => 'Перерыв окончен';
+
+  @override
+  String todoFocusEndedFocusSub(String duration, int round, int total) {
+    return '$duration · раунд $round из $total';
+  }
+
+  @override
+  String todoFocusEndedBreakSub(int round, int total, int minutes) {
+    return 'Далее раунд $round из $total · $minutes мин';
+  }
+
+  @override
+  String get todoFocusSummaryTodo => 'Задача';
+
+  @override
+  String get todoFocusSummaryToday => 'Сегодня';
+
+  @override
+  String get todoFocusSummaryCycle => 'Цикл';
+
+  @override
+  String todoFocusStartLongBreak(int count) {
+    return 'Длинный перерыв $count мин';
+  }
+
+  @override
+  String get todoFocusTodoCompleted => 'Задача выполнена';
+
+  @override
+  String todoFocusAutoStartCancel(int seconds) {
+    return 'Автостарт через $seconds с · Отмена';
+  }
+
+  @override
+  String get todoFocusTabLook => 'Вид';
+
+  @override
+  String get todoFocusTabDigits => 'Цифры';
+
+  @override
+  String get todoFocusTabMotion => 'Анимация';
+
+  @override
+  String get todoFocusTabSound => 'Звук';
+
+  @override
+  String get todoFocusTabRhythm => 'Ритм';
+
+  @override
+  String get todoFocusSecPresets => 'Пресеты';
+
+  @override
+  String get todoFocusSecDial => 'Циферблат';
+
+  @override
+  String get todoFocusSecShape => 'Форма';
+
+  @override
+  String get todoFocusSecColor => 'Цвет';
+
+  @override
+  String get todoFocusSecBackdrop => 'Фон';
+
+  @override
+  String get todoFocusSecTypography => 'Шрифт';
+
+  @override
+  String get todoFocusSecCountMode => 'Отсчёт';
+
+  @override
+  String get todoFocusSecDigitAnim => 'Смена цифр';
+
+  @override
+  String get todoFocusSecDisplay => 'Показ';
+
+  @override
+  String get todoFocusSecMotionStyle => 'Стиль анимации';
+
+  @override
+  String get todoFocusSecMotionDetails => 'Детали';
+
+  @override
+  String get todoFocusSecAmbience => 'Фоновый звук';
+
+  @override
+  String get todoFocusSecSoundPrompts => 'Сигналы';
+
+  @override
+  String get todoFocusSecDurations => 'Длительность';
+
+  @override
+  String get todoFocusSecFlow => 'Процесс';
+
+  @override
+  String get todoFocusPresetPetal => 'Лепесток';
+
+  @override
+  String get todoFocusPresetPetalSub => 'Волна · По умолч.';
+
+  @override
+  String get todoFocusPresetTide => 'Прилив';
+
+  @override
+  String get todoFocusPresetWatch => 'Часы';
+
+  @override
+  String get todoFocusPresetTomato => 'Томат';
+
+  @override
+  String get todoFocusPresetGrove => 'Роща';
+
+  @override
+  String get todoFocusPresetBlank => 'Воздух';
+
+  @override
+  String get todoFocusDialWave => 'Волна';
+
+  @override
+  String get todoFocusDialLiquid => 'Жидкость';
+
+  @override
+  String get todoFocusDialTicks => 'Шкала';
+
+  @override
+  String get todoFocusDialSector => 'Сектор';
+
+  @override
+  String get todoFocusDialBeads => 'Бусины';
+
+  @override
+  String get todoFocusDialMinimal => 'Минимал';
+
+  @override
+  String get todoFocusStateFocus => 'Фокус';
+
+  @override
+  String get todoFocusStateBreak => 'Отдых';
+
+  @override
+  String get todoFocusStatePause => 'Пауза';
+
+  @override
+  String get todoFocusStateDone => 'Готово';
+
+  @override
+  String get todoFocusShapeCircle => 'Круг';
+
+  @override
+  String get todoFocusShapeSquircle => 'Сквиркл';
+
+  @override
+  String get todoFocusShapeCookie4 => 'Печенье 4';
+
+  @override
+  String get todoFocusShapeCookie6 => 'Печенье 6';
+
+  @override
+  String get todoFocusShapeCookie9 => 'Печенье 9';
+
+  @override
+  String get todoFocusShapeCookie12 => 'Печенье 12';
+
+  @override
+  String get todoFocusShapeClover4 => 'Клевер 4';
+
+  @override
+  String get todoFocusShapeClover8 => 'Клевер 8';
+
+  @override
+  String get todoFocusShapeFlower => 'Цветок';
+
+  @override
+  String get todoFocusShapePuffy => 'Облачко';
+
+  @override
+  String get todoFocusShapeSunny => 'Солнце';
+
+  @override
+  String get todoFocusShapeVerySunny => 'Яркое солнце';
+
+  @override
+  String get todoFocusShapeSoftBurst => 'Мягкий луч';
+
+  @override
+  String get todoFocusShapeBurst => 'Вспышка';
+
+  @override
+  String get todoFocusShapePentagon => 'Пятиугольник';
+
+  @override
+  String get todoFocusShapeHexagon => 'Шестиугольник';
+
+  @override
+  String get todoFocusShapeDiamond => 'Ромб';
+
+  @override
+  String get todoFocusShapeTriangle => 'Треугольник';
+
+  @override
+  String get todoFocusSeedApp => 'Как в теме';
+
+  @override
+  String get todoFocusSeedOcean => 'Океан';
+
+  @override
+  String get todoFocusSeedTeal => 'Бирюза';
+
+  @override
+  String get todoFocusSeedForest => 'Лес';
+
+  @override
+  String get todoFocusSeedOlive => 'Олива';
+
+  @override
+  String get todoFocusSeedAmber => 'Янтарь';
+
+  @override
+  String get todoFocusSeedTomato => 'Томат';
+
+  @override
+  String get todoFocusSeedRose => 'Роза';
+
+  @override
+  String get todoFocusSeedViolet => 'Фиалка';
+
+  @override
+  String get todoFocusSeedGray => 'Графит';
+
+  @override
+  String get todoFocusBreakTertiary => 'Третий цвет для перерыва';
+
+  @override
+  String get todoFocusAmbientShapes => 'Плавающие фигуры на фоне';
+
+  @override
+  String get todoFocusZenBackdrop => 'Фон минимального вида';
+
+  @override
+  String get todoFocusZenBackdropTheme => 'По теме';
+
+  @override
+  String get todoFocusZenBackdropDark => 'Тёмный';
+
+  @override
+  String get todoFocusDigitWeight => 'Насыщенность';
+
+  @override
+  String get todoFocusDigitWidth => 'Ширина';
+
+  @override
+  String get todoFocusDigitScale => 'Размер';
+
+  @override
+  String get todoFocusWeightThin => 'Тонкий';
+
+  @override
+  String get todoFocusWeightExtraLight => 'Сверхлёгкий';
+
+  @override
+  String get todoFocusWeightLight => 'Лёгкий';
+
+  @override
+  String get todoFocusWeightRegular => 'Обычный';
+
+  @override
+  String get todoFocusWeightMedium => 'Средний';
+
+  @override
+  String get todoFocusWeightSemiBold => 'Полужирный';
+
+  @override
+  String get todoFocusWeightBold => 'Жирный';
+
+  @override
+  String get todoFocusWeightExtraBold => 'Сверхжирный';
+
+  @override
+  String get todoFocusWeightBlack => 'Чёрный';
+
+  @override
+  String get todoFocusWidthNarrow => 'Узкий';
+
+  @override
+  String get todoFocusWidthNormal => 'Обычный';
+
+  @override
+  String get todoFocusWidthWide => 'Широкий';
+
+  @override
+  String get todoFocusModeCountdown => 'Обратный';
+
+  @override
+  String get todoFocusModeCountup => 'Прямой';
+
+  @override
+  String get todoFocusAnimRoll => 'Прокрутка';
+
+  @override
+  String get todoFocusAnimFade => 'Плавная';
+
+  @override
+  String get todoFocusAnimNone => 'Мгновенно';
+
+  @override
+  String get todoFocusShowSeconds => 'Показывать секунды';
+
+  @override
+  String get todoFocusShowSecondsSub => 'Без секунд показываются только минуты';
+
+  @override
+  String get todoFocusShowPercent => 'Показывать прогресс';
+
+  @override
+  String get todoFocusShowEndTime => 'Показывать время окончания';
+
+  @override
+  String get todoFocusMotionExpressive => 'Выразительный';
+
+  @override
+  String get todoFocusMotionStandard => 'Стандартный';
+
+  @override
+  String get todoFocusWaveAmp => 'Амплитуда волны';
+
+  @override
+  String get todoFocusWaveFlat => 'Ровная';
+
+  @override
+  String get todoFocusShapeSpin => 'Вращение формы';
+
+  @override
+  String get todoFocusShapeStill => 'Неподвижно';
+
+  @override
+  String get todoFocusBreathing => 'Дыхание в перерыве';
+
+  @override
+  String get todoFocusBreathingSub => 'Вдох 4 с, выдох 6 с';
+
+  @override
+  String get todoFocusCelebrate => 'Конфетти при завершении';
+
+  @override
+  String get todoFocusPausePulse => 'Пульсация цифр на паузе';
+
+  @override
+  String get todoFocusAmbienceNone => 'Выкл';
+
+  @override
+  String get todoFocusAmbienceRain => 'Дождь';
+
+  @override
+  String get todoFocusAmbienceOcean => 'Океан';
+
+  @override
+  String get todoFocusAmbienceBrown => 'Коричневый шум';
+
+  @override
+  String get todoFocusAmbienceFire => 'Костёр';
+
+  @override
+  String get todoFocusAmbienceVolume => 'Громкость фона';
+
+  @override
+  String get todoFocusChimeVolume => 'Громкость сигнала';
+
+  @override
+  String get todoFocusTickVolume => 'Громкость тиканья';
+
+  @override
+  String get todoFocusSoundChime => 'Звук завершения';
+
+  @override
+  String get todoFocusSoundTick => 'Тиканье секунд';
+
+  @override
+  String get todoFocusSoundDuringBreak => 'Оставлять фоновый звук в перерыве';
+
+  @override
+  String get todoFocusSoundTestChime => 'Прослушать сигнал';
+
+  @override
+  String get todoFocusDurationFocus => 'Фокус';
+
+  @override
+  String get todoFocusDurationShortBreak => 'Короткий перерыв';
+
+  @override
+  String get todoFocusDurationLongBreak => 'Длинный перерыв';
+
+  @override
+  String get todoFocusDurationLongBreakEvery => 'Интервал длинного';
+
+  @override
+  String todoFocusEveryNRounds(int count) {
+    return 'Каждые $count';
+  }
+
+  @override
+  String todoFocusCycleTotalSummary(int every, String total, String focus) {
+    return 'Цикл $every раунд., ~$total (фокус $focus)';
+  }
+
+  @override
+  String get todoFocusAutoStartBreak => 'Автостарт перерыва';
+
+  @override
+  String get todoFocusAutoStartBreakSub => '5 секунд на отмену';
+
+  @override
+  String get todoFocusAutoStartFocus => 'Автостарт следующего фокуса';
+
+  @override
+  String get todoFocusAutoStartFocusSub => '5 секунд на отмену';
+
+  @override
+  String get todoFocusHoldToStop => 'Удержание для остановки';
+
+  @override
+  String get todoFocusHoldToStopSub => 'Защита от случайного нажатия';
+
+  @override
+  String get todoFocusKeepScreenOn => 'Не выключать экран';
+
+  @override
+  String get todoFocusKeepScreenOnSub => 'Обычный режим при паузе и завершении';
 }

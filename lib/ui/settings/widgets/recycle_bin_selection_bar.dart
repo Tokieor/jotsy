@@ -6,6 +6,7 @@ import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/expressive_motion.dart';
 import '../../app_surface/widgets/app_glass_field.dart';
 import '../../widgets/form_width.dart';
+import '../../widgets/snack_bar_clearance.dart';
 
 /// 回收站有勾选时从底部升起的操作栏：“恢复”与 `error` 系的“彻底删除”两个
 /// 等宽按钮，`surfaceContainer` 底。
@@ -30,30 +31,35 @@ class RecycleBinSelectionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: ExpressiveMotion.duration(context, ExpressiveMotion.medium),
-      switchInCurve: ExpressiveMotion.effects,
-      switchOutCurve: ExpressiveMotion.exit,
-      transitionBuilder: (Widget child, Animation<double> animation) {
-        return FadeTransition(
-          opacity: animation,
-          child: SizeTransition(
-            sizeFactor: animation,
-            alignment: Alignment.topCenter,
-            child: child,
-          ),
-        );
-      },
-      child: visible
-          ? _Bar(
-              key: const ValueKey<String>('recycle_bar'),
-              onRestore: onRestore,
-              onPurge: onPurge,
-            )
-          : const SizedBox(
-              key: ValueKey<String>('recycle_bar_hidden'),
-              width: double.infinity,
+    // 离场开始（visible 变为 false）即关闭避让，避免恢复 / 删除后底部已无操作栏、
+    // 结果提示却按收起途中的高度浮在高处。
+    return SnackBarClearanceArea(
+      enabled: visible,
+      child: AnimatedSwitcher(
+        duration: ExpressiveMotion.duration(context, ExpressiveMotion.medium),
+        switchInCurve: ExpressiveMotion.effects,
+        switchOutCurve: ExpressiveMotion.exit,
+        transitionBuilder: (Widget child, Animation<double> animation) {
+          return FadeTransition(
+            opacity: animation,
+            child: SizeTransition(
+              sizeFactor: animation,
+              alignment: Alignment.topCenter,
+              child: child,
             ),
+          );
+        },
+        child: visible
+            ? _Bar(
+                key: const ValueKey<String>('recycle_bar'),
+                onRestore: onRestore,
+                onPurge: onPurge,
+              )
+            : const SizedBox(
+                key: ValueKey<String>('recycle_bar_hidden'),
+                width: double.infinity,
+              ),
+      ),
     );
   }
 }

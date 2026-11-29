@@ -14468,9 +14468,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todoGroupTomorrow => '明天';
 
   @override
-  String get todoGroupNextDays => '未来七天';
-
-  @override
   String get todoGroupLater => '更晚';
 
   @override
@@ -14496,6 +14493,392 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todoEmptySearch => '没有找到相关的待办';
+
+  @override
+  String get todoEmptyTodayHint => '今天到期的待办会出现在这里';
+
+  @override
+  String get todoEmptyPlanned => '还没有安排日期的待办';
+
+  @override
+  String get todoEmptyPlannedHint => '给待办设上日期，它就会按日子排在这里';
+
+  @override
+  String get todoEmptyImportant => '没有高优先级的待办';
+
+  @override
+  String get todoEmptyImportantHint => '输入时加上 !!!，或在详情里设为高优先级';
+
+  @override
+  String get todoEmptyAll => '全部做完了';
+
+  @override
+  String get todoEmptyAllHint => '所有没做完的待办都会出现在这里';
+
+  @override
+  String get todoEmptyInbox => '收集箱是空的';
+
+  @override
+  String get todoEmptyInboxHint => '不属于任何清单的待办先放在这里';
+
+  @override
+  String get todoEmptyCompletedHint => '勾掉的待办会按完成的日子排在这里';
+
+  @override
+  String get todoEmptyListHint => '在上面记下第一条';
+
+  @override
+  String todoDueInMinutes(int minutes) {
+    return '还有 $minutes 分钟';
+  }
+
+  @override
+  String get todoStepsExpand => '展开步骤';
+
+  @override
+  String get todoStepsCollapse => '收起步骤';
+
+  @override
+  String get todoReschedule => '改期';
+
+  @override
+  String get todoSettingsSwipeLeft => '左滑操作';
+
+  @override
+  String get todoStreakTitle => '坚持记录';
+
+  @override
+  String todoStreakSummary(int total, int streak) {
+    return '累计 $total 次 · 准时连续 $streak 次';
+  }
+
+  @override
+  String todoStreakGridLabel(int weeks) {
+    return '最近 $weeks 周的完成情况';
+  }
+
+  @override
+  String todoStreakRangeWeeks(int weeks) {
+    return '最近 $weeks 周';
+  }
+
+  @override
+  String get todoStreakLegendNotDone => '未完成';
+
+  @override
+  String get todoStreakLegendDone => '已完成';
+
+  @override
+  String todoStreakDayCompleted(String date) {
+    return '$date · 已完成';
+  }
+
+  @override
+  String todoStreakDayCompletedTimes(String date, int count) {
+    return '$date · 完成 $count 次';
+  }
+
+  @override
+  String todoStreakDayMissed(String date) {
+    return '$date · 未完成';
+  }
+
+  @override
+  String get todoStepsAllDoneComplete => '顺便完成这条待办';
+
+  @override
+  String get todoStepActions => '步骤操作';
+
+  @override
+  String get todoStepToTodo => '转为独立待办';
+
+  @override
+  String get todoStepToTodoNotice => '已转为独立待办';
+
+  @override
+  String get todoStepReorder => '拖动以调整步骤顺序';
+
+  @override
+  String todoNoteChecklistToSteps(int count) {
+    return '把 $count 行清单转为步骤';
+  }
+
+  @override
+  String todoNoteOpenLink(String host) {
+    return '打开 $host';
+  }
+
+  @override
+  String todoPostponedCount(int count) {
+    return '已推迟 $count 次';
+  }
+
+  @override
+  String todoSeriesDoneCount(int count) {
+    return '已完成 $count 次';
+  }
+
+  @override
+  String todoOccurrenceContext(String date) {
+    return '已完成本次循环 · 下一次：$date';
+  }
+
+  @override
+  String get todoOccurrenceContextEnded => '已完成本次循环';
+
+  @override
+  String get todoViewNextOccurrence => '查看下一次';
+
+  @override
+  String get todoUncompletedRolledBackNotice => '已取消完成，恢复到本次循环';
+
+  @override
+  String get todoUncompletedStandaloneNotice => '已恢复为单次待办，原重复计划不受影响';
+
+  @override
+  String todoQuickAddedCount(int count) {
+    return '已添加 $count 条';
+  }
+
+  @override
+  String get todoQuickAddedUndo => '撤销添加';
+
+  @override
+  String todoQuickSplitPrompt(int count) {
+    return '拆成 $count 条待办？';
+  }
+
+  @override
+  String get todoQuickSplit => '拆分';
+
+  @override
+  String get todoQuickKeepOne => '合成一条';
+
+  @override
+  String get todoDueThisWeekend => '本周末';
+
+  @override
+  String get todoDueInAWeek => '一周后';
+
+  @override
+  String get todoPlanToday => '规划今天';
+
+  @override
+  String get todoPlanOverdue => '已逾期';
+
+  @override
+  String get todoPlanSoon => '快到期了';
+
+  @override
+  String get todoPlanImportant => '重要但没日期';
+
+  @override
+  String get todoPlanRecent => '最近添加';
+
+  @override
+  String get todoPlanAddToToday => '加到今天';
+
+  @override
+  String get todoPlanEmpty => '没有要安排的了';
+
+  @override
+  String todoPlanPostponedHint(int count) {
+    return '已推迟 $count 次，拆小一点或放下？';
+  }
+
+  @override
+  String todoPlanAddedOn(String date) {
+    return '$date添加';
+  }
+
+  @override
+  String get todoWeekPrev => '上一周';
+
+  @override
+  String get todoWeekNext => '下一周';
+
+  @override
+  String todoWeekDaySummary(String date, int count) {
+    return '$date，$count 件';
+  }
+
+  @override
+  String todoReviewWeekDone(int count) {
+    return '本周完成 $count 件';
+  }
+
+  @override
+  String todoReviewStreak(int days) {
+    return '连续 $days 天';
+  }
+
+  @override
+  String get todoReviewChartLabel => '最近 7 天每天完成的件数';
+
+  @override
+  String get exploreModuleTodos => '待办';
+
+  @override
+  String get exploreModuleTodosDesc => '今天还剩几件、本周完成与连续天数';
+
+  @override
+  String get exploreTodosOpen => '打开待办';
+
+  @override
+  String get todoSearchFilterOpen => '未完成';
+
+  @override
+  String get todoSearchFilterHigh => '高优先级';
+
+  @override
+  String get todoSearchFilterDated => '有日期';
+
+  @override
+  String get todoSearchFilterStatus => '状态';
+
+  @override
+  String get todoFieldTags => '标签';
+
+  @override
+  String get todoTagSearchHint => '搜索或新建标签';
+
+  @override
+  String todoTagCreate(String name) {
+    return '新建“$name”';
+  }
+
+  @override
+  String get todoTagRecent => '最近用过';
+
+  @override
+  String get todoTagsEmptyHint => '新建待办时输入 @标签，或在上面新建。';
+
+  @override
+  String todoTagLimitHint(int count) {
+    return '每条待办最多 $count 个标签';
+  }
+
+  @override
+  String get todoTagsManageTitle => '管理标签';
+
+  @override
+  String get todoTagsManageEmpty => '还没有标签';
+
+  @override
+  String todoTagUsage(int open, int total) {
+    return '$open 条未完成 · 共 $total 条';
+  }
+
+  @override
+  String get todoTagRename => '重命名标签';
+
+  @override
+  String get todoTagRenameHint => '改成已有的标签名会把两个标签合并。';
+
+  @override
+  String todoTagDeleteTitle(String name) {
+    return '删除“$name”？';
+  }
+
+  @override
+  String todoTagDeleteMessage(int count) {
+    return '将从 $count 条待办上去掉这个标签，待办本身保留。';
+  }
+
+  @override
+  String todoTagRenamedNotice(String name) {
+    return '已改名为“$name”';
+  }
+
+  @override
+  String todoTagMergedNotice(String name) {
+    return '已合并到“$name”';
+  }
+
+  @override
+  String todoTagDeletedNotice(String name) {
+    return '已删除“$name”';
+  }
+
+  @override
+  String get todoBatchAddTag => '加标签';
+
+  @override
+  String todoBatchTaggedNotice(int count, String name) {
+    return '已给 $count 条加上“$name”';
+  }
+
+  @override
+  String get todoEmptyTag => '这个标签下没有待办';
+
+  @override
+  String get todoEmptyTagHint => '在这里添加的待办会带上这个标签。';
+
+  @override
+  String todoTagsMoreLabel(int count) {
+    return '还有 $count 个标签';
+  }
+
+  @override
+  String get todoFieldSection => '分区';
+
+  @override
+  String get todoSectionNone => '未分区';
+
+  @override
+  String get todoSectionAdd => '添加分区';
+
+  @override
+  String get todoSectionNew => '新建分区';
+
+  @override
+  String get todoSectionRename => '重命名分区';
+
+  @override
+  String get todoSectionNameHint => '分区名称';
+
+  @override
+  String get todoSectionMoveUp => '上移';
+
+  @override
+  String get todoSectionMoveDown => '下移';
+
+  @override
+  String get todoSectionDelete => '删除分区';
+
+  @override
+  String todoSectionDeleteTitle(String name) {
+    return '删除分区“$name”？';
+  }
+
+  @override
+  String get todoSectionDeleteBody => '其中的待办会移到“未分区”。';
+
+  @override
+  String todoSectionDeleteWithTodos(int count) {
+    return '连同其中的 $count 条待办一起删除';
+  }
+
+  @override
+  String todoSectionDeletedNotice(String name) {
+    return '已删除分区“$name”';
+  }
+
+  @override
+  String todoSectionAddTo(String name) {
+    return '添加到“$name”';
+  }
+
+  @override
+  String get todoSectionActions => '分区操作';
+
+  @override
+  String get todoBatchMoveToSection => '移到分区';
+
+  @override
+  String todoBatchSectionMoved(int count, String name) {
+    return '已把 $count 条移到“$name”';
+  }
 
   @override
   String todoSortLabel(String mode) {
@@ -14908,6 +15291,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todoSettingsHideContentSubtitle => '锁屏上只显示有一条提醒，解锁后才看得到内容';
 
   @override
+  String get todoSettingsDigest => '每日摘要';
+
+  @override
+  String get todoSettingsDigestSubtitle => '每天定时通知今天有几件待办、几件已逾期';
+
+  @override
+  String get todoSettingsDigestTime => '摘要时间';
+
+  @override
+  String todoDigestTitle(int count) {
+    return '今天有 $count 件待办';
+  }
+
+  @override
+  String todoDigestOverdue(int count) {
+    return '其中 $count 件已逾期';
+  }
+
+  @override
   String get todoSettingsDesktopNote => '电脑上只在 Jotsy 打开时提醒，关掉应用后到点的提醒不会弹出。';
 
   @override
@@ -14915,7 +15317,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todoSettingsReliabilityBody =>
-      '部分手机系统会限制后台应用。如果提醒经常不响或延迟，请在系统设置里允许 Jotsy 自启动、关闭对 Jotsy 的电池优化，并确认“通知”和“闹钟和提醒”权限已开启。';
+      '待办提醒由系统闹钟直接唤醒推送，不需要让 Jotsy 一直挂在后台。部分手机系统的省电策略或一键清理仍可能拦截唤醒，确认以上几项已开启即可在划掉后台后依然准时响铃。';
+
+  @override
+  String get todoSettingsBattery => '电池优化';
+
+  @override
+  String get todoSettingsBatteryUnrestricted => '无限制';
+
+  @override
+  String get todoSettingsBatteryRestricted => '受限制，点按开启';
+
+  @override
+  String get todoSettingsBatterySubtitle => '关闭电池优化后，即使划掉后台也能按时弹出提醒';
+
+  @override
+  String get todoSettingsExactPermission => '闹钟和提醒权限';
+
+  @override
+  String get todoSettingsAutoStart => '自启动与后台管理';
+
+  @override
+  String get todoSettingsAutoStartSubtitle => '若清理后台后系统仍拦截唤醒，请在这里开启自启动并设为后台无限制';
+
+  @override
+  String get todoSettingsReliabilityReady => '已开启';
+
+  @override
+  String get todoSettingsReliabilityAction => '未开启，点按设置';
 
   @override
   String get todoReminderPermissionDenied => '通知权限未开启，提醒不会弹出';
@@ -15029,9 +15458,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todoMoveOverdueToToday => '全部改到今天';
-
-  @override
-  String get todoMoveToToday => '改到今天';
 
   @override
   String get todoMoveToList => '移到清单…';
@@ -15689,7 +16115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeWidgetQuickActions => '动作';
 
   @override
-  String get homeWidgetQuickActionsHint => '最多 4 个，第一个最醒目。';
+  String get homeWidgetQuickActionsHint => '最多 5 个，第一个最醒目。';
 
   @override
   String get homeWidgetQuickActionWrite => '写日记';
@@ -16110,6 +16536,342 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeWidgetSampleAnniversary2 => '妈妈生日';
+
+  @override
+  String get homeWidgetKindGlance => '今日速览';
+
+  @override
+  String get homeWidgetKindGlanceDescription =>
+      '把日期、连续记录、待办进度、今天心情（大尺寸再加纪念日与那年今日）拼成一张。';
+
+  @override
+  String get homeWidgetKindWeek => '本周';
+
+  @override
+  String get homeWidgetKindWeekDescription => '一周七天一眼看完：每天的心情、哪天写了日记、写了多少字。';
+
+  @override
+  String get homeWidgetKindYearPixels => '心情年历';
+
+  @override
+  String get homeWidgetKindYearPixelsDescription =>
+      '一年 365 个小格，每格是那天的心情；大尺寸展开成十二个小月历。';
+
+  @override
+  String get homeWidgetKindFocus => '专注';
+
+  @override
+  String get homeWidgetKindFocusDescription =>
+      '今天专注了多少分钟，用波浪环对比每日目标；一点就开始一轮专注。';
+
+  @override
+  String get homeWidgetKindNotebook => '日记本';
+
+  @override
+  String get homeWidgetKindNotebookDescription =>
+      '把常写的日记本放在桌面上，看写作目标进度，直接在这本里写一篇。';
+
+  @override
+  String get homeWidgetKindTimeProgress => '时光进度';
+
+  @override
+  String get homeWidgetKindTimeProgressDescription =>
+      '今天、本周、本月、今年分别过去了多少，用四条波浪线并排。';
+
+  @override
+  String get homeWidgetLockedDetail => '点按解锁后查看；纪念日、待办、统计不受影响';
+
+  @override
+  String get homeWidgetOpenToSetup => '打开 Jotsy 完成设置';
+
+  @override
+  String homeWidgetWeekNumber(int week) {
+    return '第 $week 周';
+  }
+
+  @override
+  String homeWidgetWordsShort(int count) {
+    return '$count 字';
+  }
+
+  @override
+  String get homeWidgetGlanceStreakLabel => '连续记录';
+
+  @override
+  String get homeWidgetGlanceTodoLabel => '待办';
+
+  @override
+  String get homeWidgetGlanceMoodLabel => '今天心情';
+
+  @override
+  String homeWidgetGlanceStreakUnit(int count) {
+    return '天连续';
+  }
+
+  @override
+  String homeWidgetMonthMoodCount(int count) {
+    return '记了 $count 次心情';
+  }
+
+  @override
+  String homeWidgetTodosRemaining(int count) {
+    return '还剩 $count 项';
+  }
+
+  @override
+  String get homeWidgetTodosCompletedGroup => '已完成';
+
+  @override
+  String get homeWidgetTodosOpenAll => '打开待办';
+
+  @override
+  String get homeWidgetStatsBestLabel => '最长';
+
+  @override
+  String homeWidgetStatsStreakHeading(int count) {
+    return '连续 $count 天';
+  }
+
+  @override
+  String homeWidgetStatsRecordBeat(int best, int need) {
+    return '最长 $best 天，再写 $need 天破纪录';
+  }
+
+  @override
+  String get homeWidgetStatsRecordNew => '已刷新最长记录';
+
+  @override
+  String get homeWidgetStatsMonthlyGoal => '本月目标';
+
+  @override
+  String get homeWidgetStatsMonthlyGoalOff => '不显示';
+
+  @override
+  String get homeWidgetStatsMonthlyGoalHint => '4×4 尺寸显示本月篇数目标的波浪进度。';
+
+  @override
+  String homeWidgetStatsGoalProgress(int current, int goal) {
+    return '$current / $goal 篇';
+  }
+
+  @override
+  String get homeWidgetStatsMonthShort => '本月篇';
+
+  @override
+  String get homeWidgetStatsMonthWordsShort => '本月字';
+
+  @override
+  String get homeWidgetStatsYearShort => '今年篇';
+
+  @override
+  String get homeWidgetStatsHalfYear => '近半年';
+
+  @override
+  String homeWidgetStatsMonthSummary(String entries, String words) {
+    return '本月 $entries 篇 · $words 字';
+  }
+
+  @override
+  String get homeWidgetPhotoShape => '形状';
+
+  @override
+  String get homeWidgetPhotoShapeFull => '满幅';
+
+  @override
+  String get homeWidgetPhotoShapeClover => '四叶草';
+
+  @override
+  String get homeWidgetPhotoShapeCookie12 => '十二瓣饼干';
+
+  @override
+  String get homeWidgetPhotoShapeCookie9 => '九瓣饼干';
+
+  @override
+  String homeWidgetYearPixelsTitle(String year) {
+    return '$year 心情年历';
+  }
+
+  @override
+  String get homeWidgetYearPixelsSad => '难过';
+
+  @override
+  String get homeWidgetYearPixelsHappy => '开心';
+
+  @override
+  String homeWidgetYearPixelsLogged(int count) {
+    return '记了 $count 天';
+  }
+
+  @override
+  String homeWidgetYearPixelsHappyShare(String percent) {
+    return '开心的日子占 $percent';
+  }
+
+  @override
+  String get homeWidgetYearPixelsShowLegend => '显示图例';
+
+  @override
+  String get homeWidgetYearPixelsShowSummary => '显示统计';
+
+  @override
+  String get homeWidgetFocusTitle => '今日专注';
+
+  @override
+  String get homeWidgetFocusStart => '开始专注';
+
+  @override
+  String get homeWidgetFocusStartShort => '开始';
+
+  @override
+  String get homeWidgetFocusMinutesUnit => '分钟';
+
+  @override
+  String homeWidgetFocusMinutesShort(int count) {
+    return '$count 分';
+  }
+
+  @override
+  String homeWidgetFocusSummary(int minutes) {
+    return '今日专注 $minutes 分钟';
+  }
+
+  @override
+  String homeWidgetFocusGoalRounds(int goal, int rounds) {
+    return '目标 $goal · 已完成 $rounds 轮';
+  }
+
+  @override
+  String homeWidgetFocusRounds(int count) {
+    return '$count 轮';
+  }
+
+  @override
+  String get homeWidgetFocusEmpty => '今天还没有专注记录';
+
+  @override
+  String get homeWidgetFocusDailyGoal => '每日目标';
+
+  @override
+  String get homeWidgetFocusShowSessions => '显示今天的专注记录';
+
+  @override
+  String get homeWidgetFocusUntitled => '自由专注';
+
+  @override
+  String get homeWidgetNotebookEmpty => '还没有可写的日记本';
+
+  @override
+  String get homeWidgetNotebookGoalDay => '今日目标';
+
+  @override
+  String get homeWidgetNotebookGoalWeek => '本周目标';
+
+  @override
+  String get homeWidgetNotebookGoalMonth => '本月目标';
+
+  @override
+  String homeWidgetNotebookGoalShortDay(int current, int target) {
+    return '今日 $current / $target 篇';
+  }
+
+  @override
+  String homeWidgetNotebookGoalShortWeek(int current, int target) {
+    return '本周 $current / $target 篇';
+  }
+
+  @override
+  String homeWidgetNotebookGoalShortMonth(int current, int target) {
+    return '本月 $current / $target 篇';
+  }
+
+  @override
+  String homeWidgetNotebookCount(int count) {
+    return '共 $count 篇';
+  }
+
+  @override
+  String homeWidgetNotebookUpdated(String date) {
+    return '$date更新';
+  }
+
+  @override
+  String homeWidgetNotebookLastDate(String date) {
+    return '上次 $date';
+  }
+
+  @override
+  String get homeWidgetNotebookShowGoal => '显示写作目标';
+
+  @override
+  String get homeWidgetNotebookShowDesc => '显示简介';
+
+  @override
+  String get homeWidgetNotebookPick => '选择日记本';
+
+  @override
+  String get homeWidgetNotebookPickAuto => '第一个日记本';
+
+  @override
+  String get homeWidgetTimePeriod => '小尺寸显示';
+
+  @override
+  String get homeWidgetTimeDay => '今天';
+
+  @override
+  String get homeWidgetTimeWeek => '本周';
+
+  @override
+  String get homeWidgetTimeMonth => '本月';
+
+  @override
+  String get homeWidgetTimeYear => '今年';
+
+  @override
+  String get homeWidgetTimePassed => '已过去';
+
+  @override
+  String homeWidgetTimePassedLabel(String period) {
+    return '$period 已过去';
+  }
+
+  @override
+  String homeWidgetTimeDaysLeft(int count) {
+    return '还剩 $count 天';
+  }
+
+  @override
+  String homeWidgetTimeHoursLeft(int count) {
+    return '还剩 $count 小时';
+  }
+
+  @override
+  String get homeWidgetGlanceShowStreak => '连续记录';
+
+  @override
+  String get homeWidgetGlanceShowAnniversary => '最近纪念日';
+
+  @override
+  String get homeWidgetGlanceShowOnThisDay => '那年今日';
+
+  @override
+  String get homeWidgetWeekShowWords => '每日字数柱';
+
+  @override
+  String homeWidgetYearsAgoShort(int years) {
+    return '$years 年前';
+  }
+
+  @override
+  String get homeWidgetSampleNotebookName => '旅行手记';
+
+  @override
+  String get homeWidgetSampleNotebookDesc => '走过的城市、吃过的东西、路上的人';
+
+  @override
+  String get homeWidgetSampleFocus1 => '写周报';
+
+  @override
+  String get homeWidgetSampleFocus2 => '读书';
 
   @override
   String get mindMapRootPlaceholder => '中心主题';
@@ -17084,4 +17846,892 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settingsDefaultMediaThumbnailSubtitle =>
       '新插入的图片和视频默认显示为小图，仍可手动恢复正常大小';
+
+  @override
+  String get aiTaskTodos => '待办拆解与整理';
+
+  @override
+  String get aiModuleTodos => '待办助手';
+
+  @override
+  String get aiModuleTodosSubtitle => '把一条待办拆成步骤，把一段话整理成多条待办';
+
+  @override
+  String get aiPromptTodoSystem =>
+      '这次的任务是帮用户安排待办：只依据用户给的内容，不编造细节，写得简洁、可以直接动手做。';
+
+  @override
+  String get aiPromptTodoStepsInstruction =>
+      '把下面这条待办拆成 3 到 8 个具体、可执行的步骤，按先后顺序排列。每行写一步，不加编号、符号或解释，每步不超过 30 个字；已有的步骤不要重复。只输出步骤本身。';
+
+  @override
+  String get aiPromptTodoFieldTitle => '待办';
+
+  @override
+  String get aiPromptTodoFieldNote => '备注';
+
+  @override
+  String aiPromptTodoExistingSteps(String steps) {
+    return '已有的步骤：\n$steps';
+  }
+
+  @override
+  String get aiPromptTodoOrganizeInstruction =>
+      '把下面这段话整理成若干条待办，每条是一件具体的事，按原文先后排列。每条写成一行 JSON 对象（JSON Lines），不要放进数组或代码块，也不要输出其他文字。字段：title 为简洁的待办标题，不含日期、时刻和清单名；date 为截止日期 YYYY-MM-DD，按“今天”推算“明天”“下周三”这类说法，没提到就不写；time 为截止时刻 HH:mm（24 小时制），只在有日期时写；priority 为 0 到 3 的整数（3 最重要），只在原文表明轻重缓急时写；list 只能从用户的清单里原样选一个，选不出就不写；tags 为 0 到 3 个简短标签，优先用用户已有的待办标签。每行的格式：';
+
+  @override
+  String aiPromptTodoToday(String date) {
+    return '今天是 $date。';
+  }
+
+  @override
+  String aiPromptTodoLists(String names) {
+    return '用户的清单：$names';
+  }
+
+  @override
+  String aiPromptTodoTags(String names) {
+    return '用户已有的待办标签：$names';
+  }
+
+  @override
+  String get todoAiBreakdown => 'AI 拆解';
+
+  @override
+  String get todoAiOrganize => 'AI 整理成多条待办';
+
+  @override
+  String get todoAiStepsTitle => 'AI 建议的步骤';
+
+  @override
+  String get todoAiOrganizeTitle => 'AI 整理出的待办';
+
+  @override
+  String get todoAiGenerating => '正在生成…';
+
+  @override
+  String get todoAiDiscard => '放弃';
+
+  @override
+  String todoAiUseSteps(int count) {
+    return '使用 $count 步';
+  }
+
+  @override
+  String todoAiAddTodos(int count) {
+    return '添加 $count 条';
+  }
+
+  @override
+  String get todoAiNothing => '没有得到可用的结果，换个说法再试试。';
+
+  @override
+  String todoAiKeep(String title) {
+    return '保留“$title”';
+  }
+
+  @override
+  String get todoFocusTitle => '专注';
+
+  @override
+  String get todoFocusAction => '开始专注';
+
+  @override
+  String todoFocusPhaseFocus(int round, int total) {
+    return '专注 · 第 $round/$total 轮';
+  }
+
+  @override
+  String get todoFocusPhaseShortBreak => '短休息';
+
+  @override
+  String get todoFocusPhaseLongBreak => '长休息';
+
+  @override
+  String get todoFocusPaused => '已暂停';
+
+  @override
+  String get todoFocusPause => '暂停';
+
+  @override
+  String get todoFocusResume => '继续';
+
+  @override
+  String get todoFocusExtend => '加 5 分钟';
+
+  @override
+  String get todoFocusStop => '结束';
+
+  @override
+  String get todoFocusSkipBreak => '跳过休息';
+
+  @override
+  String get todoFocusDoneTitle => '专注完成';
+
+  @override
+  String todoFocusDoneBody(int count) {
+    return '专注了 $count 分钟';
+  }
+
+  @override
+  String todoFocusStartBreak(int count) {
+    return '休息 $count 分钟';
+  }
+
+  @override
+  String get todoFocusAgain => '再专注一轮';
+
+  @override
+  String get todoFocusCompleteTodo => '完成这条待办';
+
+  @override
+  String get todoFocusBreakDoneTitle => '休息结束';
+
+  @override
+  String todoFocusStart(int count) {
+    return '开始专注 $count 分钟';
+  }
+
+  @override
+  String todoFocusStoppedNotice(int count) {
+    return '已记下 $count 分钟专注';
+  }
+
+  @override
+  String todoFocusHoursMinutes(int hours, int minutes) {
+    return '$hours 小时 $minutes 分';
+  }
+
+  @override
+  String todoFocusMinutes(int count) {
+    return '$count 分钟';
+  }
+
+  @override
+  String todoFocusTotal(String duration) {
+    return '累计专注 $duration';
+  }
+
+  @override
+  String todoReviewFocusWeek(String duration) {
+    return '本周专注 $duration';
+  }
+
+  @override
+  String todoFocusBannerRunning(String time) {
+    return '专注中 · $time';
+  }
+
+  @override
+  String todoFocusBannerBreak(String time) {
+    return '休息中 · $time';
+  }
+
+  @override
+  String get todoFocusBannerPaused => '专注已暂停';
+
+  @override
+  String get todoFocusBannerEnded => '时间到了，点这里继续';
+
+  @override
+  String get todoFocusChannelName => '专注计时';
+
+  @override
+  String get todoFocusChannelDescription => '专注与休息的倒计时和结束提醒';
+
+  @override
+  String todoFocusRunningTitle(String title) {
+    return '专注中 · $title';
+  }
+
+  @override
+  String get todoFocusRunningUntitled => '专注中';
+
+  @override
+  String get todoFocusBreakRunningTitle => '休息中';
+
+  @override
+  String get todoFocusEndTitle => '专注结束';
+
+  @override
+  String todoFocusEndBody(int count) {
+    return '专注了 $count 分钟，休息一下吧';
+  }
+
+  @override
+  String get todoFocusBreakEndTitle => '休息结束';
+
+  @override
+  String get todoFocusBreakEndBody => '准备好了就开始下一轮专注';
+
+  @override
+  String get todoSettingsFocusGroup => '专注计时';
+
+  @override
+  String get todoSettingsFocusLength => '专注时长（分钟）';
+
+  @override
+  String get todoSettingsShortBreak => '短休息（分钟）';
+
+  @override
+  String get todoSettingsLongBreak => '长休息（分钟）';
+
+  @override
+  String get todoSettingsLongBreakEvery => '每几轮长休息一次';
+
+  @override
+  String get settingsFeaturesTodoFocus => '专注计时';
+
+  @override
+  String get settingsFeaturesTodoFocusSubtitle => '番茄钟式的专注与休息，记下每条待办专注了多久';
+
+  @override
+  String todoFocusRounds(int count) {
+    return '$count 轮';
+  }
+
+  @override
+  String todoFocusEndsAt(String time) {
+    return '预计 $time 结束';
+  }
+
+  @override
+  String todoFocusTodayTotal(String duration) {
+    return '今日已专注 $duration';
+  }
+
+  @override
+  String get todoFocusReadyHint => '准备开始';
+
+  @override
+  String get todoFocusFreeSession => '自由专注';
+
+  @override
+  String get todoFocusPickTodo => '选择待办';
+
+  @override
+  String get todoFocusNoOpenTodos => '暂无未完成的待办';
+
+  @override
+  String get todoFocusRhythm => '专注节奏';
+
+  @override
+  String get todoFocusZenEnter => '纯净模式';
+
+  @override
+  String get todoFocusZenExit => '显示详情';
+
+  @override
+  String todoFocusRhythmSummary(int focus, int shortBreak, int every) {
+    return '专注 $focus 分 · 休息 $shortBreak 分 · 每 $every 轮长休';
+  }
+
+  @override
+  String get todoFocusExtendShort => '+5 分';
+
+  @override
+  String get todoFocusKeyboardHint => '空格 暂停/继续 · + 加 5 分钟 · Esc 返回';
+
+  @override
+  String get todoFocusOpenTodoDetails => '查看待办详情';
+
+  @override
+  String get todoFocusCustomize => '自定义专注';
+
+  @override
+  String get todoFocusReset => '恢复默认';
+
+  @override
+  String get todoFocusResetConfirm => '再点一次恢复';
+
+  @override
+  String get todoFocusResetDone => '已恢复默认外观与节奏';
+
+  @override
+  String get todoFocusLinkTodoTitle => '关联待办';
+
+  @override
+  String get todoFocusZenNeedRunning => '开始专注后才能进入纯净模式';
+
+  @override
+  String todoFocusPhaseShortBreakMin(int minutes) {
+    return '短休 · $minutes 分钟';
+  }
+
+  @override
+  String todoFocusPhaseLongBreakMin(int minutes) {
+    return '长休 · $minutes 分钟';
+  }
+
+  @override
+  String todoFocusRoundCompleted(int round) {
+    return '第 $round 轮完成';
+  }
+
+  @override
+  String get todoFocusDurationLabel => '专注时长';
+
+  @override
+  String get todoFocusInProgress => '专注中';
+
+  @override
+  String todoFocusPercentDone(int percent) {
+    return '已完成 $percent%';
+  }
+
+  @override
+  String get todoFocusShortBreakRunning => '休息中';
+
+  @override
+  String get todoFocusLongBreakRunning => '长休中';
+
+  @override
+  String get todoFocusBreathInhale => '吸气';
+
+  @override
+  String get todoFocusBreathExhale => '呼气';
+
+  @override
+  String todoFocusStartNowEndsAt(String time) {
+    return '现在开始，$time 结束';
+  }
+
+  @override
+  String todoFocusEndsAtCompact(String time) {
+    return '$time 结束';
+  }
+
+  @override
+  String todoFocusElapsedMinutes(int count) {
+    return '已专注 $count 分钟';
+  }
+
+  @override
+  String todoFocusCountupTotal(int minutes) {
+    return '共 $minutes 分钟';
+  }
+
+  @override
+  String todoFocusCountupTotalEndsAt(int minutes, String time) {
+    return '共 $minutes 分钟 · $time 结束';
+  }
+
+  @override
+  String get todoFocusBreakTipWalk => '起来走走，看看远处';
+
+  @override
+  String get todoFocusBreakTipWater => '喝口水，活动一下肩颈';
+
+  @override
+  String get todoFocusBreakTipEyes => '闭上眼睛歇一会儿';
+
+  @override
+  String get todoFocusMinuteUnit => '分';
+
+  @override
+  String get todoFocusHourUnit => '小时';
+
+  @override
+  String get todoFocusMinutesUnit => '分钟';
+
+  @override
+  String todoFocusHoursOnly(int hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String get todoFocusDragHint => '沿表盘拖动，5 分钟一档';
+
+  @override
+  String todoFocusDragHintCustom(int minutes) {
+    return '自定义 $minutes 分钟 · 沿表盘拖动调整';
+  }
+
+  @override
+  String get todoFocusStartAction => '开始专注';
+
+  @override
+  String get todoFocusHoldToStopLabel => '结束（长按）';
+
+  @override
+  String get todoFocusHoldToStopHint => '长按结束这一轮';
+
+  @override
+  String get todoFocusSkipShort => '跳过';
+
+  @override
+  String get todoFocusExtendFloat => '+5 分钟';
+
+  @override
+  String todoFocusMaxDurationNotice(int hours) {
+    return '单次专注最长 $hours 小时';
+  }
+
+  @override
+  String get todoFocusTooShortNotice => '不到 1 分钟，这一段不记录';
+
+  @override
+  String get todoFocusBreakSkipped => '已跳过休息';
+
+  @override
+  String get todoFocusNoTodoTitle => '不关联待办';
+
+  @override
+  String get todoFocusNoTodoSubtitle => '只计时，不记到某条待办上';
+
+  @override
+  String get todoFocusRunNoTodoTitle => '没有关联待办';
+
+  @override
+  String get todoFocusRunNoTodoSubtitle => '点这里选一条，这段专注会记到它上面';
+
+  @override
+  String todoFocusCycleCardTitle(int every, int round) {
+    return '$every 轮一组 · 现在第 $round 轮';
+  }
+
+  @override
+  String todoFocusCycleCardMeta(int focus, int shortBreak, int longBreak) {
+    return '专注 $focus · 短休 $shortBreak · 长休 $longBreak 分钟';
+  }
+
+  @override
+  String get todoFocusTodayHeading => '今天已专注';
+
+  @override
+  String todoFocusSessionsCount(int count) {
+    return '$count 段';
+  }
+
+  @override
+  String get todoFocusStepsAllDone => '步骤都勾完了';
+
+  @override
+  String get todoFocusEndedBreakTitle => '休息好了';
+
+  @override
+  String todoFocusEndedFocusSub(String duration, int round, int total) {
+    return '$duration · 第 $round / $total 轮';
+  }
+
+  @override
+  String todoFocusEndedBreakSub(int round, int total, int minutes) {
+    return '接下来第 $round / $total 轮 · $minutes 分钟';
+  }
+
+  @override
+  String get todoFocusSummaryTodo => '待办';
+
+  @override
+  String get todoFocusSummaryToday => '今天';
+
+  @override
+  String get todoFocusSummaryCycle => '这一组';
+
+  @override
+  String todoFocusStartLongBreak(int count) {
+    return '长休 $count 分钟';
+  }
+
+  @override
+  String get todoFocusTodoCompleted => '这条待办已完成';
+
+  @override
+  String todoFocusAutoStartCancel(int seconds) {
+    return '$seconds 秒后自动开始 · 取消';
+  }
+
+  @override
+  String get todoFocusTabLook => '外观';
+
+  @override
+  String get todoFocusTabDigits => '数字';
+
+  @override
+  String get todoFocusTabMotion => '动效';
+
+  @override
+  String get todoFocusTabSound => '声音';
+
+  @override
+  String get todoFocusTabRhythm => '节奏';
+
+  @override
+  String get todoFocusSecPresets => '主题预设';
+
+  @override
+  String get todoFocusSecDial => '表盘';
+
+  @override
+  String get todoFocusSecShape => '形状';
+
+  @override
+  String get todoFocusSecColor => '颜色';
+
+  @override
+  String get todoFocusSecBackdrop => '画面';
+
+  @override
+  String get todoFocusSecTypography => '字形';
+
+  @override
+  String get todoFocusSecCountMode => '计时方式';
+
+  @override
+  String get todoFocusSecDigitAnim => '数字切换';
+
+  @override
+  String get todoFocusSecDisplay => '显示';
+
+  @override
+  String get todoFocusSecMotionStyle => '动效风格';
+
+  @override
+  String get todoFocusSecMotionDetails => '细节';
+
+  @override
+  String get todoFocusSecAmbience => '环境声';
+
+  @override
+  String get todoFocusSecSoundPrompts => '提示';
+
+  @override
+  String get todoFocusSecDurations => '时长';
+
+  @override
+  String get todoFocusSecFlow => '流程';
+
+  @override
+  String get todoFocusPresetPetal => '花瓣';
+
+  @override
+  String get todoFocusPresetPetalSub => '波纹 · 默认';
+
+  @override
+  String get todoFocusPresetTide => '潮汐';
+
+  @override
+  String get todoFocusPresetWatch => '腕表';
+
+  @override
+  String get todoFocusPresetTomato => '番茄';
+
+  @override
+  String get todoFocusPresetGrove => '林间';
+
+  @override
+  String get todoFocusPresetBlank => '留白';
+
+  @override
+  String get todoFocusDialWave => '波纹';
+
+  @override
+  String get todoFocusDialLiquid => '液面';
+
+  @override
+  String get todoFocusDialTicks => '刻度';
+
+  @override
+  String get todoFocusDialSector => '扇面';
+
+  @override
+  String get todoFocusDialBeads => '分钟豆';
+
+  @override
+  String get todoFocusDialMinimal => '极简';
+
+  @override
+  String get todoFocusStateFocus => '专注';
+
+  @override
+  String get todoFocusStateBreak => '休息';
+
+  @override
+  String get todoFocusStatePause => '暂停';
+
+  @override
+  String get todoFocusStateDone => '完成';
+
+  @override
+  String get todoFocusShapeCircle => '圆形';
+
+  @override
+  String get todoFocusShapeSquircle => '方圆';
+
+  @override
+  String get todoFocusShapeCookie4 => '四角饼干';
+
+  @override
+  String get todoFocusShapeCookie6 => '六角饼干';
+
+  @override
+  String get todoFocusShapeCookie9 => '九角饼干';
+
+  @override
+  String get todoFocusShapeCookie12 => '十二角饼干';
+
+  @override
+  String get todoFocusShapeClover4 => '四叶草';
+
+  @override
+  String get todoFocusShapeClover8 => '八叶草';
+
+  @override
+  String get todoFocusShapeFlower => '花朵';
+
+  @override
+  String get todoFocusShapePuffy => '泡芙';
+
+  @override
+  String get todoFocusShapeSunny => '暖阳';
+
+  @override
+  String get todoFocusShapeVerySunny => '烈日';
+
+  @override
+  String get todoFocusShapeSoftBurst => '柔光';
+
+  @override
+  String get todoFocusShapeBurst => '爆裂';
+
+  @override
+  String get todoFocusShapePentagon => '五边形';
+
+  @override
+  String get todoFocusShapeHexagon => '六边形';
+
+  @override
+  String get todoFocusShapeDiamond => '菱形';
+
+  @override
+  String get todoFocusShapeTriangle => '三角';
+
+  @override
+  String get todoFocusSeedApp => '跟随应用';
+
+  @override
+  String get todoFocusSeedOcean => '海蓝';
+
+  @override
+  String get todoFocusSeedTeal => '青碧';
+
+  @override
+  String get todoFocusSeedForest => '松绿';
+
+  @override
+  String get todoFocusSeedOlive => '橄榄';
+
+  @override
+  String get todoFocusSeedAmber => '琥珀';
+
+  @override
+  String get todoFocusSeedTomato => '番茄';
+
+  @override
+  String get todoFocusSeedRose => '玫瑰';
+
+  @override
+  String get todoFocusSeedViolet => '堇紫';
+
+  @override
+  String get todoFocusSeedGray => '石墨';
+
+  @override
+  String get todoFocusBreakTertiary => '休息时换用第三色';
+
+  @override
+  String get todoFocusAmbientShapes => '背景浮游形状';
+
+  @override
+  String get todoFocusZenBackdrop => '纯净模式背景';
+
+  @override
+  String get todoFocusZenBackdropTheme => '跟随主题';
+
+  @override
+  String get todoFocusZenBackdropDark => '深色沉浸';
+
+  @override
+  String get todoFocusDigitWeight => '字重';
+
+  @override
+  String get todoFocusDigitWidth => '字宽';
+
+  @override
+  String get todoFocusDigitScale => '大小';
+
+  @override
+  String get todoFocusWeightThin => '极细';
+
+  @override
+  String get todoFocusWeightExtraLight => '纤细';
+
+  @override
+  String get todoFocusWeightLight => '细';
+
+  @override
+  String get todoFocusWeightRegular => '常规';
+
+  @override
+  String get todoFocusWeightMedium => '中等';
+
+  @override
+  String get todoFocusWeightSemiBold => '半粗';
+
+  @override
+  String get todoFocusWeightBold => '粗';
+
+  @override
+  String get todoFocusWeightExtraBold => '特粗';
+
+  @override
+  String get todoFocusWeightBlack => '黑';
+
+  @override
+  String get todoFocusWidthNarrow => '窄';
+
+  @override
+  String get todoFocusWidthNormal => '标准';
+
+  @override
+  String get todoFocusWidthWide => '宽';
+
+  @override
+  String get todoFocusModeCountdown => '倒计时';
+
+  @override
+  String get todoFocusModeCountup => '正计时';
+
+  @override
+  String get todoFocusAnimRoll => '逐位滚动';
+
+  @override
+  String get todoFocusAnimFade => '淡入淡出';
+
+  @override
+  String get todoFocusAnimNone => '直接切换';
+
+  @override
+  String get todoFocusShowSeconds => '显示秒数';
+
+  @override
+  String get todoFocusShowSecondsSub => '关掉后只显示分钟';
+
+  @override
+  String get todoFocusShowPercent => '显示进度';
+
+  @override
+  String get todoFocusShowEndTime => '显示结束时刻';
+
+  @override
+  String get todoFocusMotionExpressive => '表现力';
+
+  @override
+  String get todoFocusMotionStandard => '标准';
+
+  @override
+  String get todoFocusWaveAmp => '波纹幅度';
+
+  @override
+  String get todoFocusWaveFlat => '平直';
+
+  @override
+  String get todoFocusShapeSpin => '形状转速';
+
+  @override
+  String get todoFocusShapeStill => '静止';
+
+  @override
+  String get todoFocusBreathing => '休息时呼吸引导';
+
+  @override
+  String get todoFocusBreathingSub => '吸气 4 秒、呼气 6 秒';
+
+  @override
+  String get todoFocusCelebrate => '完成时撒彩屑';
+
+  @override
+  String get todoFocusPausePulse => '暂停时数字呼吸';
+
+  @override
+  String get todoFocusAmbienceNone => '不播放';
+
+  @override
+  String get todoFocusAmbienceRain => '雨声';
+
+  @override
+  String get todoFocusAmbienceOcean => '海浪';
+
+  @override
+  String get todoFocusAmbienceBrown => '棕噪';
+
+  @override
+  String get todoFocusAmbienceFire => '篝火';
+
+  @override
+  String get todoFocusAmbienceVolume => '环境声音量';
+
+  @override
+  String get todoFocusChimeVolume => '提示音音量';
+
+  @override
+  String get todoFocusTickVolume => '滴答音量';
+
+  @override
+  String get todoFocusSoundChime => '结束提示音';
+
+  @override
+  String get todoFocusSoundTick => '秒针滴答';
+
+  @override
+  String get todoFocusSoundDuringBreak => '休息时继续播放环境声';
+
+  @override
+  String get todoFocusSoundTestChime => '试听提示音';
+
+  @override
+  String get todoFocusDurationFocus => '专注';
+
+  @override
+  String get todoFocusDurationShortBreak => '短休';
+
+  @override
+  String get todoFocusDurationLongBreak => '长休';
+
+  @override
+  String get todoFocusDurationLongBreakEvery => '长休间隔';
+
+  @override
+  String todoFocusEveryNRounds(int count) {
+    return '每 $count 轮';
+  }
+
+  @override
+  String todoFocusCycleTotalSummary(int every, String total, String focus) {
+    return '一组 $every 轮，约 $total，其中专注 $focus';
+  }
+
+  @override
+  String get todoFocusAutoStartBreak => '专注结束后自动休息';
+
+  @override
+  String get todoFocusAutoStartBreakSub => '留 5 秒可以取消';
+
+  @override
+  String get todoFocusAutoStartFocus => '休息结束后自动开始下一轮';
+
+  @override
+  String get todoFocusAutoStartFocusSub => '留 5 秒可以取消';
+
+  @override
+  String get todoFocusHoldToStop => '长按才能结束';
+
+  @override
+  String get todoFocusHoldToStopSub => '避免误触提前结束';
+
+  @override
+  String get todoFocusKeepScreenOn => '计时时屏幕常亮';
+
+  @override
+  String get todoFocusKeepScreenOnSub => '暂停与结束后恢复系统设置';
 }

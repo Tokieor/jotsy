@@ -19278,8 +19278,6 @@
   "@todoGroupToday": {"description": "待办分组标题：今天截止。"},
   "todoGroupTomorrow": "明天",
   "@todoGroupTomorrow": {"description": "待办分组标题：明天截止。"},
-  "todoGroupNextDays": "未来七天",
-  "@todoGroupNextDays": {"description": "待办分组标题：后天起七天内截止。"},
   "todoGroupLater": "更晚",
   "@todoGroupLater": {"description": "待办分组标题：更晚截止。"},
   "todoNew": "新待办",
@@ -19298,6 +19296,218 @@
   "@todoEmptyCompleted": {"description": "已完成视图为空时的提示。"},
   "todoEmptySearch": "没有找到相关的待办",
   "@todoEmptySearch": {"description": "搜索待办没有结果时的提示。"},
+  "todoEmptyTodayHint": "今天到期的待办会出现在这里",
+  "@todoEmptyTodayHint": {"description": "今天视图为空时的第二行说明。"},
+  "todoEmptyPlanned": "还没有安排日期的待办",
+  "@todoEmptyPlanned": {"description": "计划视图为空时的提示。"},
+  "todoEmptyPlannedHint": "给待办设上日期，它就会按日子排在这里",
+  "@todoEmptyPlannedHint": {"description": "计划视图为空时的第二行说明。"},
+  "todoEmptyImportant": "没有高优先级的待办",
+  "@todoEmptyImportant": {"description": "重要视图为空时的提示。"},
+  "todoEmptyImportantHint": "输入时加上 !!!，或在详情里设为高优先级",
+  "@todoEmptyImportantHint": {"description": "重要视图为空时的第二行说明；!!! 是快速输入里的高优先级记号。"},
+  "todoEmptyAll": "全部做完了",
+  "@todoEmptyAll": {"description": "全部视图为空时的提示。"},
+  "todoEmptyAllHint": "所有没做完的待办都会出现在这里",
+  "@todoEmptyAllHint": {"description": "全部视图为空时的第二行说明。"},
+  "todoEmptyInbox": "收集箱是空的",
+  "@todoEmptyInbox": {"description": "收集箱为空时的提示。"},
+  "todoEmptyInboxHint": "不属于任何清单的待办先放在这里",
+  "@todoEmptyInboxHint": {"description": "收集箱为空时的第二行说明。"},
+  "todoEmptyCompletedHint": "勾掉的待办会按完成的日子排在这里",
+  "@todoEmptyCompletedHint": {"description": "已完成视图为空时的第二行说明。"},
+  "todoEmptyListHint": "在上面记下第一条",
+  "@todoEmptyListHint": {"description": "清单为空时的第二行说明，内联新建在它上方。"},
+  "todoDueInMinutes": "还有 {minutes} 分钟",
+  "@todoDueInMinutes": {"description": "一小时内到期的行上的截止胶囊，{minutes} 每分钟递减。", "placeholders": {"minutes": {"type": "int"}}},
+  "todoStepsExpand": "展开步骤",
+  "@todoStepsExpand": {"description": "行上步骤胶囊收起时的读屏说明。"},
+  "todoStepsCollapse": "收起步骤",
+  "@todoStepsCollapse": {"description": "行上步骤胶囊展开时的读屏说明。"},
+  "todoReschedule": "改期",
+  "@todoReschedule": {"description": "改待办截止日的动作（滑动、读屏动作）。"},
+  "todoSettingsSwipeLeft": "左滑操作",
+  "@todoSettingsSwipeLeft": {"description": "设置项：左滑一行待办做什么（从右到左的语言里镜像）。"},
+  "todoStreakTitle": "坚持记录",
+  "@todoStreakTitle": {"description": "重复待办详情里展示历次完成的卡片标题。"},
+  "todoStreakSummary": "累计 {total} 次 · 准时连续 {streak} 次",
+  "@todoStreakSummary": {"description": "坚持记录卡的概括：{total} 为一共完成的次数，{streak} 为最近连续按时完成的次数。", "placeholders": {"total": {"type": "int"}, "streak": {"type": "int"}}},
+  "todoStreakGridLabel": "最近 {weeks} 周的完成情况",
+  "@todoStreakGridLabel": {"description": "坚持记录格子的读屏说明，{weeks} 为显示的周数。", "placeholders": {"weeks": {"type": "int"}}},
+  "todoStreakRangeWeeks": "最近 {weeks} 周",
+  "@todoStreakRangeWeeks": {"description": "坚持记录热力图下方默认显示的周数范围说明。", "placeholders": {"weeks": {"type": "int"}}},
+  "todoStreakLegendNotDone": "未完成",
+  "@todoStreakLegendNotDone": {"description": "坚持记录热力图图例：当天未完成。"},
+  "todoStreakLegendDone": "已完成",
+  "@todoStreakLegendDone": {"description": "坚持记录热力图图例：当天已完成。"},
+  "todoStreakDayCompleted": "{date} · 已完成",
+  "@todoStreakDayCompleted": {"description": "点按或悬停坚持记录热力图某天（完成 1 次）时的说明，{date} 为月日。", "placeholders": {"date": {"type": "String"}}},
+  "todoStreakDayCompletedTimes": "{date} · 完成 {count} 次",
+  "@todoStreakDayCompletedTimes": {"description": "点按或悬停坚持记录热力图某天（完成多次）时的说明，{date} 为月日，{count} 为次数。", "placeholders": {"date": {"type": "String"}, "count": {"type": "int"}}},
+  "todoStreakDayMissed": "{date} · 未完成",
+  "@todoStreakDayMissed": {"description": "点按或悬停坚持记录热力图某天（未完成）时的说明，{date} 为月日。", "placeholders": {"date": {"type": "String"}}},
+  "todoStepsAllDoneComplete": "顺便完成这条待办",
+  "@todoStepsAllDoneComplete": {"description": "步骤全部勾完后出现在步骤下面的按钮。"},
+  "todoStepActions": "步骤操作",
+  "@todoStepActions": {"description": "步骤行上菜单按钮的提示。"},
+  "todoStepToTodo": "转为独立待办",
+  "@todoStepToTodo": {"description": "步骤菜单项：把这一步拿出来另建一条待办。"},
+  "todoStepToTodoNotice": "已转为独立待办",
+  "@todoStepToTodoNotice": {"description": "步骤转为独立待办后的提示。"},
+  "todoStepReorder": "拖动以调整步骤顺序",
+  "@todoStepReorder": {"description": "步骤拖动手柄的读屏说明。"},
+  "todoNoteChecklistToSteps": "把 {count} 行清单转为步骤",
+  "@todoNoteChecklistToSteps": {"description": "备注里有“- [ ]”清单行时出现在备注下的按钮，{count} 为行数。", "placeholders": {"count": {"type": "int"}}},
+  "todoNoteOpenLink": "打开 {host}",
+  "@todoNoteOpenLink": {"description": "备注下识别出的链接胶囊，{host} 为网站。", "placeholders": {"host": {"type": "String"}}},
+  "todoPostponedCount": "已推迟 {count} 次",
+  "@todoPostponedCount": {"description": "待办详情底部：截止日被往后推过几次。", "placeholders": {"count": {"type": "int"}}},
+  "todoSeriesDoneCount": "已完成 {count} 次",
+  "@todoSeriesDoneCount": {"description": "日记“相关待办”里重复待办行上的胶囊：这一串已完成了几次（各次收进这一行，不再单列）。", "placeholders": {"count": {"type": "int"}}},
+  "todoOccurrenceContext": "已完成本次循环 · 下一次：{date}",
+  "@todoOccurrenceContext": {"description": "重复待办已完成记录详情顶部提示，{date} 为原循环计划的下一次截止日。", "placeholders": {"date": {"type": "String"}}},
+  "todoOccurrenceContextEnded": "已完成本次循环",
+  "@todoOccurrenceContextEnded": {"description": "重复待办已完成记录详情顶部提示（原循环计划没有下一次时）。"},
+  "todoViewNextOccurrence": "查看下一次",
+  "@todoViewNextOccurrence": {"description": "已完成循环记录详情里的按钮：在当前面板内原地切换到下一次循环待办。"},
+  "todoUncompletedRolledBackNotice": "已取消完成，恢复到本次循环",
+  "@todoUncompletedRolledBackNotice": {"description": "取消完成重复待办最近一次记录并回滚原循环计划后的可撤销提示。"},
+  "todoUncompletedStandaloneNotice": "已恢复为单次待办，原重复计划不受影响",
+  "@todoUncompletedStandaloneNotice": {"description": "取消完成重复待办较早的历史记录（不回滚原计划）后的可撤销提示。"},
+  "todoQuickAddedCount": "已添加 {count} 条",
+  "@todoQuickAddedCount": {"description": "快速新建面板里“刚添加的”堆栈的标题。", "placeholders": {"count": {"type": "int"}}},
+  "todoQuickAddedUndo": "撤销添加",
+  "@todoQuickAddedUndo": {"description": "快速新建面板里刚添加的一条上的按钮，删掉它。"},
+  "todoQuickSplitPrompt": "拆成 {count} 条待办？",
+  "@todoQuickSplitPrompt": {"description": "快速新建面板里输入有多行时的提示，{count} 为行数。", "placeholders": {"count": {"type": "int"}}},
+  "todoQuickSplit": "拆分",
+  "@todoQuickSplit": {"description": "按钮：每行各建一条待办。"},
+  "todoQuickKeepOne": "合成一条",
+  "@todoQuickKeepOne": {"description": "按钮：几行合成一条待办。"},
+  "todoDueThisWeekend": "本周末",
+  "@todoDueThisWeekend": {"description": "截止日快捷选项：这个周六。"},
+  "todoDueInAWeek": "一周后",
+  "@todoDueInAWeek": {"description": "截止日快捷选项：七天后。"},
+  "todoPlanToday": "规划今天",
+  "@todoPlanToday": {"description": "今天概览卡上的按钮与“规划今天”面板标题。"},
+  "todoPlanOverdue": "已逾期",
+  "@todoPlanOverdue": {"description": "规划今天的分组：已逾期。"},
+  "todoPlanSoon": "快到期了",
+  "@todoPlanSoon": {"description": "规划今天的分组：这几天到期。"},
+  "todoPlanImportant": "重要但没日期",
+  "@todoPlanImportant": {"description": "规划今天的分组：高优先级、没有日期。"},
+  "todoPlanRecent": "最近添加",
+  "@todoPlanRecent": {"description": "规划今天的分组：最近几天添加、没有日期。"},
+  "todoPlanAddToToday": "加到今天",
+  "@todoPlanAddToToday": {"description": "规划今天里一行的动作：改到今天。"},
+  "todoPlanEmpty": "没有要安排的了",
+  "@todoPlanEmpty": {"description": "规划今天面板里没有建议时的提示。"},
+  "todoPlanPostponedHint": "已推迟 {count} 次，拆小一点或放下？",
+  "@todoPlanPostponedHint": {"description": "规划今天里推迟多次的一行的提示，{count} 至少为 3。", "placeholders": {"count": {"type": "int"}}},
+  "todoPlanAddedOn": "{date}添加",
+  "@todoPlanAddedOn": {"description": "规划今天里没有日期的一行的副标题，{date} 为“昨天”这类相对日期。", "placeholders": {"date": {"type": "String"}}},
+  "todoWeekPrev": "上一周",
+  "@todoWeekPrev": {"description": "计划视图周条的往前按钮提示。"},
+  "todoWeekNext": "下一周",
+  "@todoWeekNext": {"description": "计划视图周条的往后按钮提示。"},
+  "todoWeekDaySummary": "{date}，{count} 件",
+  "@todoWeekDaySummary": {"description": "周条里一天的读屏说明。", "placeholders": {"date": {"type": "String"}, "count": {"type": "int"}}},
+  "todoReviewWeekDone": "本周完成 {count} 件",
+  "@todoReviewWeekDone": {"description": "回顾卡：本周（周一起）完成的件数。", "placeholders": {"count": {"type": "int"}}},
+  "todoReviewStreak": "连续 {days} 天",
+  "@todoReviewStreak": {"description": "回顾卡：连续有完成待办的天数。", "placeholders": {"days": {"type": "int"}}},
+  "todoReviewChartLabel": "最近 7 天每天完成的件数",
+  "@todoReviewChartLabel": {"description": "7 天完成柱状图的读屏说明。"},
+  "exploreModuleTodos": "待办",
+  "@exploreModuleTodos": {"description": "探索页卡片名：待办进度。"},
+  "exploreModuleTodosDesc": "今天还剩几件、本周完成与连续天数",
+  "@exploreModuleTodosDesc": {"description": "探索页自定义里这张卡的说明。"},
+  "exploreTodosOpen": "打开待办",
+  "@exploreTodosOpen": {"description": "探索页待办卡上切到待办 Tab 的按钮。"},
+  "todoSearchFilterOpen": "未完成",
+  "@todoSearchFilterOpen": {"description": "待办搜索筛选：只看未完成的。"},
+  "todoSearchFilterHigh": "高优先级",
+  "@todoSearchFilterHigh": {"description": "待办搜索筛选胶囊：只看高优先级。"},
+  "todoSearchFilterDated": "有日期",
+  "@todoSearchFilterDated": {"description": "待办搜索筛选胶囊：只看有截止日的。"},
+  "todoSearchFilterStatus": "状态",
+  "@todoSearchFilterStatus": {"description": "待办搜索里状态选项组的读屏说明。"},
+  "todoFieldTags": "标签",
+  "@todoFieldTags": {"description": "To-do tags: detail pill, picker title, sidebar group header and search filter chip."},
+  "todoTagSearchHint": "搜索或新建标签",
+  "@todoTagSearchHint": {"description": "Hint of the field at the top of the to-do tag picker."},
+  "todoTagCreate": "新建“{name}”",
+  "@todoTagCreate": {"description": "To-do tag picker row that creates the typed tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagRecent": "最近用过",
+  "@todoTagRecent": {"description": "To-do tag picker: header of the recently used tags."},
+  "todoTagsEmptyHint": "新建待办时输入 @标签，或在上面新建。",
+  "@todoTagsEmptyHint": {"description": "To-do tag picker when there are no tags yet."},
+  "todoTagLimitHint": "每条待办最多 {count} 个标签",
+  "@todoTagLimitHint": {"description": "To-do tag picker when the to-do already has the maximum number of tags.", "placeholders": {"count": {"type": "int"}}},
+  "todoTagsManageTitle": "管理标签",
+  "@todoTagsManageTitle": {"description": "Title of the to-do tag management page."},
+  "todoTagsManageEmpty": "还没有标签",
+  "@todoTagsManageEmpty": {"description": "To-do tag management page when there are no tags."},
+  "todoTagUsage": "{open} 条未完成 · 共 {total} 条",
+  "@todoTagUsage": {"description": "To-do tag management row subtitle: open and total to-dos with the tag.", "placeholders": {"open": {"type": "int"}, "total": {"type": "int"}}},
+  "todoTagRename": "重命名标签",
+  "@todoTagRename": {"description": "Menu item / dialog title: rename a to-do tag."},
+  "todoTagRenameHint": "改成已有的标签名会把两个标签合并。",
+  "@todoTagRenameHint": {"description": "Rename dialog note: using an existing name merges the two to-do tags."},
+  "todoTagDeleteTitle": "删除“{name}”？",
+  "@todoTagDeleteTitle": {"description": "Title of the confirm dialog for deleting a to-do tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagDeleteMessage": "将从 {count} 条待办上去掉这个标签，待办本身保留。",
+  "@todoTagDeleteMessage": {"description": "Body of the confirm dialog for deleting a to-do tag.", "placeholders": {"count": {"type": "int"}}},
+  "todoTagRenamedNotice": "已改名为“{name}”",
+  "@todoTagRenamedNotice": {"description": "Snack bar after renaming a to-do tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagMergedNotice": "已合并到“{name}”",
+  "@todoTagMergedNotice": {"description": "Snack bar after renaming a to-do tag into an existing one.", "placeholders": {"name": {"type": "String"}}},
+  "todoTagDeletedNotice": "已删除“{name}”",
+  "@todoTagDeletedNotice": {"description": "Snack bar after deleting a to-do tag.", "placeholders": {"name": {"type": "String"}}},
+  "todoBatchAddTag": "加标签",
+  "@todoBatchAddTag": {"description": "Multi-select bar overflow item: add a tag to the selected to-dos."},
+  "todoBatchTaggedNotice": "已给 {count} 条加上“{name}”",
+  "@todoBatchTaggedNotice": {"description": "Snack bar after adding a tag to several to-dos.", "placeholders": {"count": {"type": "int"}, "name": {"type": "String"}}},
+  "todoEmptyTag": "这个标签下没有待办",
+  "@todoEmptyTag": {"description": "Empty state of a to-do tag view."},
+  "todoEmptyTagHint": "在这里添加的待办会带上这个标签。",
+  "@todoEmptyTagHint": {"description": "Second line of the empty state of a to-do tag view."},
+  "todoTagsMoreLabel": "还有 {count} 个标签",
+  "@todoTagsMoreLabel": {"description": "Screen reader label of the '+N' chip after the first to-do tags on a row.", "placeholders": {"count": {"type": "int"}}},
+  "todoFieldSection": "分区",
+  "@todoFieldSection": {"description": "To-do section inside a list: detail pill and picker title."},
+  "todoSectionNone": "未分区",
+  "@todoSectionNone": {"description": "The 'no section' choice / label for to-dos outside any section of their list."},
+  "todoSectionAdd": "添加分区",
+  "@todoSectionAdd": {"description": "Row at the end of a list view that adds a section."},
+  "todoSectionNew": "新建分区",
+  "@todoSectionNew": {"description": "Title of the dialog creating a section."},
+  "todoSectionRename": "重命名分区",
+  "@todoSectionRename": {"description": "Section menu item and dialog title: rename the section."},
+  "todoSectionNameHint": "分区名称",
+  "@todoSectionNameHint": {"description": "Hint of the section name field."},
+  "todoSectionMoveUp": "上移",
+  "@todoSectionMoveUp": {"description": "Section menu item: move the section up."},
+  "todoSectionMoveDown": "下移",
+  "@todoSectionMoveDown": {"description": "Section menu item: move the section down."},
+  "todoSectionDelete": "删除分区",
+  "@todoSectionDelete": {"description": "Section menu item: delete the section."},
+  "todoSectionDeleteTitle": "删除分区“{name}”？",
+  "@todoSectionDeleteTitle": {"description": "Title of the confirm dialog for deleting a section.", "placeholders": {"name": {"type": "String"}}},
+  "todoSectionDeleteBody": "其中的待办会移到“未分区”。",
+  "@todoSectionDeleteBody": {"description": "Body of the confirm dialog for deleting a section."},
+  "todoSectionDeleteWithTodos": "连同其中的 {count} 条待办一起删除",
+  "@todoSectionDeleteWithTodos": {"description": "Checkbox in the delete-section dialog: also delete the to-dos in it.", "placeholders": {"count": {"type": "int"}}},
+  "todoSectionDeletedNotice": "已删除分区“{name}”",
+  "@todoSectionDeletedNotice": {"description": "Snack bar after deleting a section.", "placeholders": {"name": {"type": "String"}}},
+  "todoSectionAddTo": "添加到“{name}”",
+  "@todoSectionAddTo": {"description": "Tooltip of the + button on a section header: add a to-do to it.", "placeholders": {"name": {"type": "String"}}},
+  "todoSectionActions": "分区操作",
+  "@todoSectionActions": {"description": "Tooltip of the ⋯ button on a section header."},
+  "todoBatchMoveToSection": "移到分区",
+  "@todoBatchMoveToSection": {"description": "Multi-select overflow item: move the selected to-dos to a section of this list."},
+  "todoBatchSectionMoved": "已把 {count} 条移到“{name}”",
+  "@todoBatchSectionMoved": {"description": "Snack bar after moving several to-dos to a section.", "placeholders": {"count": {"type": "int"}, "name": {"type": "String"}}},
   "todoSortLabel": "排序：{mode}",
   "@todoSortLabel": {"description": "待办页菜单里的排序项，{mode} 为当前排序方式。", "placeholders": {"mode": {"type": "String"}}},
   "todoSortManual": "手动",
@@ -19534,12 +19744,40 @@
   "@todoSettingsHideContent": {"description": "待办设置：锁屏上的提醒不显示待办内容。"},
   "todoSettingsHideContentSubtitle": "锁屏上只显示有一条提醒，解锁后才看得到内容",
   "@todoSettingsHideContentSubtitle": {"description": "“锁屏时隐藏内容”开关的说明。"},
+  "todoSettingsDigest": "每日摘要",
+  "@todoSettingsDigest": {"description": "To-do settings: switch for the daily digest notification."},
+  "todoSettingsDigestSubtitle": "每天定时通知今天有几件待办、几件已逾期",
+  "@todoSettingsDigestSubtitle": {"description": "Subtitle of the daily digest switch."},
+  "todoSettingsDigestTime": "摘要时间",
+  "@todoSettingsDigestTime": {"description": "To-do settings: time of day the daily digest is sent."},
+  "todoDigestTitle": "今天有 {count} 件待办",
+  "@todoDigestTitle": {"description": "Title of the daily digest notification: how many open to-dos are due on that day or earlier.", "placeholders": {"count": {"type": "int"}}},
+  "todoDigestOverdue": "其中 {count} 件已逾期",
+  "@todoDigestOverdue": {"description": "Daily digest notification body line: how many of those are overdue.", "placeholders": {"count": {"type": "int"}}},
   "todoSettingsDesktopNote": "电脑上只在 Jotsy 打开时提醒，关掉应用后到点的提醒不会弹出。",
   "@todoSettingsDesktopNote": {"description": "待办设置提醒分组的说明（桌面）。"},
   "todoSettingsReliability": "提醒不准时？",
   "@todoSettingsReliability": {"description": "待办设置：提醒不准时的说明入口。"},
-  "todoSettingsReliabilityBody": "部分手机系统会限制后台应用。如果提醒经常不响或延迟，请在系统设置里允许 Jotsy 自启动、关闭对 Jotsy 的电池优化，并确认“通知”和“闹钟和提醒”权限已开启。",
+  "todoSettingsReliabilityBody": "待办提醒由系统闹钟直接唤醒推送，不需要让 Jotsy 一直挂在后台。部分手机系统的省电策略或一键清理仍可能拦截唤醒，确认以上几项已开启即可在划掉后台后依然准时响铃。",
   "@todoSettingsReliabilityBody": {"description": "“提醒不准时？”面板的正文。"},
+  "todoSettingsBattery": "电池优化",
+  "@todoSettingsBattery": {"description": "待办设置：关闭 Android 电池优化以保证后台提醒唤醒。"},
+  "todoSettingsBatteryUnrestricted": "无限制",
+  "@todoSettingsBatteryUnrestricted": {"description": "已关闭电池优化时的状态文案。"},
+  "todoSettingsBatteryRestricted": "受限制，点按开启",
+  "@todoSettingsBatteryRestricted": {"description": "电池优化仍限制后台唤醒时的状态文案。"},
+  "todoSettingsBatterySubtitle": "关闭电池优化后，即使划掉后台也能按时弹出提醒",
+  "@todoSettingsBatterySubtitle": {"description": "电池优化开关行的说明文案。"},
+  "todoSettingsExactPermission": "闹钟和提醒权限",
+  "@todoSettingsExactPermission": {"description": "提醒保障面板里的“闹钟和提醒权限”一行标题。"},
+  "todoSettingsAutoStart": "自启动与后台管理",
+  "@todoSettingsAutoStart": {"description": "提醒保障面板里跳转厂商自启动或应用详情的入口标题。"},
+  "todoSettingsAutoStartSubtitle": "若清理后台后系统仍拦截唤醒，请在这里开启自启动并设为后台无限制",
+  "@todoSettingsAutoStartSubtitle": {"description": "自启动与后台管理一行的说明文案。"},
+  "todoSettingsReliabilityReady": "已开启",
+  "@todoSettingsReliabilityReady": {"description": "提醒保障面板里某项已就绪的状态文案。"},
+  "todoSettingsReliabilityAction": "未开启，点按设置",
+  "@todoSettingsReliabilityAction": {"description": "提醒保障面板里某项尚需用户设置的状态文案。"},
   "todoReminderPermissionDenied": "通知权限未开启，提醒不会弹出",
   "@todoReminderPermissionDenied": {"description": "加了提醒但系统不允许通知时的提示。"},
   "todoReminderPermissionAction": "去开启",
@@ -19602,8 +19840,6 @@
   "@todoListManageShort": {"description": "视图面板与侧栏“清单”小标题旁的“管理”按钮。"},
   "todoMoveOverdueToToday": "全部改到今天",
   "@todoMoveOverdueToToday": {"description": "逾期分组标题旁按钮：全部改到今天。"},
-  "todoMoveToToday": "改到今天",
-  "@todoMoveToToday": {"description": "桌面右键菜单：改到今天。"},
   "todoMoveToList": "移到清单…",
   "@todoMoveToList": {"description": "桌面右键菜单：移到清单。"},
   "todoNoteTitle": "备注",
@@ -20389,7 +20625,7 @@
   "@homeWidgetQuickActions": {
     "description": "快速记录：动作列表。"
   },
-  "homeWidgetQuickActionsHint": "最多 4 个，第一个最醒目。",
+  "homeWidgetQuickActionsHint": "最多 5 个，第一个最醒目。",
   "@homeWidgetQuickActionsHint": {
     "description": "快速记录：动作列表的说明。"
   },
@@ -20962,6 +21198,529 @@
   "homeWidgetSampleAnniversary2": "妈妈生日",
   "@homeWidgetSampleAnniversary2": {
     "description": "桌面小组件预览里的示例内容（启动器的小组件列表）：纪念日名称。"
+  },
+  "homeWidgetKindGlance": "今日速览",
+  "@homeWidgetKindGlance": {
+    "description": "小组件种类名：今日速览便当格。"
+  },
+  "homeWidgetKindGlanceDescription": "把日期、连续记录、待办进度、今天心情（大尺寸再加纪念日与那年今日）拼成一张。",
+  "@homeWidgetKindGlanceDescription": {
+    "description": "组件库：今日速览的说明。"
+  },
+  "homeWidgetKindWeek": "本周",
+  "@homeWidgetKindWeek": {
+    "description": "小组件种类名：本周。"
+  },
+  "homeWidgetKindWeekDescription": "一周七天一眼看完：每天的心情、哪天写了日记、写了多少字。",
+  "@homeWidgetKindWeekDescription": {
+    "description": "组件库：本周小组件的说明。"
+  },
+  "homeWidgetKindYearPixels": "心情年历",
+  "@homeWidgetKindYearPixels": {
+    "description": "小组件种类名：心情年历。"
+  },
+  "homeWidgetKindYearPixelsDescription": "一年 365 个小格，每格是那天的心情；大尺寸展开成十二个小月历。",
+  "@homeWidgetKindYearPixelsDescription": {
+    "description": "组件库：心情年历的说明。"
+  },
+  "homeWidgetKindFocus": "专注",
+  "@homeWidgetKindFocus": {
+    "description": "小组件种类名：专注。"
+  },
+  "homeWidgetKindFocusDescription": "今天专注了多少分钟，用波浪环对比每日目标；一点就开始一轮专注。",
+  "@homeWidgetKindFocusDescription": {
+    "description": "组件库：专注小组件的说明。"
+  },
+  "homeWidgetKindNotebook": "日记本",
+  "@homeWidgetKindNotebook": {
+    "description": "小组件种类名：日记本。"
+  },
+  "homeWidgetKindNotebookDescription": "把常写的日记本放在桌面上，看写作目标进度，直接在这本里写一篇。",
+  "@homeWidgetKindNotebookDescription": {
+    "description": "组件库：日记本小组件的说明。"
+  },
+  "homeWidgetKindTimeProgress": "时光进度",
+  "@homeWidgetKindTimeProgress": {
+    "description": "小组件种类名：时光进度。"
+  },
+  "homeWidgetKindTimeProgressDescription": "今天、本周、本月、今年分别过去了多少，用四条波浪线并排。",
+  "@homeWidgetKindTimeProgressDescription": {
+    "description": "组件库：时光进度的说明。"
+  },
+  "homeWidgetLockedDetail": "点按解锁后查看；纪念日、待办、统计不受影响",
+  "@homeWidgetLockedDetail": {
+    "description": "宽版小组件开启应用锁时的补充说明。"
+  },
+  "homeWidgetOpenToSetup": "打开 Jotsy 完成设置",
+  "@homeWidgetOpenToSetup": {
+    "description": "还没有快照时的小组件占位提示。"
+  },
+  "homeWidgetWeekNumber": "第 {week} 周",
+  "@homeWidgetWeekNumber": {
+    "description": "小组件眉标：今年的第几周。",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetWordsShort": "{count} 字",
+  "@homeWidgetWordsShort": {
+    "description": "小组件上的简短字数胶囊。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetGlanceStreakLabel": "连续记录",
+  "@homeWidgetGlanceStreakLabel": {
+    "description": "今日速览：连续记录块标题。"
+  },
+  "homeWidgetGlanceTodoLabel": "待办",
+  "@homeWidgetGlanceTodoLabel": {
+    "description": "今日速览：待办进度块标题。"
+  },
+  "homeWidgetGlanceMoodLabel": "今天心情",
+  "@homeWidgetGlanceMoodLabel": {
+    "description": "今日速览：心情按钮组标题。"
+  },
+  "homeWidgetGlanceStreakUnit": "天连续",
+  "@homeWidgetGlanceStreakUnit": {
+    "description": "小组件上紧凑的连续天数单位。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetMonthMoodCount": "记了 {count} 次心情",
+  "@homeWidgetMonthMoodCount": {
+    "description": "心情月历 4×4 顶栏：本月记了多少次心情。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetTodosRemaining": "还剩 {count} 项",
+  "@homeWidgetTodosRemaining": {
+    "description": "待办小组件顶栏：还剩多少未完成待办。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetTodosCompletedGroup": "已完成",
+  "@homeWidgetTodosCompletedGroup": {
+    "description": "待办小组件 4×4 的已完成分组标题。"
+  },
+  "homeWidgetTodosOpenAll": "打开待办",
+  "@homeWidgetTodosOpenAll": {
+    "description": "待办小组件 4×4 打开待办页的按钮说明。"
+  },
+  "homeWidgetStatsBestLabel": "最长",
+  "@homeWidgetStatsBestLabel": {
+    "description": "写作统计小组件：最长连续天数上方的标签。"
+  },
+  "homeWidgetStatsStreakHeading": "连续 {count} 天",
+  "@homeWidgetStatsStreakHeading": {
+    "description": "写作统计 4×4 顶部的连续天数标题。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetStatsRecordBeat": "最长 {best} 天，再写 {need} 天破纪录",
+  "@homeWidgetStatsRecordBeat": {
+    "description": "写作统计 4×4 副标题：距离最长纪录还差几天。",
+    "placeholders": {
+      "best": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetStatsRecordNew": "已刷新最长记录",
+  "@homeWidgetStatsRecordNew": {
+    "description": "写作统计 4×4 副标题：当前连续天数已追平或超过最长记录。"
+  },
+  "homeWidgetStatsMonthlyGoal": "本月目标",
+  "@homeWidgetStatsMonthlyGoal": {
+    "description": "写作统计小组件与工作室选项：本月篇数目标。"
+  },
+  "homeWidgetStatsMonthlyGoalOff": "不显示",
+  "@homeWidgetStatsMonthlyGoalOff": {
+    "description": "写作统计工作室选项：关闭本月目标进度条。"
+  },
+  "homeWidgetStatsMonthlyGoalHint": "4×4 尺寸显示本月篇数目标的波浪进度。",
+  "@homeWidgetStatsMonthlyGoalHint": {
+    "description": "写作统计工作室选项：本月目标说明。"
+  },
+  "homeWidgetStatsGoalProgress": "{current} / {goal} 篇",
+  "@homeWidgetStatsGoalProgress": {
+    "description": "写作统计 4×4：本月目标进度分数。",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetStatsMonthShort": "本月篇",
+  "@homeWidgetStatsMonthShort": {
+    "description": "写作统计 4×2 底部：本月篇数简称。"
+  },
+  "homeWidgetStatsMonthWordsShort": "本月字",
+  "@homeWidgetStatsMonthWordsShort": {
+    "description": "写作统计 4×2 底部：本月字数简称。"
+  },
+  "homeWidgetStatsYearShort": "今年篇",
+  "@homeWidgetStatsYearShort": {
+    "description": "写作统计 4×2 底部：今年篇数简称。"
+  },
+  "homeWidgetStatsHalfYear": "近半年",
+  "@homeWidgetStatsHalfYear": {
+    "description": "写作统计 4×4 热力图标题。"
+  },
+  "homeWidgetStatsMonthSummary": "本月 {entries} 篇 · {words} 字",
+  "@homeWidgetStatsMonthSummary": {
+    "description": "写作统计 2×2 底部汇总本月篇数与字数。",
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      },
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetPhotoShape": "形状",
+  "@homeWidgetPhotoShape": {
+    "description": "照片回忆选项：轮廓形状。"
+  },
+  "homeWidgetPhotoShapeFull": "满幅",
+  "@homeWidgetPhotoShapeFull": {
+    "description": "照片回忆形状：满幅圆角矩形。"
+  },
+  "homeWidgetPhotoShapeClover": "四叶草",
+  "@homeWidgetPhotoShapeClover": {
+    "description": "照片回忆形状：四叶草。"
+  },
+  "homeWidgetPhotoShapeCookie12": "十二瓣饼干",
+  "@homeWidgetPhotoShapeCookie12": {
+    "description": "照片回忆形状：十二瓣饼干。"
+  },
+  "homeWidgetPhotoShapeCookie9": "九瓣饼干",
+  "@homeWidgetPhotoShapeCookie9": {
+    "description": "照片回忆形状：九瓣饼干。"
+  },
+  "homeWidgetYearPixelsTitle": "{year} 心情年历",
+  "@homeWidgetYearPixelsTitle": {
+    "description": "心情年历小组件标题。",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetYearPixelsSad": "难过",
+  "@homeWidgetYearPixelsSad": {
+    "description": "心情年历图例：低落一端。"
+  },
+  "homeWidgetYearPixelsHappy": "开心",
+  "@homeWidgetYearPixelsHappy": {
+    "description": "心情年历图例：开心一端。"
+  },
+  "homeWidgetYearPixelsLogged": "记了 {count} 天",
+  "@homeWidgetYearPixelsLogged": {
+    "description": "心情年历 4×4 底部：今年记录了多少天心情。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetYearPixelsHappyShare": "开心的日子占 {percent}",
+  "@homeWidgetYearPixelsHappyShare": {
+    "description": "心情年历 4×4 底部：开心与不错的日子占比。",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetYearPixelsShowLegend": "显示图例",
+  "@homeWidgetYearPixelsShowLegend": {
+    "description": "心情年历选项：顶栏显示五色图例。"
+  },
+  "homeWidgetYearPixelsShowSummary": "显示统计",
+  "@homeWidgetYearPixelsShowSummary": {
+    "description": "心情年历选项：4×4 底部显示年度统计。"
+  },
+  "homeWidgetFocusTitle": "今日专注",
+  "@homeWidgetFocusTitle": {
+    "description": "专注小组件标题。"
+  },
+  "homeWidgetFocusStart": "开始专注",
+  "@homeWidgetFocusStart": {
+    "description": "专注小组件按钮：开始专注。"
+  },
+  "homeWidgetFocusStartShort": "开始",
+  "@homeWidgetFocusStartShort": {
+    "description": "专注小组件 4×1 简短开始按钮。"
+  },
+  "homeWidgetFocusMinutesUnit": "分钟",
+  "@homeWidgetFocusMinutesUnit": {
+    "description": "专注小组件圆环内的分钟单位。"
+  },
+  "homeWidgetFocusMinutesShort": "{count} 分",
+  "@homeWidgetFocusMinutesShort": {
+    "description": "专注小组件单轮时长。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusSummary": "今日专注 {minutes} 分钟",
+  "@homeWidgetFocusSummary": {
+    "description": "专注小组件 4×1 标题。",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusGoalRounds": "目标 {goal} · 已完成 {rounds} 轮",
+  "@homeWidgetFocusGoalRounds": {
+    "description": "专注小组件 4×1 副标题：每日目标与已完成轮数。",
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusRounds": "{count} 轮",
+  "@homeWidgetFocusRounds": {
+    "description": "专注小组件 4×2 已完成轮数。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetFocusEmpty": "今天还没有专注记录",
+  "@homeWidgetFocusEmpty": {
+    "description": "专注小组件 4×2 还没有记录时的提示。"
+  },
+  "homeWidgetFocusDailyGoal": "每日目标",
+  "@homeWidgetFocusDailyGoal": {
+    "description": "专注小组件选项：每日专注目标分钟数。"
+  },
+  "homeWidgetFocusShowSessions": "显示今天的专注记录",
+  "@homeWidgetFocusShowSessions": {
+    "description": "专注小组件选项：4×2 列出今天完成的专注轮次。"
+  },
+  "homeWidgetFocusUntitled": "自由专注",
+  "@homeWidgetFocusUntitled": {
+    "description": "专注小组件：未关联待办的专注记录名称。"
+  },
+  "homeWidgetNotebookEmpty": "还没有可写的日记本",
+  "@homeWidgetNotebookEmpty": {
+    "description": "日记本小组件空状态。"
+  },
+  "homeWidgetNotebookGoalDay": "今日目标",
+  "@homeWidgetNotebookGoalDay": {
+    "description": "日记本小组件：每日写作目标标题。"
+  },
+  "homeWidgetNotebookGoalWeek": "本周目标",
+  "@homeWidgetNotebookGoalWeek": {
+    "description": "日记本小组件：每周写作目标标题。"
+  },
+  "homeWidgetNotebookGoalMonth": "本月目标",
+  "@homeWidgetNotebookGoalMonth": {
+    "description": "日记本小组件：每月写作目标标题。"
+  },
+  "homeWidgetNotebookGoalShortDay": "今日 {current} / {target} 篇",
+  "@homeWidgetNotebookGoalShortDay": {
+    "description": "日记本小组件 2×2：每日目标进度。",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookGoalShortWeek": "本周 {current} / {target} 篇",
+  "@homeWidgetNotebookGoalShortWeek": {
+    "description": "日记本小组件 2×2：每周目标进度。",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookGoalShortMonth": "本月 {current} / {target} 篇",
+  "@homeWidgetNotebookGoalShortMonth": {
+    "description": "日记本小组件 2×2：每月目标进度。",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookCount": "共 {count} 篇",
+  "@homeWidgetNotebookCount": {
+    "description": "日记本小组件：总篇数。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetNotebookUpdated": "{date}更新",
+  "@homeWidgetNotebookUpdated": {
+    "description": "日记本小组件 4×2：最近更新时间。",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetNotebookLastDate": "上次 {date}",
+  "@homeWidgetNotebookLastDate": {
+    "description": "日记本小组件 2×2：无目标时显示最近更新日期。",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetNotebookShowGoal": "显示写作目标",
+  "@homeWidgetNotebookShowGoal": {
+    "description": "日记本小组件选项：显示写作目标波浪进度。"
+  },
+  "homeWidgetNotebookShowDesc": "显示简介",
+  "@homeWidgetNotebookShowDesc": {
+    "description": "日记本小组件选项：4×2 显示日记本简介。"
+  },
+  "homeWidgetNotebookPick": "选择日记本",
+  "@homeWidgetNotebookPick": {
+    "description": "日记本小组件选项：要显示的日记本。"
+  },
+  "homeWidgetNotebookPickAuto": "第一个日记本",
+  "@homeWidgetNotebookPickAuto": {
+    "description": "日记本小组件选项：自动跟随书架上第一个可写日记本。"
+  },
+  "homeWidgetTimePeriod": "小尺寸显示",
+  "@homeWidgetTimePeriod": {
+    "description": "时光进度小组件选项：2×2 与 4×1 聚焦的时间维度。"
+  },
+  "homeWidgetTimeDay": "今天",
+  "@homeWidgetTimeDay": {
+    "description": "时光进度小组件：今天行标签。"
+  },
+  "homeWidgetTimeWeek": "本周",
+  "@homeWidgetTimeWeek": {
+    "description": "时光进度小组件：本周行标签。"
+  },
+  "homeWidgetTimeMonth": "本月",
+  "@homeWidgetTimeMonth": {
+    "description": "时光进度小组件：本月行标签。"
+  },
+  "homeWidgetTimeYear": "今年",
+  "@homeWidgetTimeYear": {
+    "description": "时光进度小组件：今年行标签。"
+  },
+  "homeWidgetTimePassed": "已过去",
+  "@homeWidgetTimePassed": {
+    "description": "时光进度小组件 2×2 副标题。"
+  },
+  "homeWidgetTimePassedLabel": "{period} 已过去",
+  "@homeWidgetTimePassedLabel": {
+    "description": "时光进度小组件 4×1 标题。",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetTimeDaysLeft": "还剩 {count} 天",
+  "@homeWidgetTimeDaysLeft": {
+    "description": "时光进度小组件：本周期剩余天数。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetTimeHoursLeft": "还剩 {count} 小时",
+  "@homeWidgetTimeHoursLeft": {
+    "description": "时光进度小组件：今天剩余小时数。",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetGlanceShowStreak": "连续记录",
+  "@homeWidgetGlanceShowStreak": {
+    "description": "今日速览选项：显示连续记录格。"
+  },
+  "homeWidgetGlanceShowAnniversary": "最近纪念日",
+  "@homeWidgetGlanceShowAnniversary": {
+    "description": "今日速览选项：4×4 显示最近的纪念日。"
+  },
+  "homeWidgetGlanceShowOnThisDay": "那年今日",
+  "@homeWidgetGlanceShowOnThisDay": {
+    "description": "今日速览选项：4×4 显示那年今日。"
+  },
+  "homeWidgetWeekShowWords": "每日字数柱",
+  "@homeWidgetWeekShowWords": {
+    "description": "本周小组件选项：4×2 显示每日字数胶囊柱。"
+  },
+  "homeWidgetYearsAgoShort": "{years} 年前",
+  "@homeWidgetYearsAgoShort": {
+    "description": "那年今日 2×2 胶囊：几年前。",
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWidgetSampleNotebookName": "旅行手记",
+  "@homeWidgetSampleNotebookName": {
+    "description": "桌面小组件预览示例：日记本名称。"
+  },
+  "homeWidgetSampleNotebookDesc": "走过的城市、吃过的东西、路上的人",
+  "@homeWidgetSampleNotebookDesc": {
+    "description": "桌面小组件预览示例：日记本简介。"
+  },
+  "homeWidgetSampleFocus1": "写周报",
+  "@homeWidgetSampleFocus1": {
+    "description": "桌面小组件预览示例：专注记录标题。"
+  },
+  "homeWidgetSampleFocus2": "读书",
+  "@homeWidgetSampleFocus2": {
+    "description": "桌面小组件预览示例：专注记录标题。"
   },
   "mindMapRootPlaceholder": "中心主题",
   "@mindMapRootPlaceholder": {
@@ -22321,5 +23080,535 @@
   "settingsDefaultMediaThumbnailSubtitle": "新插入的图片和视频默认显示为小图，仍可手动恢复正常大小",
   "@settingsDefaultMediaThumbnailSubtitle": {
     "description": "“插入图片和视频时默认小图”开关的说明。"
-  }
+  },
+  "aiTaskTodos": "待办拆解与整理",
+  "@aiTaskTodos": {"description": "Model routing: name of the to-do task (break a to-do into steps, organize text into to-dos)."},
+  "aiModuleTodos": "待办助手",
+  "@aiModuleTodos": {"description": "AI settings: switch for the to-do helper module."},
+  "aiModuleTodosSubtitle": "把一条待办拆成步骤，把一段话整理成多条待办",
+  "@aiModuleTodosSubtitle": {"description": "AI settings: subtitle of the to-do helper module switch."},
+  "aiPromptTodoSystem": "这次的任务是帮用户安排待办：只依据用户给的内容，不编造细节，写得简洁、可以直接动手做。",
+  "@aiPromptTodoSystem": {"description": "AI prompt (sent to the model): task line of the system prompt for the to-do helper."},
+  "aiPromptTodoStepsInstruction": "把下面这条待办拆成 3 到 8 个具体、可执行的步骤，按先后顺序排列。每行写一步，不加编号、符号或解释，每步不超过 30 个字；已有的步骤不要重复。只输出步骤本身。",
+  "@aiPromptTodoStepsInstruction": {"description": "AI prompt (sent to the model): asks to break a to-do into steps, one per line."},
+  "aiPromptTodoFieldTitle": "待办",
+  "@aiPromptTodoFieldTitle": {"description": "AI prompt (sent to the model): label before the to-do title."},
+  "aiPromptTodoFieldNote": "备注",
+  "@aiPromptTodoFieldNote": {"description": "AI prompt (sent to the model): label before the to-do note."},
+  "aiPromptTodoExistingSteps": "已有的步骤：\n{steps}",
+  "@aiPromptTodoExistingSteps": {"description": "AI prompt (sent to the model): the steps the to-do already has, one per line.", "placeholders": {"steps": {"type": "String"}}},
+  "aiPromptTodoOrganizeInstruction": "把下面这段话整理成若干条待办，每条是一件具体的事，按原文先后排列。每条写成一行 JSON 对象（JSON Lines），不要放进数组或代码块，也不要输出其他文字。字段：title 为简洁的待办标题，不含日期、时刻和清单名；date 为截止日期 YYYY-MM-DD，按“今天”推算“明天”“下周三”这类说法，没提到就不写；time 为截止时刻 HH:mm（24 小时制），只在有日期时写；priority 为 0 到 3 的整数（3 最重要），只在原文表明轻重缓急时写；list 只能从用户的清单里原样选一个，选不出就不写；tags 为 0 到 3 个简短标签，优先用用户已有的待办标签。每行的格式：",
+  "@aiPromptTodoOrganizeInstruction": {"description": "AI prompt (sent to the model): asks to turn a paragraph into to-dos as JSON Lines; the line format follows it."},
+  "aiPromptTodoToday": "今天是 {date}。",
+  "@aiPromptTodoToday": {"description": "AI prompt (sent to the model): today's date, to resolve relative dates.", "placeholders": {"date": {"type": "String"}}},
+  "aiPromptTodoLists": "用户的清单：{names}",
+  "@aiPromptTodoLists": {"description": "AI prompt (sent to the model): the names of the user's to-do lists.", "placeholders": {"names": {"type": "String"}}},
+  "aiPromptTodoTags": "用户已有的待办标签：{names}",
+  "@aiPromptTodoTags": {"description": "AI prompt (sent to the model): the user's existing to-do tags (not diary tags).", "placeholders": {"names": {"type": "String"}}},
+  "todoAiBreakdown": "AI 拆解",
+  "@todoAiBreakdown": {"description": "To-do details: button on the steps card that asks AI to break the to-do into steps."},
+  "todoAiOrganize": "AI 整理成多条待办",
+  "@todoAiOrganize": {"description": "Quick add: tooltip of the button that asks AI to turn the typed text into several to-dos."},
+  "todoAiStepsTitle": "AI 建议的步骤",
+  "@todoAiStepsTitle": {"description": "To-do details: heading of the AI step suggestions."},
+  "todoAiOrganizeTitle": "AI 整理出的待办",
+  "@todoAiOrganizeTitle": {"description": "Quick add: heading of the to-dos organized by AI."},
+  "todoAiGenerating": "正在生成…",
+  "@todoAiGenerating": {"description": "To-do AI suggestions: shown while the model is still writing."},
+  "todoAiDiscard": "放弃",
+  "@todoAiDiscard": {"description": "To-do AI suggestions: button that throws the suggestions away."},
+  "todoAiUseSteps": "使用 {count} 步",
+  "@todoAiUseSteps": {"description": "To-do details: button that adds the ticked AI steps to the to-do.", "placeholders": {"count": {"type": "int"}}},
+  "todoAiAddTodos": "添加 {count} 条",
+  "@todoAiAddTodos": {"description": "Quick add: button that creates the ticked AI to-dos at once.", "placeholders": {"count": {"type": "int"}}},
+  "todoAiNothing": "没有得到可用的结果，换个说法再试试。",
+  "@todoAiNothing": {"description": "To-do AI suggestions: the model finished without anything usable."},
+  "todoAiKeep": "保留“{title}”",
+  "@todoAiKeep": {"description": "To-do AI suggestions: screen reader label of the checkbox that keeps one suggestion.", "placeholders": {"title": {"type": "String"}}},
+  "todoFocusTitle": "专注",
+  "@todoFocusTitle": {"description": "Focus timer page title."},
+  "todoFocusAction": "开始专注",
+  "@todoFocusAction": {"description": "Menu item / shortcut that starts a focus session for this to-do."},
+  "todoFocusPhaseFocus": "专注 · 第 {round}/{total} 轮",
+  "@todoFocusPhaseFocus": {"description": "Focus page: label above the ring while focusing, with the round in the cycle.", "placeholders": {"round": {"type": "int"}, "total": {"type": "int"}}},
+  "todoFocusPhaseShortBreak": "短休息",
+  "@todoFocusPhaseShortBreak": {"description": "Focus page: label while on a short break."},
+  "todoFocusPhaseLongBreak": "长休息",
+  "@todoFocusPhaseLongBreak": {"description": "Focus page: label while on a long break."},
+  "todoFocusPaused": "已暂停",
+  "@todoFocusPaused": {"description": "Focus page: shown under the time while paused."},
+  "todoFocusPause": "暂停",
+  "@todoFocusPause": {"description": "Focus page: pause button."},
+  "todoFocusResume": "继续",
+  "@todoFocusResume": {"description": "Focus page: resume button."},
+  "todoFocusExtend": "加 5 分钟",
+  "@todoFocusExtend": {"description": "Focus page: button that adds five minutes."},
+  "todoFocusStop": "结束",
+  "@todoFocusStop": {"description": "Focus page: button that ends the session early (what was focused is kept)."},
+  "todoFocusSkipBreak": "跳过休息",
+  "@todoFocusSkipBreak": {"description": "Focus page: button that skips the break."},
+  "todoFocusDoneTitle": "专注完成",
+  "@todoFocusDoneTitle": {"description": "Focus page: heading when a focus session has run out."},
+  "todoFocusDoneBody": "专注了 {count} 分钟",
+  "@todoFocusDoneBody": {"description": "Focus page: how long the finished session was.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusStartBreak": "休息 {count} 分钟",
+  "@todoFocusStartBreak": {"description": "Focus page: button that starts the break of this many minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusAgain": "再专注一轮",
+  "@todoFocusAgain": {"description": "Focus page: button that starts another focus round right away."},
+  "todoFocusCompleteTodo": "完成这条待办",
+  "@todoFocusCompleteTodo": {"description": "Focus page: button that completes the to-do that was focused on."},
+  "todoFocusBreakDoneTitle": "休息结束",
+  "@todoFocusBreakDoneTitle": {"description": "Focus page: heading when a break has run out."},
+  "todoFocusStart": "开始专注 {count} 分钟",
+  "@todoFocusStart": {"description": "Focus page: button that starts focusing for this many minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusStoppedNotice": "已记下 {count} 分钟专注",
+  "@todoFocusStoppedNotice": {"description": "Snack bar after ending a focus session early, with the minutes kept.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusHoursMinutes": "{hours} 小时 {minutes} 分",
+  "@todoFocusHoursMinutes": {"description": "A focus duration with hours and minutes.", "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
+  "todoFocusMinutes": "{count} 分钟",
+  "@todoFocusMinutes": {"description": "A focus duration under an hour.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusTotal": "累计专注 {duration}",
+  "@todoFocusTotal": {"description": "To-do details: how long has been spent focusing on it in total.", "placeholders": {"duration": {"type": "String"}}},
+  "todoReviewFocusWeek": "本周专注 {duration}",
+  "@todoReviewFocusWeek": {"description": "Completed view / explore card: focus time this week.", "placeholders": {"duration": {"type": "String"}}},
+  "todoFocusBannerRunning": "专注中 · {time}",
+  "@todoFocusBannerRunning": {"description": "To-dos page: pill shown while focusing, with the time left.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusBannerBreak": "休息中 · {time}",
+  "@todoFocusBannerBreak": {"description": "To-dos page: pill shown during a break, with the time left.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusBannerPaused": "专注已暂停",
+  "@todoFocusBannerPaused": {"description": "To-dos page: pill shown while the focus timer is paused."},
+  "todoFocusBannerEnded": "时间到了，点这里继续",
+  "@todoFocusBannerEnded": {"description": "To-dos page: pill shown when a focus or break has run out."},
+  "todoFocusChannelName": "专注计时",
+  "@todoFocusChannelName": {"description": "Notification channel for the focus timer (Android system settings)."},
+  "todoFocusChannelDescription": "专注与休息的倒计时和结束提醒",
+  "@todoFocusChannelDescription": {"description": "Description of the focus timer notification channel."},
+  "todoFocusRunningTitle": "专注中 · {title}",
+  "@todoFocusRunningTitle": {"description": "Countdown notification title while focusing on a to-do.", "placeholders": {"title": {"type": "String"}}},
+  "todoFocusRunningUntitled": "专注中",
+  "@todoFocusRunningUntitled": {"description": "Countdown notification title while focusing without a to-do."},
+  "todoFocusBreakRunningTitle": "休息中",
+  "@todoFocusBreakRunningTitle": {"description": "Countdown notification title during a break."},
+  "todoFocusEndTitle": "专注结束",
+  "@todoFocusEndTitle": {"description": "Notification when a focus session has run out."},
+  "todoFocusEndBody": "专注了 {count} 分钟，休息一下吧",
+  "@todoFocusEndBody": {"description": "Body of the focus-done notification.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusBreakEndTitle": "休息结束",
+  "@todoFocusBreakEndTitle": {"description": "Notification when a break has run out."},
+  "todoFocusBreakEndBody": "准备好了就开始下一轮专注",
+  "@todoFocusBreakEndBody": {"description": "Body of the break-over notification."},
+  "todoSettingsFocusGroup": "专注计时",
+  "@todoSettingsFocusGroup": {"description": "To-do settings: group heading for the focus timer."},
+  "todoSettingsFocusLength": "专注时长（分钟）",
+  "@todoSettingsFocusLength": {"description": "To-do settings: focus length, in minutes."},
+  "todoSettingsShortBreak": "短休息（分钟）",
+  "@todoSettingsShortBreak": {"description": "To-do settings: short break length, in minutes."},
+  "todoSettingsLongBreak": "长休息（分钟）",
+  "@todoSettingsLongBreak": {"description": "To-do settings: long break length, in minutes."},
+  "todoSettingsLongBreakEvery": "每几轮长休息一次",
+  "@todoSettingsLongBreakEvery": {"description": "To-do settings: how many focus rounds before a long break."},
+  "settingsFeaturesTodoFocus": "专注计时",
+  "@settingsFeaturesTodoFocus": {"description": "Feature management: switch for the focus timer, nested under To-dos."},
+  "settingsFeaturesTodoFocusSubtitle": "番茄钟式的专注与休息，记下每条待办专注了多久",
+  "@settingsFeaturesTodoFocusSubtitle": {"description": "Feature management: subtitle of the focus timer switch."},
+  "todoFocusRounds": "{count} 轮",
+  "@todoFocusRounds": {"description": "To-do settings: a number of focus rounds (long break interval).", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusEndsAt": "预计 {time} 结束",
+  "@todoFocusEndsAt": {"description": "Focus page: estimated wall-clock finish time shown inside the dial.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusTodayTotal": "今日已专注 {duration}",
+  "@todoFocusTodayTotal": {"description": "Focus page: total focus time logged today.", "placeholders": {"duration": {"type": "String"}}},
+  "todoFocusReadyHint": "准备开始",
+  "@todoFocusReadyHint": {"description": "Focus page idle state: quiet eyebrow label above the preview duration."},
+  "todoFocusFreeSession": "自由专注",
+  "@todoFocusFreeSession": {"description": "Focus page idle state: label when focusing without a linked to-do."},
+  "todoFocusPickTodo": "选择待办",
+  "@todoFocusPickTodo": {"description": "Focus page idle state: action and sheet title to pick a to-do to focus on."},
+  "todoFocusNoOpenTodos": "暂无未完成的待办",
+  "@todoFocusNoOpenTodos": {"description": "Focus page to-do picker: empty message when there are no unfinished to-dos."},
+  "todoFocusRhythm": "专注节奏",
+  "@todoFocusRhythm": {"description": "Focus page: tooltip and bottom sheet title for focus/break duration settings."},
+  "todoFocusZenEnter": "纯净模式",
+  "@todoFocusZenEnter": {"description": "Focus page: tooltip to hide extra details and keep only the timer."},
+  "todoFocusZenExit": "显示详情",
+  "@todoFocusZenExit": {"description": "Focus page: tooltip to exit minimal view and show task details."},
+  "todoFocusRhythmSummary": "专注 {focus} 分 · 休息 {shortBreak} 分 · 每 {every} 轮长休",
+  "@todoFocusRhythmSummary": {"description": "Focus page idle state: one-line summary of the configured Pomodoro rhythm.", "placeholders": {"focus": {"type": "int"}, "shortBreak": {"type": "int"}, "every": {"type": "int"}}},
+  "todoFocusExtendShort": "+5 分",
+  "@todoFocusExtendShort": {"description": "Focus page: compact label on the quick +5 minutes button."},
+  "todoFocusKeyboardHint": "空格 暂停/继续 · + 加 5 分钟 · Esc 返回",
+  "@todoFocusKeyboardHint": {"description": "Focus page on desktop: subtle keyboard shortcut hint."},
+  "todoFocusOpenTodoDetails": "查看待办详情",
+  "@todoFocusOpenTodoDetails": {"description": "Focus page task card: tooltip for opening the linked to-do's detail sheet."},
+  "todoFocusCustomize": "自定义专注",
+  "@todoFocusCustomize": {"description": "Focus page: tooltip and sheet title for customizing focus appearance and rhythm."},
+  "todoFocusReset": "恢复默认",
+  "@todoFocusReset": {"description": "Focus customize sheet: button to reset all focus settings to defaults."},
+  "todoFocusResetConfirm": "再点一次恢复",
+  "@todoFocusResetConfirm": {"description": "Focus customize sheet: confirmation state label on the reset button."},
+  "todoFocusResetDone": "已恢复默认外观与节奏",
+  "@todoFocusResetDone": {"description": "Focus page: snack bar after resetting focus settings."},
+  "todoFocusLinkTodoTitle": "关联待办",
+  "@todoFocusLinkTodoTitle": {"description": "Focus page: sheet title for picking a linked to-do."},
+  "todoFocusZenNeedRunning": "开始专注后才能进入纯净模式",
+  "@todoFocusZenNeedRunning": {"description": "Focus page: snack bar shown when tapping minimal view while idle or ended."},
+  "todoFocusPhaseShortBreakMin": "短休 · {minutes} 分钟",
+  "@todoFocusPhaseShortBreakMin": {"description": "Focus page: phase pill label during a short break with duration.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusPhaseLongBreakMin": "长休 · {minutes} 分钟",
+  "@todoFocusPhaseLongBreakMin": {"description": "Focus page: phase pill label during a long break with duration.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusRoundCompleted": "第 {round} 轮完成",
+  "@todoFocusRoundCompleted": {"description": "Focus page: phase pill label when a focus round completes.", "placeholders": {"round": {"type": "int"}}},
+  "todoFocusDurationLabel": "专注时长",
+  "@todoFocusDurationLabel": {"description": "Focus dial: eyebrow label in idle state."},
+  "todoFocusInProgress": "专注中",
+  "@todoFocusInProgress": {"description": "Focus dial: eyebrow label during focus when percentage is hidden."},
+  "todoFocusPercentDone": "已完成 {percent}%",
+  "@todoFocusPercentDone": {"description": "Focus dial: eyebrow label showing elapsed percentage.", "placeholders": {"percent": {"type": "int"}}},
+  "todoFocusShortBreakRunning": "休息中",
+  "@todoFocusShortBreakRunning": {"description": "Focus dial: eyebrow label during a short break."},
+  "todoFocusLongBreakRunning": "长休中",
+  "@todoFocusLongBreakRunning": {"description": "Focus dial: eyebrow label during a long break."},
+  "todoFocusBreathInhale": "吸气",
+  "@todoFocusBreathInhale": {"description": "Focus dial: breathing guide inhale cue during breaks."},
+  "todoFocusBreathExhale": "呼气",
+  "@todoFocusBreathExhale": {"description": "Focus dial: breathing guide exhale cue during breaks."},
+  "todoFocusStartNowEndsAt": "现在开始，{time} 结束",
+  "@todoFocusStartNowEndsAt": {"description": "Focus dial: idle subtitle showing estimated finish time.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusEndsAtCompact": "{time} 结束",
+  "@todoFocusEndsAtCompact": {"description": "Focus dial: running subtitle showing estimated finish time.", "placeholders": {"time": {"type": "String"}}},
+  "todoFocusElapsedMinutes": "已专注 {count} 分钟",
+  "@todoFocusElapsedMinutes": {"description": "Focus dial: paused subtitle showing elapsed focus minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusCountupTotal": "共 {minutes} 分钟",
+  "@todoFocusCountupTotal": {"description": "Focus dial: count-up subtitle showing planned total minutes.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusCountupTotalEndsAt": "共 {minutes} 分钟 · {time} 结束",
+  "@todoFocusCountupTotalEndsAt": {"description": "Focus dial: count-up subtitle showing total minutes and end time.", "placeholders": {"minutes": {"type": "int"}, "time": {"type": "String"}}},
+  "todoFocusBreakTipWalk": "起来走走，看看远处",
+  "@todoFocusBreakTipWalk": {"description": "Focus dial: rotating break reminder tip 1."},
+  "todoFocusBreakTipWater": "喝口水，活动一下肩颈",
+  "@todoFocusBreakTipWater": {"description": "Focus dial: rotating break reminder tip 2."},
+  "todoFocusBreakTipEyes": "闭上眼睛歇一会儿",
+  "@todoFocusBreakTipEyes": {"description": "Focus dial: rotating break reminder tip 3."},
+  "todoFocusMinuteUnit": "分",
+  "@todoFocusMinuteUnit": {"description": "Focus dial: compact minute unit shown next to digits when seconds are hidden."},
+  "todoFocusHourUnit": "小时",
+  "@todoFocusHourUnit": {"description": "Focus today card: compact hour unit shown next to big numbers."},
+  "todoFocusMinutesUnit": "分钟",
+  "@todoFocusMinutesUnit": {"description": "Focus today card: compact minutes unit shown next to big numbers when under an hour."},
+  "todoFocusHoursOnly": "{hours} 小时",
+  "@todoFocusHoursOnly": {"description": "Focus duration formatted as whole hours without trailing zero minutes.", "placeholders": {"hours": {"type": "int"}}},
+  "todoFocusDragHint": "沿表盘拖动，5 分钟一档",
+  "@todoFocusDragHint": {"description": "Focus page idle state: hint below preset duration chips."},
+  "todoFocusDragHintCustom": "自定义 {minutes} 分钟 · 沿表盘拖动调整",
+  "@todoFocusDragHintCustom": {"description": "Focus page idle state: hint shown when duration is not one of the quick presets.", "placeholders": {"minutes": {"type": "int"}}},
+  "todoFocusStartAction": "开始专注",
+  "@todoFocusStartAction": {"description": "Focus page: primary start button label in idle state."},
+  "todoFocusHoldToStopLabel": "结束（长按）",
+  "@todoFocusHoldToStopLabel": {"description": "Focus page: accessible label for stop button when hold-to-stop is on."},
+  "todoFocusHoldToStopHint": "长按结束这一轮",
+  "@todoFocusHoldToStopHint": {"description": "Focus page: snack bar shown when tapping stop briefly while hold-to-stop is enabled."},
+  "todoFocusSkipShort": "跳过",
+  "@todoFocusSkipShort": {"description": "Focus page: compact label on the skip break side button."},
+  "todoFocusExtendFloat": "+5 分钟",
+  "@todoFocusExtendFloat": {"description": "Focus page: floating tag animated above the +5 button."},
+  "todoFocusMaxDurationNotice": "单次专注最长 {hours} 小时",
+  "@todoFocusMaxDurationNotice": {"description": "Focus page: snack bar when attempting to extend beyond maximum duration.", "placeholders": {"hours": {"type": "int"}}},
+  "todoFocusTooShortNotice": "不到 1 分钟，这一段不记录",
+  "@todoFocusTooShortNotice": {"description": "Focus page: snack bar when ending a focus session under 60 seconds."},
+  "todoFocusBreakSkipped": "已跳过休息",
+  "@todoFocusBreakSkipped": {"description": "Focus page: snack bar after skipping a break."},
+  "todoFocusNoTodoTitle": "不关联待办",
+  "@todoFocusNoTodoTitle": {"description": "Focus page: card title when no to-do is selected in idle state."},
+  "todoFocusNoTodoSubtitle": "只计时，不记到某条待办上",
+  "@todoFocusNoTodoSubtitle": {"description": "Focus page: subtitle when no to-do is selected."},
+  "todoFocusRunNoTodoTitle": "没有关联待办",
+  "@todoFocusRunNoTodoTitle": {"description": "Focus page: running task card title when focusing without a to-do."},
+  "todoFocusRunNoTodoSubtitle": "点这里选一条，这段专注会记到它上面",
+  "@todoFocusRunNoTodoSubtitle": {"description": "Focus page: running task card subtitle when focusing without a to-do."},
+  "todoFocusCycleCardTitle": "{every} 轮一组 · 现在第 {round} 轮",
+  "@todoFocusCycleCardTitle": {"description": "Focus page idle rhythm card title.", "placeholders": {"every": {"type": "int"}, "round": {"type": "int"}}},
+  "todoFocusCycleCardMeta": "专注 {focus} · 短休 {shortBreak} · 长休 {longBreak} 分钟",
+  "@todoFocusCycleCardMeta": {"description": "Focus page idle rhythm card subtitle.", "placeholders": {"focus": {"type": "int"}, "shortBreak": {"type": "int"}, "longBreak": {"type": "int"}}},
+  "todoFocusTodayHeading": "今天已专注",
+  "@todoFocusTodayHeading": {"description": "Focus page idle today timeline card heading."},
+  "todoFocusSessionsCount": "{count} 段",
+  "@todoFocusSessionsCount": {"description": "Focus page: count of focus sessions logged today.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusStepsAllDone": "步骤都勾完了",
+  "@todoFocusStepsAllDone": {"description": "Focus page: snack bar when the last step in the task card is checked off."},
+  "todoFocusEndedBreakTitle": "休息好了",
+  "@todoFocusEndedBreakTitle": {"description": "Focus page: heading when a break finishes."},
+  "todoFocusEndedFocusSub": "{duration} · 第 {round} / {total} 轮",
+  "@todoFocusEndedFocusSub": {"description": "Focus page: subtitle under completed focus heading.", "placeholders": {"duration": {"type": "String"}, "round": {"type": "int"}, "total": {"type": "int"}}},
+  "todoFocusEndedBreakSub": "接下来第 {round} / {total} 轮 · {minutes} 分钟",
+  "@todoFocusEndedBreakSub": {"description": "Focus page: subtitle under completed break heading.", "placeholders": {"round": {"type": "int"}, "total": {"type": "int"}, "minutes": {"type": "int"}}},
+  "todoFocusSummaryTodo": "待办",
+  "@todoFocusSummaryTodo": {"description": "Focus ended summary row label for the linked to-do."},
+  "todoFocusSummaryToday": "今天",
+  "@todoFocusSummaryToday": {"description": "Focus ended summary row label for today total."},
+  "todoFocusSummaryCycle": "这一组",
+  "@todoFocusSummaryCycle": {"description": "Focus ended summary row label for current round journey."},
+  "todoFocusStartLongBreak": "长休 {count} 分钟",
+  "@todoFocusStartLongBreak": {"description": "Focus page: button to start a long break of this many minutes.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusTodoCompleted": "这条待办已完成",
+  "@todoFocusTodoCompleted": {"description": "Focus ended panel: disabled label after completing the linked to-do."},
+  "todoFocusAutoStartCancel": "{seconds} 秒后自动开始 · 取消",
+  "@todoFocusAutoStartCancel": {"description": "Focus ended panel: cancel button for 5-second auto-advance countdown.", "placeholders": {"seconds": {"type": "int"}}},
+  "todoFocusTabLook": "外观",
+  "@todoFocusTabLook": {"description": "Focus customize sheet tab: appearance."},
+  "todoFocusTabDigits": "数字",
+  "@todoFocusTabDigits": {"description": "Focus customize sheet tab: typography and digits."},
+  "todoFocusTabMotion": "动效",
+  "@todoFocusTabMotion": {"description": "Focus customize sheet tab: motion."},
+  "todoFocusTabSound": "声音",
+  "@todoFocusTabSound": {"description": "Focus customize sheet tab: sound."},
+  "todoFocusTabRhythm": "节奏",
+  "@todoFocusTabRhythm": {"description": "Focus customize sheet tab: pomodoro rhythm and flow."},
+  "todoFocusSecPresets": "主题预设",
+  "@todoFocusSecPresets": {"description": "Focus customize sheet section: theme presets."},
+  "todoFocusSecDial": "表盘",
+  "@todoFocusSecDial": {"description": "Focus customize sheet section: dial style."},
+  "todoFocusSecShape": "形状",
+  "@todoFocusSecShape": {"description": "Focus customize sheet section: container shapes."},
+  "todoFocusSecColor": "颜色",
+  "@todoFocusSecColor": {"description": "Focus customize sheet section: color seed."},
+  "todoFocusSecBackdrop": "画面",
+  "@todoFocusSecBackdrop": {"description": "Focus customize sheet section: ambient shapes and zen backdrop."},
+  "todoFocusSecTypography": "字形",
+  "@todoFocusSecTypography": {"description": "Focus customize sheet section: digit weight, width, and scale."},
+  "todoFocusSecCountMode": "计时方式",
+  "@todoFocusSecCountMode": {"description": "Focus customize sheet section: countdown vs count-up."},
+  "todoFocusSecDigitAnim": "数字切换",
+  "@todoFocusSecDigitAnim": {"description": "Focus customize sheet section: digit transition animation."},
+  "todoFocusSecDisplay": "显示",
+  "@todoFocusSecDisplay": {"description": "Focus customize sheet section: visibility toggles."},
+  "todoFocusSecMotionStyle": "动效风格",
+  "@todoFocusSecMotionStyle": {"description": "Focus customize sheet section: expressive vs standard motion."},
+  "todoFocusSecMotionDetails": "细节",
+  "@todoFocusSecMotionDetails": {"description": "Focus customize sheet section: motion detail toggles."},
+  "todoFocusSecAmbience": "环境声",
+  "@todoFocusSecAmbience": {"description": "Focus customize sheet section: ambient sound."},
+  "todoFocusSecSoundPrompts": "提示",
+  "@todoFocusSecSoundPrompts": {"description": "Focus customize sheet section: chime and tick toggles."},
+  "todoFocusSecDurations": "时长",
+  "@todoFocusSecDurations": {"description": "Focus customize sheet section: focus and break lengths."},
+  "todoFocusSecFlow": "流程",
+  "@todoFocusSecFlow": {"description": "Focus customize sheet section: automation and behavior toggles."},
+  "todoFocusPresetPetal": "花瓣",
+  "@todoFocusPresetPetal": {"description": "Focus theme preset name: Petal."},
+  "todoFocusPresetPetalSub": "波纹 · 默认",
+  "@todoFocusPresetPetalSub": {"description": "Focus theme preset subtitle for Petal."},
+  "todoFocusPresetTide": "潮汐",
+  "@todoFocusPresetTide": {"description": "Focus theme preset name: Tide."},
+  "todoFocusPresetWatch": "腕表",
+  "@todoFocusPresetWatch": {"description": "Focus theme preset name: Watch."},
+  "todoFocusPresetTomato": "番茄",
+  "@todoFocusPresetTomato": {"description": "Focus theme preset name: Tomato."},
+  "todoFocusPresetGrove": "林间",
+  "@todoFocusPresetGrove": {"description": "Focus theme preset name: Grove."},
+  "todoFocusPresetBlank": "留白",
+  "@todoFocusPresetBlank": {"description": "Focus theme preset name: Blank."},
+  "todoFocusDialWave": "波纹",
+  "@todoFocusDialWave": {"description": "Focus dial style name: Wave."},
+  "todoFocusDialLiquid": "液面",
+  "@todoFocusDialLiquid": {"description": "Focus dial style name: Liquid."},
+  "todoFocusDialTicks": "刻度",
+  "@todoFocusDialTicks": {"description": "Focus dial style name: Ticks."},
+  "todoFocusDialSector": "扇面",
+  "@todoFocusDialSector": {"description": "Focus dial style name: Sector."},
+  "todoFocusDialBeads": "分钟豆",
+  "@todoFocusDialBeads": {"description": "Focus dial style name: Minute beads."},
+  "todoFocusDialMinimal": "极简",
+  "@todoFocusDialMinimal": {"description": "Focus dial style name: Minimal."},
+  "todoFocusStateFocus": "专注",
+  "@todoFocusStateFocus": {"description": "Focus shape target tab: focusing."},
+  "todoFocusStateBreak": "休息",
+  "@todoFocusStateBreak": {"description": "Focus shape target tab: break."},
+  "todoFocusStatePause": "暂停",
+  "@todoFocusStatePause": {"description": "Focus shape target tab: paused."},
+  "todoFocusStateDone": "完成",
+  "@todoFocusStateDone": {"description": "Focus shape target tab: completed."},
+  "todoFocusShapeCircle": "圆形",
+  "@todoFocusShapeCircle": {"description": "Focus container shape name: Circle."},
+  "todoFocusShapeSquircle": "方圆",
+  "@todoFocusShapeSquircle": {"description": "Focus container shape name: Squircle."},
+  "todoFocusShapeCookie4": "四角饼干",
+  "@todoFocusShapeCookie4": {"description": "Focus container shape name: 4-sided cookie."},
+  "todoFocusShapeCookie6": "六角饼干",
+  "@todoFocusShapeCookie6": {"description": "Focus container shape name: 6-sided cookie."},
+  "todoFocusShapeCookie9": "九角饼干",
+  "@todoFocusShapeCookie9": {"description": "Focus container shape name: 9-sided cookie."},
+  "todoFocusShapeCookie12": "十二角饼干",
+  "@todoFocusShapeCookie12": {"description": "Focus container shape name: 12-sided cookie."},
+  "todoFocusShapeClover4": "四叶草",
+  "@todoFocusShapeClover4": {"description": "Focus container shape name: 4-leaf clover."},
+  "todoFocusShapeClover8": "八叶草",
+  "@todoFocusShapeClover8": {"description": "Focus container shape name: 8-leaf clover."},
+  "todoFocusShapeFlower": "花朵",
+  "@todoFocusShapeFlower": {"description": "Focus container shape name: Flower."},
+  "todoFocusShapePuffy": "泡芙",
+  "@todoFocusShapePuffy": {"description": "Focus container shape name: Puffy."},
+  "todoFocusShapeSunny": "暖阳",
+  "@todoFocusShapeSunny": {"description": "Focus container shape name: Sunny."},
+  "todoFocusShapeVerySunny": "烈日",
+  "@todoFocusShapeVerySunny": {"description": "Focus container shape name: Very sunny."},
+  "todoFocusShapeSoftBurst": "柔光",
+  "@todoFocusShapeSoftBurst": {"description": "Focus container shape name: Soft burst."},
+  "todoFocusShapeBurst": "爆裂",
+  "@todoFocusShapeBurst": {"description": "Focus container shape name: Burst."},
+  "todoFocusShapePentagon": "五边形",
+  "@todoFocusShapePentagon": {"description": "Focus container shape name: Pentagon."},
+  "todoFocusShapeHexagon": "六边形",
+  "@todoFocusShapeHexagon": {"description": "Focus container shape name: Hexagon."},
+  "todoFocusShapeDiamond": "菱形",
+  "@todoFocusShapeDiamond": {"description": "Focus container shape name: Diamond."},
+  "todoFocusShapeTriangle": "三角",
+  "@todoFocusShapeTriangle": {"description": "Focus container shape name: Triangle."},
+  "todoFocusSeedApp": "跟随应用",
+  "@todoFocusSeedApp": {"description": "Focus color seed name: follow app theme."},
+  "todoFocusSeedOcean": "海蓝",
+  "@todoFocusSeedOcean": {"description": "Focus color seed name: Ocean."},
+  "todoFocusSeedTeal": "青碧",
+  "@todoFocusSeedTeal": {"description": "Focus color seed name: Teal."},
+  "todoFocusSeedForest": "松绿",
+  "@todoFocusSeedForest": {"description": "Focus color seed name: Forest."},
+  "todoFocusSeedOlive": "橄榄",
+  "@todoFocusSeedOlive": {"description": "Focus color seed name: Olive."},
+  "todoFocusSeedAmber": "琥珀",
+  "@todoFocusSeedAmber": {"description": "Focus color seed name: Amber."},
+  "todoFocusSeedTomato": "番茄",
+  "@todoFocusSeedTomato": {"description": "Focus color seed name: Tomato."},
+  "todoFocusSeedRose": "玫瑰",
+  "@todoFocusSeedRose": {"description": "Focus color seed name: Rose."},
+  "todoFocusSeedViolet": "堇紫",
+  "@todoFocusSeedViolet": {"description": "Focus color seed name: Violet."},
+  "todoFocusSeedGray": "石墨",
+  "@todoFocusSeedGray": {"description": "Focus color seed name: Graphite."},
+  "todoFocusBreakTertiary": "休息时换用第三色",
+  "@todoFocusBreakTertiary": {"description": "Focus look toggle: switch to tertiary color role during breaks."},
+  "todoFocusAmbientShapes": "背景浮游形状",
+  "@todoFocusAmbientShapes": {"description": "Focus look toggle: subtle drifting organic shapes behind the dial."},
+  "todoFocusZenBackdrop": "纯净模式背景",
+  "@todoFocusZenBackdrop": {"description": "Focus look setting: backdrop color mode in minimal view."},
+  "todoFocusZenBackdropTheme": "跟随主题",
+  "@todoFocusZenBackdropTheme": {"description": "Focus zen backdrop option: follow app theme."},
+  "todoFocusZenBackdropDark": "深色沉浸",
+  "@todoFocusZenBackdropDark": {"description": "Focus zen backdrop option: dark immersive backdrop."},
+  "todoFocusDigitWeight": "字重",
+  "@todoFocusDigitWeight": {"description": "Focus digits slider: variable font weight."},
+  "todoFocusDigitWidth": "字宽",
+  "@todoFocusDigitWidth": {"description": "Focus digits slider: variable font width."},
+  "todoFocusDigitScale": "大小",
+  "@todoFocusDigitScale": {"description": "Focus digits slider: scale factor."},
+  "todoFocusWeightThin": "极细",
+  "@todoFocusWeightThin": {"description": "Focus digit weight label: Thin."},
+  "todoFocusWeightExtraLight": "纤细",
+  "@todoFocusWeightExtraLight": {"description": "Focus digit weight label: ExtraLight."},
+  "todoFocusWeightLight": "细",
+  "@todoFocusWeightLight": {"description": "Focus digit weight label: Light."},
+  "todoFocusWeightRegular": "常规",
+  "@todoFocusWeightRegular": {"description": "Focus digit weight label: Regular."},
+  "todoFocusWeightMedium": "中等",
+  "@todoFocusWeightMedium": {"description": "Focus digit weight label: Medium."},
+  "todoFocusWeightSemiBold": "半粗",
+  "@todoFocusWeightSemiBold": {"description": "Focus digit weight label: SemiBold."},
+  "todoFocusWeightBold": "粗",
+  "@todoFocusWeightBold": {"description": "Focus digit weight label: Bold."},
+  "todoFocusWeightExtraBold": "特粗",
+  "@todoFocusWeightExtraBold": {"description": "Focus digit weight label: ExtraBold."},
+  "todoFocusWeightBlack": "黑",
+  "@todoFocusWeightBlack": {"description": "Focus digit weight label: Black."},
+  "todoFocusWidthNarrow": "窄",
+  "@todoFocusWidthNarrow": {"description": "Focus digit width label: Condensed."},
+  "todoFocusWidthNormal": "标准",
+  "@todoFocusWidthNormal": {"description": "Focus digit width label: Normal."},
+  "todoFocusWidthWide": "宽",
+  "@todoFocusWidthWide": {"description": "Focus digit width label: Expanded."},
+  "todoFocusModeCountdown": "倒计时",
+  "@todoFocusModeCountdown": {"description": "Focus count mode: countdown."},
+  "todoFocusModeCountup": "正计时",
+  "@todoFocusModeCountup": {"description": "Focus count mode: count up."},
+  "todoFocusAnimRoll": "逐位滚动",
+  "@todoFocusAnimRoll": {"description": "Focus digit transition: rolling per digit."},
+  "todoFocusAnimFade": "淡入淡出",
+  "@todoFocusAnimFade": {"description": "Focus digit transition: fade and scale."},
+  "todoFocusAnimNone": "直接切换",
+  "@todoFocusAnimNone": {"description": "Focus digit transition: instant swap."},
+  "todoFocusShowSeconds": "显示秒数",
+  "@todoFocusShowSeconds": {"description": "Focus digits toggle: show seconds."},
+  "todoFocusShowSecondsSub": "关掉后只显示分钟",
+  "@todoFocusShowSecondsSub": {"description": "Focus digits toggle subtitle for show seconds."},
+  "todoFocusShowPercent": "显示进度",
+  "@todoFocusShowPercent": {"description": "Focus digits toggle: show completion percentage."},
+  "todoFocusShowEndTime": "显示结束时刻",
+  "@todoFocusShowEndTime": {"description": "Focus digits toggle: show estimated end time."},
+  "todoFocusMotionExpressive": "表现力",
+  "@todoFocusMotionExpressive": {"description": "Focus motion scheme option: expressive springs."},
+  "todoFocusMotionStandard": "标准",
+  "@todoFocusMotionStandard": {"description": "Focus motion scheme option: standard springs."},
+  "todoFocusWaveAmp": "波纹幅度",
+  "@todoFocusWaveAmp": {"description": "Focus motion slider: wave amplitude multiplier."},
+  "todoFocusWaveFlat": "平直",
+  "@todoFocusWaveFlat": {"description": "Focus motion slider value label when wave amplitude is 0."},
+  "todoFocusShapeSpin": "形状转速",
+  "@todoFocusShapeSpin": {"description": "Focus motion slider: container rotation speed multiplier."},
+  "todoFocusShapeStill": "静止",
+  "@todoFocusShapeStill": {"description": "Focus motion slider value label when shape rotation is 0."},
+  "todoFocusBreathing": "休息时呼吸引导",
+  "@todoFocusBreathing": {"description": "Focus motion toggle: breathing cadence during breaks."},
+  "todoFocusBreathingSub": "吸气 4 秒、呼气 6 秒",
+  "@todoFocusBreathingSub": {"description": "Focus motion toggle subtitle for breathing guide."},
+  "todoFocusCelebrate": "完成时撒彩屑",
+  "@todoFocusCelebrate": {"description": "Focus motion toggle: celebration ring and confetti."},
+  "todoFocusPausePulse": "暂停时数字呼吸",
+  "@todoFocusPausePulse": {"description": "Focus motion toggle: gentle digit opacity pulse while paused."},
+  "todoFocusAmbienceNone": "不播放",
+  "@todoFocusAmbienceNone": {"description": "Focus ambient sound option: none."},
+  "todoFocusAmbienceRain": "雨声",
+  "@todoFocusAmbienceRain": {"description": "Focus ambient sound option: rain."},
+  "todoFocusAmbienceOcean": "海浪",
+  "@todoFocusAmbienceOcean": {"description": "Focus ambient sound option: ocean."},
+  "todoFocusAmbienceBrown": "棕噪",
+  "@todoFocusAmbienceBrown": {"description": "Focus ambient sound option: brown noise."},
+  "todoFocusAmbienceFire": "篝火",
+  "@todoFocusAmbienceFire": {"description": "Focus ambient sound option: campfire."},
+  "todoFocusAmbienceVolume": "环境声音量",
+  "@todoFocusAmbienceVolume": {"description": "Focus sound slider: ambient audio volume."},
+  "todoFocusChimeVolume": "提示音音量",
+  "@todoFocusChimeVolume": {"description": "Focus sound slider: completion chime volume."},
+  "todoFocusTickVolume": "滴答音量",
+  "@todoFocusTickVolume": {"description": "Focus sound slider: second tick and dial click volume."},
+  "todoFocusSoundChime": "结束提示音",
+  "@todoFocusSoundChime": {"description": "Focus sound toggle: play chime when a round finishes."},
+  "todoFocusSoundTick": "秒针滴答",
+  "@todoFocusSoundTick": {"description": "Focus sound toggle: subtle click every second."},
+  "todoFocusSoundDuringBreak": "休息时继续播放环境声",
+  "@todoFocusSoundDuringBreak": {"description": "Focus sound toggle: continue ambient audio during breaks."},
+  "todoFocusSoundTestChime": "试听提示音",
+  "@todoFocusSoundTestChime": {"description": "Focus sound button: test the completion chime."},
+  "todoFocusDurationFocus": "专注",
+  "@todoFocusDurationFocus": {"description": "Focus rhythm slider label: focus duration."},
+  "todoFocusDurationShortBreak": "短休",
+  "@todoFocusDurationShortBreak": {"description": "Focus rhythm slider label: short break duration."},
+  "todoFocusDurationLongBreak": "长休",
+  "@todoFocusDurationLongBreak": {"description": "Focus rhythm slider label: long break duration."},
+  "todoFocusDurationLongBreakEvery": "长休间隔",
+  "@todoFocusDurationLongBreakEvery": {"description": "Focus rhythm slider label: rounds between long breaks."},
+  "todoFocusEveryNRounds": "每 {count} 轮",
+  "@todoFocusEveryNRounds": {"description": "Focus rhythm slider value label for long break interval.", "placeholders": {"count": {"type": "int"}}},
+  "todoFocusCycleTotalSummary": "一组 {every} 轮，约 {total}，其中专注 {focus}",
+  "@todoFocusCycleTotalSummary": {"description": "Focus rhythm preview summary line.", "placeholders": {"every": {"type": "int"}, "total": {"type": "String"}, "focus": {"type": "String"}}},
+  "todoFocusAutoStartBreak": "专注结束后自动休息",
+  "@todoFocusAutoStartBreak": {"description": "Focus rhythm flow toggle: automatically begin break after focus."},
+  "todoFocusAutoStartBreakSub": "留 5 秒可以取消",
+  "@todoFocusAutoStartBreakSub": {"description": "Focus rhythm flow toggle subtitle for auto-start break."},
+  "todoFocusAutoStartFocus": "休息结束后自动开始下一轮",
+  "@todoFocusAutoStartFocus": {"description": "Focus rhythm flow toggle: automatically begin next focus after break."},
+  "todoFocusAutoStartFocusSub": "留 5 秒可以取消",
+  "@todoFocusAutoStartFocusSub": {"description": "Focus rhythm flow toggle subtitle for auto-start focus."},
+  "todoFocusHoldToStop": "长按才能结束",
+  "@todoFocusHoldToStop": {"description": "Focus rhythm flow toggle: require long press on stop button."},
+  "todoFocusHoldToStopSub": "避免误触提前结束",
+  "@todoFocusHoldToStopSub": {"description": "Focus rhythm flow toggle subtitle for hold to stop."},
+  "todoFocusKeepScreenOn": "计时时屏幕常亮",
+  "@todoFocusKeepScreenOn": {"description": "Focus rhythm flow toggle: keep screen on while timer is active."},
+  "todoFocusKeepScreenOnSub": "暂停与结束后恢复系统设置",
+  "@todoFocusKeepScreenOnSub": {"description": "Focus rhythm flow toggle subtitle for keep screen on."}
 }

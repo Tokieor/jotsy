@@ -299,8 +299,10 @@ class _DiariesPage extends ConsumerState<DiariesPage>
   /// 卡组是否在屏上：看得见时系统返回先收起它（PopScope），拉动提示暂停。
   bool _switcherVisible = false;
 
-  /// 列表栏（卡组的手势层与左缘）与切换胶囊（卡组的起点 / 落点）。
+  /// 列表栏（卡组的手势层与左缘）、刊头（搜索栏位置）与切换胶囊（卡组的
+  /// 起点 / 落点）。
   final GlobalKey _switcherPaneKey = GlobalKey(debugLabel: 'diaries_pane');
+  final GlobalKey _switcherHeaderKey = GlobalKey(debugLabel: 'diaries_head');
   final GlobalKey _switcherChipKey = GlobalKey(debugLabel: 'notebook_chip');
 
   bool get _isSelectionMode =>
@@ -419,8 +421,6 @@ class _DiariesPage extends ConsumerState<DiariesPage>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final brightness = theme.brightness;
     // 页面底色（Scaffold、列表底）与实色顶栏（刊头、标签栏）的底色分开取：
     // 日记区域设了背景时页面底透明、露出首页画的背景，实色顶栏仍是不透明
     // 的栏色（纯色背景时与背景同色）；没有背景时两者都是 surface，与接入
@@ -779,7 +779,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                     enabled: !_tagFiltersExpanded,
                     child: CustomScrollView(
                       key: PageStorageKey<String>(
-                        'diaries_scroll_${brightness.name}_${_layoutMode.name}',
+                        'diaries_scroll_${_layoutMode.name}',
                       ),
                       scrollBehavior: ScrollConfiguration.of(
                         context,
@@ -796,6 +796,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                           // 宽度下都距左缘 16，切换 Tab 时停在同一位置
                           // （#308）。
                           child: SizedBox(
+                            key: _switcherHeaderKey,
                             height: _headerCollapsibleHeight,
                             child: LaunchReveal(
                               slot: LaunchRevealSlot.masthead,

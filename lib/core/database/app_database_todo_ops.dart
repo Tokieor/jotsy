@@ -14,6 +14,8 @@ class TodoInput {
     this.steps = const <TodoStep>[],
     this.linkedDiaryId,
     this.sourceDiaryId,
+    this.tags = const <String>[],
+    this.sectionId,
   });
 
   final String title;
@@ -33,6 +35,12 @@ class TodoInput {
 
   /// 从哪篇日记转来（写进 `metadata`）。
   final String? sourceDiaryId;
+
+  /// 待办标签（规整后写进 `metadata.tags`，见 [TodoTags]）。
+  final List<String> tags;
+
+  /// 所在清单里的分区（写进 `metadata.sectionId`，见 [TodoSections]）。
+  final String? sectionId;
 }
 
 /// 待办写入：新建、逐项修改、拖动排序与删除（查询见 `_AppDatabaseTodoQueries`）。
@@ -68,6 +76,7 @@ mixin _AppDatabaseTodoOps on _$AppDatabase, _AppDatabaseTodoQueries {
         final id = _newBusinessUuid();
         ids.add(id);
         final due = input.dueDate;
+        final tags = TodoTags.normalizeAll(input.tags);
         created.add(
           TodosCompanion.insert(
             todoId: id,
@@ -86,6 +95,9 @@ mixin _AppDatabaseTodoOps on _$AppDatabase, _AppDatabaseTodoQueries {
               jsonEncode(<String, Object?>{
                 if (input.sourceDiaryId != null)
                   TodoMetadataKeys.sourceDiaryId: input.sourceDiaryId,
+                if (tags.isNotEmpty) TodoTags.metadataKey: tags,
+                if (input.sectionId != null && input.listId != null)
+                  TodoSections.todoKey: input.sectionId,
               }),
             ),
             createdAt: now,
@@ -130,7 +142,10 @@ mixin _AppDatabaseTodoOps on _$AppDatabase, _AppDatabaseTodoQueries {
     return transaction(() async {
       final row = await getTodo(todoId);
       if (row == null) return;
-      await _writeTodo(todoId, _todoDueChange(row, date: date, minute: minute));
+      await _writeTodo(
+        todoId,
+        _todoDueChangeFor(row, date: date, minute: minute),
+      );
     });
   }
 
@@ -141,14 +156,57 @@ mixin _AppDatabaseTodoOps on _$AppDatabase, _AppDatabaseTodoQueries {
       );
 
   /// 设定重复（null 为不重复）。调用方保证待办已有截止日。
-  Future<void> setTodoRepeat(String todoId, TodoRepeatRule? rule) =>
-      _writeTodo(todoId, TodosCompanion(repeat: Value(encodeTodoRepeat(rule))));
+  /// 若这条曾是从更早的历史副本恢复出的单次待办，重新设上重复时清掉旧的
+  /// `repeatOf` 等副本标记，使其成为独立的新重复系列。
+  Future<void> setTodoRepeat(String todoId, TodoRepeatRule? rule) {
+    return transaction(() async {
+      Value<String> metadata = const Value.absent();
+      if (rule != null) {
+        final row = await getTodo(todoId);
+        if (row != null) {
+          final map = decodeTodoMetadata(row.metadata);
+          final removed =
+              map.remove(TodoMetadataKeys.repeatOf) != null ||
+              map.remove(TodoMetadataKeys.repeatNextDue) != null ||
+              map.remove(TodoMetadataKeys.repeatPrevAnchor) != null;
+          if (removed) metadata = Value(jsonEncode(map));
+        }
+      }
+      await _writeTodo(
+        todoId,
+        TodosCompanion(
+          repeat: Value(encodeTodoRepeat(rule)),
+          metadata: metadata,
+        ),
+      );
+    });
+  }
 
   Future<void> setTodoSteps(String todoId, List<TodoStep> steps) =>
       _writeTodo(todoId, TodosCompanion(steps: Value(encodeTodoSteps(steps))));
 
-  Future<void> setTodoLinkedDiary(String todoId, String? diaryId) =>
-      _writeTodo(todoId, TodosCompanion(linkedDiaryId: Value(diaryId)));
+  /// 改关联日记。关联挂在整串重复待办上：原待办已完成的各次（副本）在同一
+  /// 事务里一起改，日记的“相关待办”才能把它们收进这一串（#382）；关联本来
+  /// 就相同的副本不写。改某一次的副本只改它自己。
+  Future<void> setTodoLinkedDiary(String todoId, String? diaryId) {
+    return transaction(() async {
+      await _writeTodo(todoId, TodosCompanion(linkedDiaryId: Value(diaryId)));
+      await (update(todos)..where(
+            (t) =>
+                _todoOccurrenceOf(t, todoId) &
+                (diaryId == null
+                    ? t.linkedDiaryId.isNotNull()
+                    : t.linkedDiaryId.isNull() |
+                          t.linkedDiaryId.equals(diaryId).not()),
+          ))
+          .write(
+            TodosCompanion(
+              linkedDiaryId: Value(diaryId),
+              updatedAt: Value(DateTime.now()),
+            ),
+          );
+    });
+  }
 
   /// 把待办拖到同一清单里 [aboveId] 与 [belowId] 之间（都可空：拖到最前 /
   /// 最后）。
@@ -224,32 +282,6 @@ mixin _AppDatabaseTodoOps on _$AppDatabase, _AppDatabaseTodoQueries {
         await into(todos).insertOnConflictUpdate(row.toCompanion(false));
       }
     });
-  }
-
-  /// 把 [row] 的截止日改为 [date]、截止时刻改为 [minute] 时要写的列（不含
-  /// `updated_at`），规则见 [setTodoDue]；单条与批量的 `setTodosDue` 共用。
-  TodosCompanion _todoDueChange(
-    TodoRow row, {
-    required DateTime? date,
-    required int? minute,
-  }) {
-    String? repeat = row.repeat;
-    if (date == null) {
-      repeat = null;
-    } else {
-      final rule = decodeTodoRepeat(row.repeat);
-      if (rule != null) {
-        repeat = encodeTodoRepeat(
-          rule.copyWith(anchor: DateTime(date.year, date.month, date.day)),
-        );
-      }
-    }
-    return TodosCompanion(
-      dueDate: Value(date == null ? null : formatAnniversaryDate(date)),
-      dueMinute: Value(date == null ? null : minute),
-      repeat: Value(repeat),
-      snoozedUntil: const Value(null),
-    );
   }
 
   Future<void> _writeTodo(String todoId, TodosCompanion change) {

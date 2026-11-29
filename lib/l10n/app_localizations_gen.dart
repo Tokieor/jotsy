@@ -25988,12 +25988,6 @@ abstract class AppLocalizations {
   /// **'Tomorrow'**
   String get todoGroupTomorrow;
 
-  /// To-do group header: due within the next seven days (after tomorrow).
-  ///
-  /// In en, this message translates to:
-  /// **'Next 7 days'**
-  String get todoGroupNextDays;
-
   /// To-do group header: due later.
   ///
   /// In en, this message translates to:
@@ -26047,6 +26041,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching to-dos'**
   String get todoEmptySearch;
+
+  /// Second line of the empty Today view.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos due today show up here'**
+  String get todoEmptyTodayHint;
+
+  /// Empty state of the Planned view.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled'**
+  String get todoEmptyPlanned;
+
+  /// Second line of the empty Planned view.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a to-do a date and it lands here, sorted by day'**
+  String get todoEmptyPlannedHint;
+
+  /// Empty state of the Important view.
+  ///
+  /// In en, this message translates to:
+  /// **'No high-priority to-dos'**
+  String get todoEmptyImportant;
+
+  /// Second line of the empty Important view; !!! is the quick-entry mark for high priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Add !!! while typing, or set High priority in details'**
+  String get todoEmptyImportantHint;
+
+  /// Empty state of the All view.
+  ///
+  /// In en, this message translates to:
+  /// **'All clear'**
+  String get todoEmptyAll;
+
+  /// Second line of the empty All view.
+  ///
+  /// In en, this message translates to:
+  /// **'Every unfinished to-do shows up here'**
+  String get todoEmptyAllHint;
+
+  /// Empty state of the Inbox view.
+  ///
+  /// In en, this message translates to:
+  /// **'Your inbox is empty'**
+  String get todoEmptyInbox;
+
+  /// Second line of the empty Inbox view.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos without a list land here'**
+  String get todoEmptyInboxHint;
+
+  /// Second line of the empty Completed view.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished to-dos are kept here by day'**
+  String get todoEmptyCompletedHint;
+
+  /// Second line of an empty list; the inline add row sits above it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first to-do above'**
+  String get todoEmptyListHint;
+
+  /// Due pill on a row due within the hour; {minutes} counts down every minute.
+  ///
+  /// In en, this message translates to:
+  /// **'In {minutes} min'**
+  String todoDueInMinutes(int minutes);
+
+  /// Screen reader label of the steps pill on a row when collapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show steps'**
+  String get todoStepsExpand;
+
+  /// Screen reader label of the steps pill on a row when expanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide steps'**
+  String get todoStepsCollapse;
+
+  /// Action that changes a to-do's due date (swipe, screen reader action).
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get todoReschedule;
+
+  /// Settings row: what swiping a to-do left does (mirrored in right-to-left layouts).
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left'**
+  String get todoSettingsSwipeLeft;
+
+  /// Title of the card in a repeating to-do's details showing past completions.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get todoStreakTitle;
+
+  /// Summary on the streak card: {total} completions in all, {streak} most recent ones done by their due date in a row.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} done · {streak} on time in a row'**
+  String todoStreakSummary(int total, int streak);
+
+  /// Screen reader label of the streak grid; {weeks} is the number of weeks shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Completions over the last {weeks} weeks'**
+  String todoStreakGridLabel(int weeks);
+
+  /// Footer caption under the streak heatmap showing how many recent weeks are displayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {weeks} weeks'**
+  String todoStreakRangeWeeks(int weeks);
+
+  /// Legend label on the streak heatmap for days with no completions.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get todoStreakLegendNotDone;
+
+  /// Legend label on the streak heatmap for days with completions.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get todoStreakLegendDone;
+
+  /// Focused day caption on the streak heatmap when completed once on {date}.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · Completed'**
+  String todoStreakDayCompleted(String date);
+
+  /// Focused day caption on the streak heatmap when completed {count} times (>1) on {date}.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · Completed {count} times'**
+  String todoStreakDayCompletedTimes(String date, int count);
+
+  /// Focused day caption on the streak heatmap when not completed on {date}.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · Not completed'**
+  String todoStreakDayMissed(String date);
+
+  /// Button under the steps once every step is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete this to-do too'**
+  String get todoStepsAllDoneComplete;
+
+  /// Tooltip of the menu button on a step row.
+  ///
+  /// In en, this message translates to:
+  /// **'Step actions'**
+  String get todoStepActions;
+
+  /// Step menu item that moves the step out into its own to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a to-do'**
+  String get todoStepToTodo;
+
+  /// Notice after a step was turned into its own to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned into a to-do'**
+  String get todoStepToTodoNotice;
+
+  /// Screen reader label of a step's drag handle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder the step'**
+  String get todoStepReorder;
+
+  /// Button under the note when it has '- [ ]' checklist lines; {count} is how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn checklist lines into steps ({count})'**
+  String todoNoteChecklistToSteps(int count);
+
+  /// Chip under the note for a link found in it; {host} is the site.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {host}'**
+  String todoNoteOpenLink(String host);
+
+  /// Footer of a to-do's details: how many times its due date was pushed later.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Postponed once} other{Postponed {count} times}}'**
+  String todoPostponedCount(int count);
+
+  /// Pill on a repeating to-do in a diary's related to-dos: how many of its occurrences are done (they are folded into this row instead of listed one by one).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Done once} other{Done {count} times}}'**
+  String todoSeriesDoneCount(int count);
+
+  /// Context strip in the details of a completed occurrence of an active repeating to-do; {date} is the next scheduled due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed this cycle · Next: {date}'**
+  String todoOccurrenceContext(String date);
+
+  /// Context strip in the details of a completed occurrence when the repeating series has no upcoming due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed occurrence of a repeating to-do'**
+  String get todoOccurrenceContextEnded;
+
+  /// Action in a completed occurrence's details that switches in place to the upcoming repeating to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'View next'**
+  String get todoViewNextOccurrence;
+
+  /// Undoable notice after uncompleting the latest occurrence of a repeating to-do and rolling the series back to that date.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored to this cycle'**
+  String get todoUncompletedRolledBackNotice;
+
+  /// Undoable notice after uncompleting an older occurrence of a repeating to-do without rolling back the active series.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened as a one-time to-do; repeating schedule unchanged'**
+  String get todoUncompletedStandaloneNotice;
+
+  /// Header of the stack of to-dos just added in the quick add sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 added} other{{count} added}}'**
+  String todoQuickAddedCount(int count);
+
+  /// Button on a just-added to-do in the quick add sheet that deletes it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo add'**
+  String get todoQuickAddedUndo;
+
+  /// Prompt in the quick add sheet when the text has several lines; {count} is the number of lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Split into {count} to-dos?'**
+  String todoQuickSplitPrompt(int count);
+
+  /// Button: turn each line into its own to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get todoQuickSplit;
+
+  /// Button: join the lines into one to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as one'**
+  String get todoQuickKeepOne;
+
+  /// Due date quick option: the coming Saturday.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get todoDueThisWeekend;
+
+  /// Due date quick option: seven days from today.
+  ///
+  /// In en, this message translates to:
+  /// **'In a week'**
+  String get todoDueInAWeek;
+
+  /// Button on the Today overview card and title of the sheet that suggests what to do today.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan today'**
+  String get todoPlanToday;
+
+  /// Plan-today section: overdue to-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get todoPlanOverdue;
+
+  /// Plan-today section: due in the next few days.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get todoPlanSoon;
+
+  /// Plan-today section: high priority without a due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Important, no date'**
+  String get todoPlanImportant;
+
+  /// Plan-today section: added in the last few days, no due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added'**
+  String get todoPlanRecent;
+
+  /// Plan-today row action: move this to-do to today.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to today'**
+  String get todoPlanAddToToday;
+
+  /// Plan-today sheet when there are no suggestions left.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to plan'**
+  String get todoPlanEmpty;
+
+  /// Hint on a plan-today row postponed many times; {count} is at least 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed {count} times — break it down or let it go?'**
+  String todoPlanPostponedHint(int count);
+
+  /// Plan-today row subtitle for a to-do without a date; {date} is a relative day like 'Yesterday'.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String todoPlanAddedOn(String date);
+
+  /// Tooltip of the week strip's back button in the Planned view.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get todoWeekPrev;
+
+  /// Tooltip of the week strip's forward button in the Planned view.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get todoWeekNext;
+
+  /// Screen reader label of a day in the week strip.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {count, plural, =0{nothing due} =1{1 to-do} other{{count} to-dos}}'**
+  String todoWeekDaySummary(String date, int count);
+
+  /// Review card: to-dos completed since Monday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 done this week} other{{count} done this week}}'**
+  String todoReviewWeekDone(int count);
+
+  /// Review card: days in a row with at least one completed to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1-day streak} other{{days}-day streak}}'**
+  String todoReviewStreak(int days);
+
+  /// Screen reader label of the 7-day completion bars.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos done each day over the last 7 days'**
+  String get todoReviewChartLabel;
+
+  /// Explore card name: to-do progress.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get exploreModuleTodos;
+
+  /// Explore card description in the customize page.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s left today, done this week and your streak'**
+  String get exploreModuleTodosDesc;
+
+  /// Button on the explore to-do card that switches to the To-dos tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to-dos'**
+  String get exploreTodosOpen;
+
+  /// To-do search filter: only unfinished to-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get todoSearchFilterOpen;
+
+  /// To-do search filter chip: only high priority.
+  ///
+  /// In en, this message translates to:
+  /// **'High priority'**
+  String get todoSearchFilterHigh;
+
+  /// To-do search filter chip: only to-dos with a due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Has date'**
+  String get todoSearchFilterDated;
+
+  /// Screen reader label of the status choice in to-do search.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get todoSearchFilterStatus;
+
+  /// To-do tags: detail pill, picker title, sidebar group header and search filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get todoFieldTags;
+
+  /// Hint of the field at the top of the to-do tag picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Find or create a tag'**
+  String get todoTagSearchHint;
+
+  /// To-do tag picker row that creates the typed tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Create “{name}”'**
+  String todoTagCreate(String name);
+
+  /// To-do tag picker: header of the recently used tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently used'**
+  String get todoTagRecent;
+
+  /// To-do tag picker when there are no tags yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Type @tag while adding a to-do, or create one above.'**
+  String get todoTagsEmptyHint;
+
+  /// To-do tag picker when the to-do already has the maximum number of tags.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Up to 1 tag per to-do} other{Up to {count} tags per to-do}}'**
+  String todoTagLimitHint(int count);
+
+  /// Title of the to-do tag management page.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage tags'**
+  String get todoTagsManageTitle;
+
+  /// To-do tag management page when there are no tags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get todoTagsManageEmpty;
+
+  /// To-do tag management row subtitle: open and total to-dos with the tag.
+  ///
+  /// In en, this message translates to:
+  /// **'{open} open · {total} in all'**
+  String todoTagUsage(int open, int total);
+
+  /// Menu item / dialog title: rename a to-do tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename tag'**
+  String get todoTagRename;
+
+  /// Rename dialog note: using an existing name merges the two to-do tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Using an existing tag\'s name merges the two.'**
+  String get todoTagRenameHint;
+
+  /// Title of the confirm dialog for deleting a to-do tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String todoTagDeleteTitle(String name);
+
+  /// Body of the confirm dialog for deleting a to-do tag.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It is removed from 1 to-do. The to-do stays.} other{It is removed from {count} to-dos. The to-dos stay.}}'**
+  String todoTagDeleteMessage(int count);
+
+  /// Snack bar after renaming a to-do tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Renamed to “{name}”'**
+  String todoTagRenamedNotice(String name);
+
+  /// Snack bar after renaming a to-do tag into an existing one.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged into “{name}”'**
+  String todoTagMergedNotice(String name);
+
+  /// Snack bar after deleting a to-do tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted “{name}”'**
+  String todoTagDeletedNotice(String name);
+
+  /// Multi-select bar overflow item: add a tag to the selected to-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get todoBatchAddTag;
+
+  /// Snack bar after adding a tag to several to-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added “{name}” to 1 to-do} other{Added “{name}” to {count} to-dos}}'**
+  String todoBatchTaggedNotice(int count, String name);
+
+  /// Empty state of a to-do tag view.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing with this tag'**
+  String get todoEmptyTag;
+
+  /// Second line of the empty state of a to-do tag view.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos you add here get this tag.'**
+  String get todoEmptyTagHint;
+
+  /// Screen reader label of the '+N' chip after the first to-do tags on a row.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more tag} other{{count} more tags}}'**
+  String todoTagsMoreLabel(int count);
+
+  /// To-do section inside a list: detail pill and picker title.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get todoFieldSection;
+
+  /// The 'no section' choice / label for to-dos outside any section of their list.
+  ///
+  /// In en, this message translates to:
+  /// **'No section'**
+  String get todoSectionNone;
+
+  /// Row at the end of a list view that adds a section.
+  ///
+  /// In en, this message translates to:
+  /// **'Add section'**
+  String get todoSectionAdd;
+
+  /// Title of the dialog creating a section.
+  ///
+  /// In en, this message translates to:
+  /// **'New section'**
+  String get todoSectionNew;
+
+  /// Section menu item and dialog title: rename the section.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename section'**
+  String get todoSectionRename;
+
+  /// Hint of the section name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Section name'**
+  String get todoSectionNameHint;
+
+  /// Section menu item: move the section up.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get todoSectionMoveUp;
+
+  /// Section menu item: move the section down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get todoSectionMoveDown;
+
+  /// Section menu item: delete the section.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete section'**
+  String get todoSectionDelete;
+
+  /// Title of the confirm dialog for deleting a section.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String todoSectionDeleteTitle(String name);
+
+  /// Body of the confirm dialog for deleting a section.
+  ///
+  /// In en, this message translates to:
+  /// **'Its to-dos move to “No section”.'**
+  String get todoSectionDeleteBody;
+
+  /// Checkbox in the delete-section dialog: also delete the to-dos in it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Also delete its 1 to-do} other{Also delete its {count} to-dos}}'**
+  String todoSectionDeleteWithTodos(int count);
+
+  /// Snack bar after deleting a section.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted section “{name}”'**
+  String todoSectionDeletedNotice(String name);
+
+  /// Tooltip of the + button on a section header: add a to-do to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to “{name}”'**
+  String todoSectionAddTo(String name);
+
+  /// Tooltip of the ⋯ button on a section header.
+  ///
+  /// In en, this message translates to:
+  /// **'Section options'**
+  String get todoSectionActions;
+
+  /// Multi-select overflow item: move the selected to-dos to a section of this list.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to section'**
+  String get todoBatchMoveToSection;
+
+  /// Snack bar after moving several to-dos to a section.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Moved 1 to-do to “{name}”} other{Moved {count} to-dos to “{name}”}}'**
+  String todoBatchSectionMoved(int count, String name);
 
   /// Sort item in the To-dos menu; {mode} is the current sort.
   ///
@@ -26756,6 +27386,36 @@ abstract class AppLocalizations {
   /// **'The lock screen only shows that there\'s a reminder; unlock to see what it is'**
   String get todoSettingsHideContentSubtitle;
 
+  /// To-do settings: switch for the daily digest notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest'**
+  String get todoSettingsDigest;
+
+  /// Subtitle of the daily digest switch.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification each day with how many to-dos are due and how many are overdue'**
+  String get todoSettingsDigestSubtitle;
+
+  /// To-do settings: time of day the daily digest is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Digest time'**
+  String get todoSettingsDigestTime;
+
+  /// Title of the daily digest notification: how many open to-dos are due on that day or earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to-do for today} other{{count} to-dos for today}}'**
+  String todoDigestTitle(int count);
+
+  /// Daily digest notification body line: how many of those are overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String todoDigestOverdue(int count);
+
   /// Footer of the reminders group in to-do settings (desktop).
   ///
   /// In en, this message translates to:
@@ -26771,8 +27431,62 @@ abstract class AppLocalizations {
   /// Body of the late-or-missing reminders tips sheet.
   ///
   /// In en, this message translates to:
-  /// **'Some phone systems restrict apps in the background. If reminders often don\'t ring or arrive late, allow Jotsy to auto-start, turn off battery optimization for Jotsy, and make sure the Notifications and Alarms & reminders permissions are on in system settings.'**
+  /// **'Reminders are scheduled with system alarms and do not need Jotsy to stay open in the background. On some Android phones, clearing apps or battery savers can still block wakeups—check the items above to keep reminders on time.'**
   String get todoSettingsReliabilityBody;
+
+  /// To-do settings: Android row to disable battery optimization so alarms wake up reliably.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery optimization'**
+  String get todoSettingsBattery;
+
+  /// Shown when battery optimization is turned off for Jotsy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrestricted'**
+  String get todoSettingsBatteryUnrestricted;
+
+  /// Shown when Android battery optimization may restrict background alarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted. Tap to allow'**
+  String get todoSettingsBatteryRestricted;
+
+  /// Subtitle explaining why turning off battery optimization helps reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off battery optimization so reminders ring even when Jotsy isn\'t running in the background'**
+  String get todoSettingsBatterySubtitle;
+
+  /// Reliability checklist row for exact alarm permission on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms & reminders'**
+  String get todoSettingsExactPermission;
+
+  /// Reliability checklist row to open OEM auto-start or system app settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-start & background settings'**
+  String get todoSettingsAutoStart;
+
+  /// Subtitle for the auto-start & background settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'If your phone still blocks alarms after clearing recent apps, allow auto-start and unrestricted background usage here'**
+  String get todoSettingsAutoStartSubtitle;
+
+  /// Status text in the reliability checklist when a requirement is met.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get todoSettingsReliabilityReady;
+
+  /// Status text in the reliability checklist when user action is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to set up'**
+  String get todoSettingsReliabilityAction;
 
   /// Shown when a reminder was added but the system doesn't allow notifications.
   ///
@@ -26959,12 +27673,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move all to today'**
   String get todoMoveOverdueToToday;
-
-  /// Desktop context menu: move the to-do to today.
-  ///
-  /// In en, this message translates to:
-  /// **'Move to today'**
-  String get todoMoveToToday;
 
   /// Desktop context menu: move the to-do to another list.
   ///
@@ -27935,7 +28643,7 @@ abstract class AppLocalizations {
   /// Quick capture: hint under the actions.
   ///
   /// In en, this message translates to:
-  /// **'Up to 4. The first one stands out.'**
+  /// **'Up to 5. The first one stands out.'**
   String get homeWidgetQuickActionsHint;
 
   /// Quick capture action: new entry.
@@ -28747,6 +29455,564 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mom\'s birthday'**
   String get homeWidgetSampleAnniversary2;
+
+  /// Widget kind name: daily bento overview.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get homeWidgetKindGlance;
+
+  /// Widget gallery: description of the at-a-glance widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s date, writing streak, to-dos, mood and memories in one bento card.'**
+  String get homeWidgetKindGlanceDescription;
+
+  /// Widget kind name: seven-day mood and word bars.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get homeWidgetKindWeek;
+
+  /// Widget gallery: description of the this-week widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven days at a glance: daily mood, written days and word bars.'**
+  String get homeWidgetKindWeekDescription;
+
+  /// Widget kind name: full-year mood pixel grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Year in pixels'**
+  String get homeWidgetKindYearPixels;
+
+  /// Widget gallery: description of the year-in-pixels widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day of the year as a colored mood pixel, or twelve mini calendars.'**
+  String get homeWidgetKindYearPixelsDescription;
+
+  /// Widget kind name: focus timer progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get homeWidgetKindFocus;
+
+  /// Widget gallery: description of the focus widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s focus minutes against your daily goal, with one-tap start.'**
+  String get homeWidgetKindFocusDescription;
+
+  /// Widget kind name: pinned writable notebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get homeWidgetKindNotebook;
+
+  /// Widget gallery: description of the notebook widget.
+  ///
+  /// In en, this message translates to:
+  /// **'A notebook cover on your home screen, with goal progress and a quick write button.'**
+  String get homeWidgetKindNotebookDescription;
+
+  /// Widget kind name: day, week, month and year progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Time progress'**
+  String get homeWidgetKindTimeProgress;
+
+  /// Widget gallery: description of the time progress widget.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of today, this week, this month and this year has passed.'**
+  String get homeWidgetKindTimeProgressDescription;
+
+  /// Wide widget placeholder detail when the app lock is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to unlock. Anniversaries, to-dos and stats stay visible.'**
+  String get homeWidgetLockedDetail;
+
+  /// Widget placeholder when no snapshot exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Jotsy to set up'**
+  String get homeWidgetOpenToSetup;
+
+  /// Widget eyebrow: ISO week number of the year.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String homeWidgetWeekNumber(int week);
+
+  /// Short word count pill on widgets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 word} other{{count} words}}'**
+  String homeWidgetWordsShort(int count);
+
+  /// At-a-glance widget: streak tile label.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get homeWidgetGlanceStreakLabel;
+
+  /// At-a-glance widget: to-do tile label.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get homeWidgetGlanceTodoLabel;
+
+  /// At-a-glance widget: mood strip label.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s mood'**
+  String get homeWidgetGlanceMoodLabel;
+
+  /// Compact streak unit label on widgets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day streak} other{days streak}}'**
+  String homeWidgetGlanceStreakUnit(int count);
+
+  /// Mood calendar 4x4 header: how many days have a mood logged this month.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mood logged} other{{count} moods logged}}'**
+  String homeWidgetMonthMoodCount(int count);
+
+  /// To-do widget header: how many open items remain.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 left} other{{count} left}}'**
+  String homeWidgetTodosRemaining(int count);
+
+  /// To-do widget 4x4 section header for completed items.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get homeWidgetTodosCompletedGroup;
+
+  /// To-do widget 4x4 button description to open the to-do tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to-dos'**
+  String get homeWidgetTodosOpenAll;
+
+  /// Writing stats widget: label above the longest streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get homeWidgetStatsBestLabel;
+
+  /// Writing stats 4x4 heading for the current streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1-day streak} other{{count}-day streak}}'**
+  String homeWidgetStatsStreakHeading(int count);
+
+  /// Writing stats 4x4 subtitle showing longest streak and days needed to beat it.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {best} days · {need} more to beat it'**
+  String homeWidgetStatsRecordBeat(int best, int need);
+
+  /// Writing stats 4x4 subtitle when current streak matches or beats the record.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal best!'**
+  String get homeWidgetStatsRecordNew;
+
+  /// Writing stats widget: monthly entry goal label and studio option.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly goal'**
+  String get homeWidgetStatsMonthlyGoal;
+
+  /// Writing stats studio option: hide the monthly goal bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get homeWidgetStatsMonthlyGoalOff;
+
+  /// Writing stats studio option: hint for monthly goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown as a wavy progress bar on 4×4.'**
+  String get homeWidgetStatsMonthlyGoalHint;
+
+  /// Writing stats 4x4: monthly goal fraction.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {goal} entries'**
+  String homeWidgetStatsGoalProgress(int current, int goal);
+
+  /// Writing stats 4x2 short label for entries this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get homeWidgetStatsMonthShort;
+
+  /// Writing stats 4x2 short label for words this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get homeWidgetStatsMonthWordsShort;
+
+  /// Writing stats 4x2 short label for entries this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get homeWidgetStatsYearShort;
+
+  /// Writing stats 4x4 heatmap section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Past 6 months'**
+  String get homeWidgetStatsHalfYear;
+
+  /// Writing stats 2x2 footer summarizing entries and words this month.
+  ///
+  /// In en, this message translates to:
+  /// **'{entries} entries · {words} words'**
+  String homeWidgetStatsMonthSummary(String entries, String words);
+
+  /// Photo memories option: outline shape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get homeWidgetPhotoShape;
+
+  /// Photo memories shape: full-bleed rounded rectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get homeWidgetPhotoShapeFull;
+
+  /// Photo memories shape: four-leaf clover.
+  ///
+  /// In en, this message translates to:
+  /// **'Clover'**
+  String get homeWidgetPhotoShapeClover;
+
+  /// Photo memories shape: 12-sided scalloped cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'12-petal'**
+  String get homeWidgetPhotoShapeCookie12;
+
+  /// Photo memories shape: 9-sided scalloped cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'9-petal'**
+  String get homeWidgetPhotoShapeCookie9;
+
+  /// Year in pixels widget title.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} in pixels'**
+  String homeWidgetYearPixelsTitle(String year);
+
+  /// Year in pixels legend: low mood end.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get homeWidgetYearPixelsSad;
+
+  /// Year in pixels legend: great mood end.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get homeWidgetYearPixelsHappy;
+
+  /// Year in pixels 4x4 footer: how many days have a mood logged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day logged} other{{count} days logged}}'**
+  String homeWidgetYearPixelsLogged(int count);
+
+  /// Year in pixels 4x4 footer: share of good and great days.
+  ///
+  /// In en, this message translates to:
+  /// **'Good days {percent}'**
+  String homeWidgetYearPixelsHappyShare(String percent);
+
+  /// Year in pixels option: show the 5-color legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Color legend'**
+  String get homeWidgetYearPixelsShowLegend;
+
+  /// Year in pixels option: show the summary line on 4x4.
+  ///
+  /// In en, this message translates to:
+  /// **'Year summary'**
+  String get homeWidgetYearPixelsShowSummary;
+
+  /// Focus widget title.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s focus'**
+  String get homeWidgetFocusTitle;
+
+  /// Focus widget button: start a focus session.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get homeWidgetFocusStart;
+
+  /// Focus widget 4x1 compact start button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get homeWidgetFocusStartShort;
+
+  /// Focus widget: minutes unit label inside the ring.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get homeWidgetFocusMinutesUnit;
+
+  /// Focus widget session duration in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String homeWidgetFocusMinutesShort(int count);
+
+  /// Focus widget 4x1 headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused {minutes} min today'**
+  String homeWidgetFocusSummary(int minutes);
+
+  /// Focus widget 4x1 subtitle with daily goal and completed rounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {goal} · {rounds} rounds'**
+  String homeWidgetFocusGoalRounds(int goal, int rounds);
+
+  /// Focus widget 4x2 badge for completed rounds today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String homeWidgetFocusRounds(int count);
+
+  /// Focus widget 4x2 empty session list placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus sessions today'**
+  String get homeWidgetFocusEmpty;
+
+  /// Focus widget option: daily focus goal in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get homeWidgetFocusDailyGoal;
+
+  /// Focus widget option: list today's completed focus sessions on 4x2.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s sessions'**
+  String get homeWidgetFocusShowSessions;
+
+  /// Focus widget: label for a focus session not linked to a to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get homeWidgetFocusUntitled;
+
+  /// Notebook widget empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No writable notebooks yet'**
+  String get homeWidgetNotebookEmpty;
+
+  /// Notebook widget: daily writing goal label.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal'**
+  String get homeWidgetNotebookGoalDay;
+
+  /// Notebook widget: weekly writing goal label.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goal'**
+  String get homeWidgetNotebookGoalWeek;
+
+  /// Notebook widget: monthly writing goal label.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly goal'**
+  String get homeWidgetNotebookGoalMonth;
+
+  /// Notebook widget 2x2: daily goal progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {current} / {target}'**
+  String homeWidgetNotebookGoalShortDay(int current, int target);
+
+  /// Notebook widget 2x2: weekly goal progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {current} / {target}'**
+  String homeWidgetNotebookGoalShortWeek(int current, int target);
+
+  /// Notebook widget 2x2: monthly goal progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Month {current} / {target}'**
+  String homeWidgetNotebookGoalShortMonth(int current, int target);
+
+  /// Notebook widget: total entry count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String homeWidgetNotebookCount(int count);
+
+  /// Notebook widget 4x2: when the notebook was last updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String homeWidgetNotebookUpdated(String date);
+
+  /// Notebook widget 2x2: last entry date when no goal is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {date}'**
+  String homeWidgetNotebookLastDate(String date);
+
+  /// Notebook widget option: show writing goal progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing goal'**
+  String get homeWidgetNotebookShowGoal;
+
+  /// Notebook widget option: show notebook description on 4x2.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get homeWidgetNotebookShowDesc;
+
+  /// Notebook widget option: which notebook to display.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get homeWidgetNotebookPick;
+
+  /// Notebook widget option: follow the first writable notebook.
+  ///
+  /// In en, this message translates to:
+  /// **'First notebook'**
+  String get homeWidgetNotebookPickAuto;
+
+  /// Time progress widget option: which period to show on 2x2 and 4x1.
+  ///
+  /// In en, this message translates to:
+  /// **'Small size shows'**
+  String get homeWidgetTimePeriod;
+
+  /// Time progress widget: today row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeWidgetTimeDay;
+
+  /// Time progress widget: this week row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get homeWidgetTimeWeek;
+
+  /// Time progress widget: this month row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get homeWidgetTimeMonth;
+
+  /// Time progress widget: this year row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get homeWidgetTimeYear;
+
+  /// Time progress widget 2x2 subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get homeWidgetTimePassed;
+
+  /// Time progress widget 4x1 title.
+  ///
+  /// In en, this message translates to:
+  /// **'{period} passed'**
+  String homeWidgetTimePassedLabel(String period);
+
+  /// Time progress widget: remaining days in the period.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day left} other{{count} days left}}'**
+  String homeWidgetTimeDaysLeft(int count);
+
+  /// Time progress widget: remaining hours in today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour left} other{{count} hours left}}'**
+  String homeWidgetTimeHoursLeft(int count);
+
+  /// At-a-glance widget option: show writing streak tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing streak'**
+  String get homeWidgetGlanceShowStreak;
+
+  /// At-a-glance widget option: show next anniversary on 4x4.
+  ///
+  /// In en, this message translates to:
+  /// **'Next anniversary'**
+  String get homeWidgetGlanceShowAnniversary;
+
+  /// At-a-glance widget option: show on-this-day memory on 4x4.
+  ///
+  /// In en, this message translates to:
+  /// **'On this day'**
+  String get homeWidgetGlanceShowOnThisDay;
+
+  /// This-week widget option: show vertical word count bars on 4x2.
+  ///
+  /// In en, this message translates to:
+  /// **'Word bars'**
+  String get homeWidgetWeekShowWords;
+
+  /// On-this-day 2x2 compact pill: N years ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{years}y ago'**
+  String homeWidgetYearsAgoShort(int years);
+
+  /// Sample content in widget previews: notebook name.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel notes'**
+  String get homeWidgetSampleNotebookName;
+
+  /// Sample content in widget previews: notebook description.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities visited, food tasted, people met along the way.'**
+  String get homeWidgetSampleNotebookDesc;
+
+  /// Sample content in widget previews: focus session title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly report'**
+  String get homeWidgetSampleFocus1;
+
+  /// Sample content in widget previews: focus session title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get homeWidgetSampleFocus2;
 
   /// Mind map: placeholder text of the central (root) topic before anything is typed.
   ///
@@ -30514,6 +31780,1596 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Newly added images and videos use compact thumbnail size by default'**
   String get settingsDefaultMediaThumbnailSubtitle;
+
+  /// Model routing: name of the to-do task (break a to-do into steps, organize text into to-dos).
+  ///
+  /// In en, this message translates to:
+  /// **'To-do breakdown & organizing'**
+  String get aiTaskTodos;
+
+  /// AI settings: switch for the to-do helper module.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do helper'**
+  String get aiModuleTodos;
+
+  /// AI settings: subtitle of the to-do helper module switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Break a to-do into steps, and turn a paragraph into several to-dos'**
+  String get aiModuleTodosSubtitle;
+
+  /// AI prompt (sent to the model): task line of the system prompt for the to-do helper.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is helping the user plan their to-dos: rely only on what they give you, do not invent details, and keep it short and directly actionable.'**
+  String get aiPromptTodoSystem;
+
+  /// AI prompt (sent to the model): asks to break a to-do into steps, one per line.
+  ///
+  /// In en, this message translates to:
+  /// **'Break the to-do below into 3 to 8 concrete, actionable steps in the order they should be done. Write one step per line with no numbering, bullets or explanations, each at most 12 words; do not repeat existing steps. Output only the steps.'**
+  String get aiPromptTodoStepsInstruction;
+
+  /// AI prompt (sent to the model): label before the to-do title.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do'**
+  String get aiPromptTodoFieldTitle;
+
+  /// AI prompt (sent to the model): label before the to-do note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get aiPromptTodoFieldNote;
+
+  /// AI prompt (sent to the model): the steps the to-do already has, one per line.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing steps:\n{steps}'**
+  String aiPromptTodoExistingSteps(String steps);
+
+  /// AI prompt (sent to the model): asks to turn a paragraph into to-dos as JSON Lines; the line format follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the text below into separate to-dos, one concrete thing each, in the original order. Write each to-do as one JSON object per line (JSON Lines); do not wrap them in an array or a code block, and output nothing else. Fields: title is a short to-do title without the date, time or list name; date is the due date as YYYY-MM-DD, working out phrases like \"tomorrow\" or \"next Wednesday\" from today, omitted if not mentioned; time is the due time as HH:mm (24-hour), only when there is a date; priority is an integer from 0 to 3 (3 is the most important), only when the text says how urgent it is; list must be one of the user\'s lists copied exactly, omitted if none fits; tags are 0 to 3 short tags, preferring the user\'s existing to-do tags. Each line looks like:'**
+  String get aiPromptTodoOrganizeInstruction;
+
+  /// AI prompt (sent to the model): today's date, to resolve relative dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is {date}.'**
+  String aiPromptTodoToday(String date);
+
+  /// AI prompt (sent to the model): the names of the user's to-do lists.
+  ///
+  /// In en, this message translates to:
+  /// **'The user\'s lists: {names}'**
+  String aiPromptTodoLists(String names);
+
+  /// AI prompt (sent to the model): the user's existing to-do tags (not diary tags).
+  ///
+  /// In en, this message translates to:
+  /// **'The user\'s existing to-do tags: {names}'**
+  String aiPromptTodoTags(String names);
+
+  /// To-do details: button on the steps card that asks AI to break the to-do into steps.
+  ///
+  /// In en, this message translates to:
+  /// **'AI breakdown'**
+  String get todoAiBreakdown;
+
+  /// Quick add: tooltip of the button that asks AI to turn the typed text into several to-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize into to-dos with AI'**
+  String get todoAiOrganize;
+
+  /// To-do details: heading of the AI step suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested steps'**
+  String get todoAiStepsTitle;
+
+  /// Quick add: heading of the to-dos organized by AI.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested to-dos'**
+  String get todoAiOrganizeTitle;
+
+  /// To-do AI suggestions: shown while the model is still writing.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating…'**
+  String get todoAiGenerating;
+
+  /// To-do AI suggestions: button that throws the suggestions away.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get todoAiDiscard;
+
+  /// To-do details: button that adds the ticked AI steps to the to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 step} other{Add {count} steps}}'**
+  String todoAiUseSteps(int count);
+
+  /// Quick add: button that creates the ticked AI to-dos at once.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 to-do} other{Add {count} to-dos}}'**
+  String todoAiAddTodos(int count);
+
+  /// To-do AI suggestions: the model finished without anything usable.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing usable came back. Try rewording it.'**
+  String get todoAiNothing;
+
+  /// To-do AI suggestions: screen reader label of the checkbox that keeps one suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep “{title}”'**
+  String todoAiKeep(String title);
+
+  /// Focus timer page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get todoFocusTitle;
+
+  /// Menu item / shortcut that starts a focus session for this to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get todoFocusAction;
+
+  /// Focus page: label above the ring while focusing, with the round in the cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus · round {round} of {total}'**
+  String todoFocusPhaseFocus(int round, int total);
+
+  /// Focus page: label while on a short break.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get todoFocusPhaseShortBreak;
+
+  /// Focus page: label while on a long break.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get todoFocusPhaseLongBreak;
+
+  /// Focus page: shown under the time while paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get todoFocusPaused;
+
+  /// Focus page: pause button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get todoFocusPause;
+
+  /// Focus page: resume button.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get todoFocusResume;
+
+  /// Focus page: button that adds five minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Add 5 minutes'**
+  String get todoFocusExtend;
+
+  /// Focus page: button that ends the session early (what was focused is kept).
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get todoFocusStop;
+
+  /// Focus page: button that skips the break.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip break'**
+  String get todoFocusSkipBreak;
+
+  /// Focus page: heading when a focus session has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus done'**
+  String get todoFocusDoneTitle;
+
+  /// Focus page: how long the finished session was.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Focused for 1 minute} other{Focused for {count} minutes}}'**
+  String todoFocusDoneBody(int count);
+
+  /// Focus page: button that starts the break of this many minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Take a 1-minute break} other{Take a {count}-minute break}}'**
+  String todoFocusStartBreak(int count);
+
+  /// Focus page: button that starts another focus round right away.
+  ///
+  /// In en, this message translates to:
+  /// **'Another round'**
+  String get todoFocusAgain;
+
+  /// Focus page: button that completes the to-do that was focused on.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete this to-do'**
+  String get todoFocusCompleteTodo;
+
+  /// Focus page: heading when a break has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Break\'s over'**
+  String get todoFocusBreakDoneTitle;
+
+  /// Focus page: button that starts focusing for this many minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Focus for 1 minute} other{Focus for {count} minutes}}'**
+  String todoFocusStart(int count);
+
+  /// Snack bar after ending a focus session early, with the minutes kept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Kept 1 minute of focus} other{Kept {count} minutes of focus}}'**
+  String todoFocusStoppedNotice(int count);
+
+  /// A focus duration with hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String todoFocusHoursMinutes(int hours, int minutes);
+
+  /// A focus duration under an hour.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String todoFocusMinutes(int count);
+
+  /// To-do details: how long has been spent focusing on it in total.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused {duration} in total'**
+  String todoFocusTotal(String duration);
+
+  /// Completed view / explore card: focus time this week.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of focus this week'**
+  String todoReviewFocusWeek(String duration);
+
+  /// To-dos page: pill shown while focusing, with the time left.
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing · {time}'**
+  String todoFocusBannerRunning(String time);
+
+  /// To-dos page: pill shown during a break, with the time left.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break · {time}'**
+  String todoFocusBannerBreak(String time);
+
+  /// To-dos page: pill shown while the focus timer is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus paused'**
+  String get todoFocusBannerPaused;
+
+  /// To-dos page: pill shown when a focus or break has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up — tap to continue'**
+  String get todoFocusBannerEnded;
+
+  /// Notification channel for the focus timer (Android system settings).
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get todoFocusChannelName;
+
+  /// Description of the focus timer notification channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown and end alerts for focus and breaks'**
+  String get todoFocusChannelDescription;
+
+  /// Countdown notification title while focusing on a to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing · {title}'**
+  String todoFocusRunningTitle(String title);
+
+  /// Countdown notification title while focusing without a to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing'**
+  String get todoFocusRunningUntitled;
+
+  /// Countdown notification title during a break.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get todoFocusBreakRunningTitle;
+
+  /// Notification when a focus session has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus done'**
+  String get todoFocusEndTitle;
+
+  /// Body of the focus-done notification.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute of focus — time for a break} other{{count} minutes of focus — time for a break}}'**
+  String todoFocusEndBody(int count);
+
+  /// Notification when a break has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'Break\'s over'**
+  String get todoFocusBreakEndTitle;
+
+  /// Body of the break-over notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the next round when you\'re ready'**
+  String get todoFocusBreakEndBody;
+
+  /// To-do settings: group heading for the focus timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get todoSettingsFocusGroup;
+
+  /// To-do settings: focus length, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus length (minutes)'**
+  String get todoSettingsFocusLength;
+
+  /// To-do settings: short break length, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break (minutes)'**
+  String get todoSettingsShortBreak;
+
+  /// To-do settings: long break length, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break (minutes)'**
+  String get todoSettingsLongBreak;
+
+  /// To-do settings: how many focus rounds before a long break.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break after every … rounds'**
+  String get todoSettingsLongBreakEvery;
+
+  /// Feature management: switch for the focus timer, nested under To-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get settingsFeaturesTodoFocus;
+
+  /// Feature management: subtitle of the focus timer switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro-style focus and breaks, with time kept per to-do'**
+  String get settingsFeaturesTodoFocusSubtitle;
+
+  /// To-do settings: a number of focus rounds (long break interval).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 round} other{{count} rounds}}'**
+  String todoFocusRounds(int count);
+
+  /// Focus page: estimated wall-clock finish time shown inside the dial.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at {time}'**
+  String todoFocusEndsAt(String time);
+
+  /// Focus page: total focus time logged today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {duration}'**
+  String todoFocusTodayTotal(String duration);
+
+  /// Focus page idle state: quiet eyebrow label above the preview duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to focus'**
+  String get todoFocusReadyHint;
+
+  /// Focus page idle state: label when focusing without a linked to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Free focus'**
+  String get todoFocusFreeSession;
+
+  /// Focus page idle state: action and sheet title to pick a to-do to focus on.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a to-do'**
+  String get todoFocusPickTodo;
+
+  /// Focus page to-do picker: empty message when there are no unfinished to-dos.
+  ///
+  /// In en, this message translates to:
+  /// **'No open to-dos yet'**
+  String get todoFocusNoOpenTodos;
+
+  /// Focus page: tooltip and bottom sheet title for focus/break duration settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus rhythm'**
+  String get todoFocusRhythm;
+
+  /// Focus page: tooltip to hide extra details and keep only the timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal view'**
+  String get todoFocusZenEnter;
+
+  /// Focus page: tooltip to exit minimal view and show task details.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get todoFocusZenExit;
+
+  /// Focus page idle state: one-line summary of the configured Pomodoro rhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'{focus}m focus · {shortBreak}m break · long break every {every}'**
+  String todoFocusRhythmSummary(int focus, int shortBreak, int every);
+
+  /// Focus page: compact label on the quick +5 minutes button.
+  ///
+  /// In en, this message translates to:
+  /// **'+5m'**
+  String get todoFocusExtendShort;
+
+  /// Focus page on desktop: subtle keyboard shortcut hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Space pause/resume · + add 5 min · Esc back'**
+  String get todoFocusKeyboardHint;
+
+  /// Focus page task card: tooltip for opening the linked to-do's detail sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to-do details'**
+  String get todoFocusOpenTodoDetails;
+
+  /// Focus page: tooltip and sheet title for customizing focus appearance and rhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize focus'**
+  String get todoFocusCustomize;
+
+  /// Focus customize sheet: button to reset all focus settings to defaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get todoFocusReset;
+
+  /// Focus customize sheet: confirmation state label on the reset button.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap again to reset'**
+  String get todoFocusResetConfirm;
+
+  /// Focus page: snack bar after resetting focus settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default appearance and rhythm'**
+  String get todoFocusResetDone;
+
+  /// Focus page: sheet title for picking a linked to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to-do'**
+  String get todoFocusLinkTodoTitle;
+
+  /// Focus page: snack bar shown when tapping minimal view while idle or ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focusing to enter minimal view'**
+  String get todoFocusZenNeedRunning;
+
+  /// Focus page: phase pill label during a short break with duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break · {minutes} min'**
+  String todoFocusPhaseShortBreakMin(int minutes);
+
+  /// Focus page: phase pill label during a long break with duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break · {minutes} min'**
+  String todoFocusPhaseLongBreakMin(int minutes);
+
+  /// Focus page: phase pill label when a focus round completes.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} complete'**
+  String todoFocusRoundCompleted(int round);
+
+  /// Focus dial: eyebrow label in idle state.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus length'**
+  String get todoFocusDurationLabel;
+
+  /// Focus dial: eyebrow label during focus when percentage is hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing'**
+  String get todoFocusInProgress;
+
+  /// Focus dial: eyebrow label showing elapsed percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% done'**
+  String todoFocusPercentDone(int percent);
+
+  /// Focus dial: eyebrow label during a short break.
+  ///
+  /// In en, this message translates to:
+  /// **'On break'**
+  String get todoFocusShortBreakRunning;
+
+  /// Focus dial: eyebrow label during a long break.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get todoFocusLongBreakRunning;
+
+  /// Focus dial: breathing guide inhale cue during breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in'**
+  String get todoFocusBreathInhale;
+
+  /// Focus dial: breathing guide exhale cue during breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out'**
+  String get todoFocusBreathExhale;
+
+  /// Focus dial: idle subtitle showing estimated finish time.
+  ///
+  /// In en, this message translates to:
+  /// **'Start now, ends at {time}'**
+  String todoFocusStartNowEndsAt(String time);
+
+  /// Focus dial: running subtitle showing estimated finish time.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at {time}'**
+  String todoFocusEndsAtCompact(String time);
+
+  /// Focus dial: paused subtitle showing elapsed focus minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused {count} min'**
+  String todoFocusElapsedMinutes(int count);
+
+  /// Focus dial: count-up subtitle showing planned total minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min total'**
+  String todoFocusCountupTotal(int minutes);
+
+  /// Focus dial: count-up subtitle showing total minutes and end time.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min total · ends at {time}'**
+  String todoFocusCountupTotalEndsAt(int minutes, String time);
+
+  /// Focus dial: rotating break reminder tip 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand up and look into the distance'**
+  String get todoFocusBreakTipWalk;
+
+  /// Focus dial: rotating break reminder tip 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink some water and stretch your shoulders'**
+  String get todoFocusBreakTipWater;
+
+  /// Focus dial: rotating break reminder tip 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Close your eyes and rest a moment'**
+  String get todoFocusBreakTipEyes;
+
+  /// Focus dial: compact minute unit shown next to digits when seconds are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get todoFocusMinuteUnit;
+
+  /// Focus today card: compact hour unit shown next to big numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get todoFocusHourUnit;
+
+  /// Focus today card: compact minutes unit shown next to big numbers when under an hour.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get todoFocusMinutesUnit;
+
+  /// Focus duration formatted as whole hours without trailing zero minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hr} other{{hours} hr}}'**
+  String todoFocusHoursOnly(int hours);
+
+  /// Focus page idle state: hint below preset duration chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag along the dial in 5-min steps'**
+  String get todoFocusDragHint;
+
+  /// Focus page idle state: hint shown when duration is not one of the quick presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom {minutes} min · drag dial to adjust'**
+  String todoFocusDragHintCustom(int minutes);
+
+  /// Focus page: primary start button label in idle state.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get todoFocusStartAction;
+
+  /// Focus page: accessible label for stop button when hold-to-stop is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop (hold)'**
+  String get todoFocusHoldToStopLabel;
+
+  /// Focus page: snack bar shown when tapping stop briefly while hold-to-stop is enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to end this session'**
+  String get todoFocusHoldToStopHint;
+
+  /// Focus page: compact label on the skip break side button.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get todoFocusSkipShort;
+
+  /// Focus page: floating tag animated above the +5 button.
+  ///
+  /// In en, this message translates to:
+  /// **'+5 min'**
+  String get todoFocusExtendFloat;
+
+  /// Focus page: snack bar when attempting to extend beyond maximum duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum focus length is {hours} hours'**
+  String todoFocusMaxDurationNotice(int hours);
+
+  /// Focus page: snack bar when ending a focus session under 60 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 1 minute — not logged'**
+  String get todoFocusTooShortNotice;
+
+  /// Focus page: snack bar after skipping a break.
+  ///
+  /// In en, this message translates to:
+  /// **'Break skipped'**
+  String get todoFocusBreakSkipped;
+
+  /// Focus page: card title when no to-do is selected in idle state.
+  ///
+  /// In en, this message translates to:
+  /// **'No linked to-do'**
+  String get todoFocusNoTodoTitle;
+
+  /// Focus page: subtitle when no to-do is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer only, not logged to a to-do'**
+  String get todoFocusNoTodoSubtitle;
+
+  /// Focus page: running task card title when focusing without a to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'No linked to-do'**
+  String get todoFocusRunNoTodoTitle;
+
+  /// Focus page: running task card subtitle when focusing without a to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to pick one and log this session to it'**
+  String get todoFocusRunNoTodoSubtitle;
+
+  /// Focus page idle rhythm card title.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} rounds per set · Round {round}'**
+  String todoFocusCycleCardTitle(int every, int round);
+
+  /// Focus page idle rhythm card subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus {focus} · Short {shortBreak} · Long {longBreak} min'**
+  String todoFocusCycleCardMeta(int focus, int shortBreak, int longBreak);
+
+  /// Focus page idle today timeline card heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused today'**
+  String get todoFocusTodayHeading;
+
+  /// Focus page: count of focus sessions logged today.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session} other{{count} sessions}}'**
+  String todoFocusSessionsCount(int count);
+
+  /// Focus page: snack bar when the last step in the task card is checked off.
+  ///
+  /// In en, this message translates to:
+  /// **'All steps completed'**
+  String get todoFocusStepsAllDone;
+
+  /// Focus page: heading when a break finishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshed'**
+  String get todoFocusEndedBreakTitle;
+
+  /// Focus page: subtitle under completed focus heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} · Round {round} / {total}'**
+  String todoFocusEndedFocusSub(String duration, int round, int total);
+
+  /// Focus page: subtitle under completed break heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next: Round {round} / {total} · {minutes} min'**
+  String todoFocusEndedBreakSub(int round, int total, int minutes);
+
+  /// Focus ended summary row label for the linked to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do'**
+  String get todoFocusSummaryTodo;
+
+  /// Focus ended summary row label for today total.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todoFocusSummaryToday;
+
+  /// Focus ended summary row label for current round journey.
+  ///
+  /// In en, this message translates to:
+  /// **'This set'**
+  String get todoFocusSummaryCycle;
+
+  /// Focus page: button to start a long break of this many minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break {count} min'**
+  String todoFocusStartLongBreak(int count);
+
+  /// Focus ended panel: disabled label after completing the linked to-do.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do completed'**
+  String get todoFocusTodoCompleted;
+
+  /// Focus ended panel: cancel button for 5-second auto-advance countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-starting in {seconds}s · Cancel'**
+  String todoFocusAutoStartCancel(int seconds);
+
+  /// Focus customize sheet tab: appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get todoFocusTabLook;
+
+  /// Focus customize sheet tab: typography and digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Digits'**
+  String get todoFocusTabDigits;
+
+  /// Focus customize sheet tab: motion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get todoFocusTabMotion;
+
+  /// Focus customize sheet tab: sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get todoFocusTabSound;
+
+  /// Focus customize sheet tab: pomodoro rhythm and flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhythm'**
+  String get todoFocusTabRhythm;
+
+  /// Focus customize sheet section: theme presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get todoFocusSecPresets;
+
+  /// Focus customize sheet section: dial style.
+  ///
+  /// In en, this message translates to:
+  /// **'Dial'**
+  String get todoFocusSecDial;
+
+  /// Focus customize sheet section: container shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get todoFocusSecShape;
+
+  /// Focus customize sheet section: color seed.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get todoFocusSecColor;
+
+  /// Focus customize sheet section: ambient shapes and zen backdrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Backdrop'**
+  String get todoFocusSecBackdrop;
+
+  /// Focus customize sheet section: digit weight, width, and scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Typography'**
+  String get todoFocusSecTypography;
+
+  /// Focus customize sheet section: countdown vs count-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting'**
+  String get todoFocusSecCountMode;
+
+  /// Focus customize sheet section: digit transition animation.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit transition'**
+  String get todoFocusSecDigitAnim;
+
+  /// Focus customize sheet section: visibility toggles.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get todoFocusSecDisplay;
+
+  /// Focus customize sheet section: expressive vs standard motion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion style'**
+  String get todoFocusSecMotionStyle;
+
+  /// Focus customize sheet section: motion detail toggles.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get todoFocusSecMotionDetails;
+
+  /// Focus customize sheet section: ambient sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambience'**
+  String get todoFocusSecAmbience;
+
+  /// Focus customize sheet section: chime and tick toggles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cues'**
+  String get todoFocusSecSoundPrompts;
+
+  /// Focus customize sheet section: focus and break lengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Durations'**
+  String get todoFocusSecDurations;
+
+  /// Focus customize sheet section: automation and behavior toggles.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow'**
+  String get todoFocusSecFlow;
+
+  /// Focus theme preset name: Petal.
+  ///
+  /// In en, this message translates to:
+  /// **'Petal'**
+  String get todoFocusPresetPetal;
+
+  /// Focus theme preset subtitle for Petal.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave · Default'**
+  String get todoFocusPresetPetalSub;
+
+  /// Focus theme preset name: Tide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide'**
+  String get todoFocusPresetTide;
+
+  /// Focus theme preset name: Watch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get todoFocusPresetWatch;
+
+  /// Focus theme preset name: Tomato.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato'**
+  String get todoFocusPresetTomato;
+
+  /// Focus theme preset name: Grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Grove'**
+  String get todoFocusPresetGrove;
+
+  /// Focus theme preset name: Blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank'**
+  String get todoFocusPresetBlank;
+
+  /// Focus dial style name: Wave.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave'**
+  String get todoFocusDialWave;
+
+  /// Focus dial style name: Liquid.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquid'**
+  String get todoFocusDialLiquid;
+
+  /// Focus dial style name: Ticks.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticks'**
+  String get todoFocusDialTicks;
+
+  /// Focus dial style name: Sector.
+  ///
+  /// In en, this message translates to:
+  /// **'Sector'**
+  String get todoFocusDialSector;
+
+  /// Focus dial style name: Minute beads.
+  ///
+  /// In en, this message translates to:
+  /// **'Beads'**
+  String get todoFocusDialBeads;
+
+  /// Focus dial style name: Minimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get todoFocusDialMinimal;
+
+  /// Focus shape target tab: focusing.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get todoFocusStateFocus;
+
+  /// Focus shape target tab: break.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get todoFocusStateBreak;
+
+  /// Focus shape target tab: paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get todoFocusStatePause;
+
+  /// Focus shape target tab: completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get todoFocusStateDone;
+
+  /// Focus container shape name: Circle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get todoFocusShapeCircle;
+
+  /// Focus container shape name: Squircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Squircle'**
+  String get todoFocusShapeSquircle;
+
+  /// Focus container shape name: 4-sided cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'4-sided cookie'**
+  String get todoFocusShapeCookie4;
+
+  /// Focus container shape name: 6-sided cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'6-sided cookie'**
+  String get todoFocusShapeCookie6;
+
+  /// Focus container shape name: 9-sided cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'9-sided cookie'**
+  String get todoFocusShapeCookie9;
+
+  /// Focus container shape name: 12-sided cookie.
+  ///
+  /// In en, this message translates to:
+  /// **'12-sided cookie'**
+  String get todoFocusShapeCookie12;
+
+  /// Focus container shape name: 4-leaf clover.
+  ///
+  /// In en, this message translates to:
+  /// **'4-leaf clover'**
+  String get todoFocusShapeClover4;
+
+  /// Focus container shape name: 8-leaf clover.
+  ///
+  /// In en, this message translates to:
+  /// **'8-leaf clover'**
+  String get todoFocusShapeClover8;
+
+  /// Focus container shape name: Flower.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower'**
+  String get todoFocusShapeFlower;
+
+  /// Focus container shape name: Puffy.
+  ///
+  /// In en, this message translates to:
+  /// **'Puffy'**
+  String get todoFocusShapePuffy;
+
+  /// Focus container shape name: Sunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny'**
+  String get todoFocusShapeSunny;
+
+  /// Focus container shape name: Very sunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Radiant'**
+  String get todoFocusShapeVerySunny;
+
+  /// Focus container shape name: Soft burst.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft burst'**
+  String get todoFocusShapeSoftBurst;
+
+  /// Focus container shape name: Burst.
+  ///
+  /// In en, this message translates to:
+  /// **'Burst'**
+  String get todoFocusShapeBurst;
+
+  /// Focus container shape name: Pentagon.
+  ///
+  /// In en, this message translates to:
+  /// **'Pentagon'**
+  String get todoFocusShapePentagon;
+
+  /// Focus container shape name: Hexagon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hexagon'**
+  String get todoFocusShapeHexagon;
+
+  /// Focus container shape name: Diamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get todoFocusShapeDiamond;
+
+  /// Focus container shape name: Triangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Triangle'**
+  String get todoFocusShapeTriangle;
+
+  /// Focus color seed name: follow app theme.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get todoFocusSeedApp;
+
+  /// Focus color seed name: Ocean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get todoFocusSeedOcean;
+
+  /// Focus color seed name: Teal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get todoFocusSeedTeal;
+
+  /// Focus color seed name: Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get todoFocusSeedForest;
+
+  /// Focus color seed name: Olive.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive'**
+  String get todoFocusSeedOlive;
+
+  /// Focus color seed name: Amber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get todoFocusSeedAmber;
+
+  /// Focus color seed name: Tomato.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato'**
+  String get todoFocusSeedTomato;
+
+  /// Focus color seed name: Rose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get todoFocusSeedRose;
+
+  /// Focus color seed name: Violet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get todoFocusSeedViolet;
+
+  /// Focus color seed name: Graphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get todoFocusSeedGray;
+
+  /// Focus look toggle: switch to tertiary color role during breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Use tertiary color on breaks'**
+  String get todoFocusBreakTertiary;
+
+  /// Focus look toggle: subtle drifting organic shapes behind the dial.
+  ///
+  /// In en, this message translates to:
+  /// **'Floating background shapes'**
+  String get todoFocusAmbientShapes;
+
+  /// Focus look setting: backdrop color mode in minimal view.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal view backdrop'**
+  String get todoFocusZenBackdrop;
+
+  /// Focus zen backdrop option: follow app theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Match theme'**
+  String get todoFocusZenBackdropTheme;
+
+  /// Focus zen backdrop option: dark immersive backdrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep dark'**
+  String get todoFocusZenBackdropDark;
+
+  /// Focus digits slider: variable font weight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get todoFocusDigitWeight;
+
+  /// Focus digits slider: variable font width.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get todoFocusDigitWidth;
+
+  /// Focus digits slider: scale factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get todoFocusDigitScale;
+
+  /// Focus digit weight label: Thin.
+  ///
+  /// In en, this message translates to:
+  /// **'Thin'**
+  String get todoFocusWeightThin;
+
+  /// Focus digit weight label: ExtraLight.
+  ///
+  /// In en, this message translates to:
+  /// **'ExtraLight'**
+  String get todoFocusWeightExtraLight;
+
+  /// Focus digit weight label: Light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get todoFocusWeightLight;
+
+  /// Focus digit weight label: Regular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get todoFocusWeightRegular;
+
+  /// Focus digit weight label: Medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get todoFocusWeightMedium;
+
+  /// Focus digit weight label: SemiBold.
+  ///
+  /// In en, this message translates to:
+  /// **'SemiBold'**
+  String get todoFocusWeightSemiBold;
+
+  /// Focus digit weight label: Bold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get todoFocusWeightBold;
+
+  /// Focus digit weight label: ExtraBold.
+  ///
+  /// In en, this message translates to:
+  /// **'ExtraBold'**
+  String get todoFocusWeightExtraBold;
+
+  /// Focus digit weight label: Black.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get todoFocusWeightBlack;
+
+  /// Focus digit width label: Condensed.
+  ///
+  /// In en, this message translates to:
+  /// **'Condensed'**
+  String get todoFocusWidthNarrow;
+
+  /// Focus digit width label: Normal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get todoFocusWidthNormal;
+
+  /// Focus digit width label: Expanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanded'**
+  String get todoFocusWidthWide;
+
+  /// Focus count mode: countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get todoFocusModeCountdown;
+
+  /// Focus count mode: count up.
+  ///
+  /// In en, this message translates to:
+  /// **'Count up'**
+  String get todoFocusModeCountup;
+
+  /// Focus digit transition: rolling per digit.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get todoFocusAnimRoll;
+
+  /// Focus digit transition: fade and scale.
+  ///
+  /// In en, this message translates to:
+  /// **'Fade'**
+  String get todoFocusAnimFade;
+
+  /// Focus digit transition: instant swap.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant'**
+  String get todoFocusAnimNone;
+
+  /// Focus digits toggle: show seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Show seconds'**
+  String get todoFocusShowSeconds;
+
+  /// Focus digits toggle subtitle for show seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Show minutes only when off'**
+  String get todoFocusShowSecondsSub;
+
+  /// Focus digits toggle: show completion percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Show progress'**
+  String get todoFocusShowPercent;
+
+  /// Focus digits toggle: show estimated end time.
+  ///
+  /// In en, this message translates to:
+  /// **'Show end time'**
+  String get todoFocusShowEndTime;
+
+  /// Focus motion scheme option: expressive springs.
+  ///
+  /// In en, this message translates to:
+  /// **'Expressive'**
+  String get todoFocusMotionExpressive;
+
+  /// Focus motion scheme option: standard springs.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get todoFocusMotionStandard;
+
+  /// Focus motion slider: wave amplitude multiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave amplitude'**
+  String get todoFocusWaveAmp;
+
+  /// Focus motion slider value label when wave amplitude is 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get todoFocusWaveFlat;
+
+  /// Focus motion slider: container rotation speed multiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape rotation'**
+  String get todoFocusShapeSpin;
+
+  /// Focus motion slider value label when shape rotation is 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Still'**
+  String get todoFocusShapeStill;
+
+  /// Focus motion toggle: breathing cadence during breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Break breathing guide'**
+  String get todoFocusBreathing;
+
+  /// Focus motion toggle subtitle for breathing guide.
+  ///
+  /// In en, this message translates to:
+  /// **'4s inhale, 6s exhale'**
+  String get todoFocusBreathingSub;
+
+  /// Focus motion toggle: celebration ring and confetti.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion confetti'**
+  String get todoFocusCelebrate;
+
+  /// Focus motion toggle: gentle digit opacity pulse while paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused digit pulse'**
+  String get todoFocusPausePulse;
+
+  /// Focus ambient sound option: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get todoFocusAmbienceNone;
+
+  /// Focus ambient sound option: rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get todoFocusAmbienceRain;
+
+  /// Focus ambient sound option: ocean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get todoFocusAmbienceOcean;
+
+  /// Focus ambient sound option: brown noise.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown noise'**
+  String get todoFocusAmbienceBrown;
+
+  /// Focus ambient sound option: campfire.
+  ///
+  /// In en, this message translates to:
+  /// **'Campfire'**
+  String get todoFocusAmbienceFire;
+
+  /// Focus sound slider: ambient audio volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambience volume'**
+  String get todoFocusAmbienceVolume;
+
+  /// Focus sound slider: completion chime volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Chime volume'**
+  String get todoFocusChimeVolume;
+
+  /// Focus sound slider: second tick and dial click volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick volume'**
+  String get todoFocusTickVolume;
+
+  /// Focus sound toggle: play chime when a round finishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion chime'**
+  String get todoFocusSoundChime;
+
+  /// Focus sound toggle: subtle click every second.
+  ///
+  /// In en, this message translates to:
+  /// **'Second tick'**
+  String get todoFocusSoundTick;
+
+  /// Focus sound toggle: continue ambient audio during breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep ambience on during breaks'**
+  String get todoFocusSoundDuringBreak;
+
+  /// Focus sound button: test the completion chime.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview chime'**
+  String get todoFocusSoundTestChime;
+
+  /// Focus rhythm slider label: focus duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get todoFocusDurationFocus;
+
+  /// Focus rhythm slider label: short break duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get todoFocusDurationShortBreak;
+
+  /// Focus rhythm slider label: long break duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get todoFocusDurationLongBreak;
+
+  /// Focus rhythm slider label: rounds between long breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break interval'**
+  String get todoFocusDurationLongBreakEvery;
+
+  /// Focus rhythm slider value label for long break interval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {count} rounds'**
+  String todoFocusEveryNRounds(int count);
+
+  /// Focus rhythm preview summary line.
+  ///
+  /// In en, this message translates to:
+  /// **'{every} rounds, ~{total} total ({focus} focusing)'**
+  String todoFocusCycleTotalSummary(int every, String total, String focus);
+
+  /// Focus rhythm flow toggle: automatically begin break after focus.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-start breaks'**
+  String get todoFocusAutoStartBreak;
+
+  /// Focus rhythm flow toggle subtitle for auto-start break.
+  ///
+  /// In en, this message translates to:
+  /// **'5-second countdown to cancel'**
+  String get todoFocusAutoStartBreakSub;
+
+  /// Focus rhythm flow toggle: automatically begin next focus after break.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-start next round'**
+  String get todoFocusAutoStartFocus;
+
+  /// Focus rhythm flow toggle subtitle for auto-start focus.
+  ///
+  /// In en, this message translates to:
+  /// **'5-second countdown to cancel'**
+  String get todoFocusAutoStartFocusSub;
+
+  /// Focus rhythm flow toggle: require long press on stop button.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to stop'**
+  String get todoFocusHoldToStop;
+
+  /// Focus rhythm flow toggle subtitle for hold to stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevents accidental taps'**
+  String get todoFocusHoldToStopSub;
+
+  /// Focus rhythm flow toggle: keep screen on while timer is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen awake'**
+  String get todoFocusKeepScreenOn;
+
+  /// Focus rhythm flow toggle subtitle for keep screen on.
+  ///
+  /// In en, this message translates to:
+  /// **'Restores system setting when paused or done'**
+  String get todoFocusKeepScreenOnSub;
 }
 
 class _AppLocalizationsDelegate
