@@ -1,4 +1,5 @@
 import 'package:appflowy_editor/appflowy_editor.dart' as af;
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 /// 组字（拼音）期间让正文、光标、候选面板都跟着输入法走。
@@ -38,6 +39,11 @@ class DiaryImeComposingInterceptor
   /// 挪光标会触发选区通知，通知里又可能挪一次，用这个挡住重入。
   bool _pinning = false;
 
+  /// 光标矩形按帧合并上报，避免一键多报让输入法面板抖动。
+  bool _caretReportScheduled = false;
+  af.Path? _lastReportedPath;
+  int? _lastReportedOffset;
+
   /// 上游 `_bind` 时调用：接管组字期间的光标位置。
   void bind(af.EditorState editorState) {
     if (identical(_editorState, editorState)) {
@@ -53,6 +59,8 @@ class DiaryImeComposingInterceptor
     _editorState = null;
     _composingPath = null;
     _composing = TextRange.empty;
+    _lastReportedPath = null;
+    _lastReportedOffset = null;
   }
 
   @override
@@ -66,6 +74,7 @@ class DiaryImeComposingInterceptor
     // 上游自己的插入点（多行上屏会拆块，坐标与这里不是同一套）。
     if (_composingPath != null) {
       _alignInsertionOffset(editorState, insertion.insertionOffset);
+      _scheduleCaretReport(editorState);
     }
     return false;
   }
@@ -78,6 +87,9 @@ class DiaryImeComposingInterceptor
     // 组字区间变短（双拼回退、候选变化）也要跟上，否则这里记的末尾偏右，
     // 挪光标会挪到拼音后面去。
     _trackComposing(editorState, deletion);
+    if (_composingPath != null) {
+      _scheduleCaretReport(editorState);
+    }
     return false;
   }
 
@@ -90,6 +102,9 @@ class DiaryImeComposingInterceptor
     // 替换（确认上屏、组字区间变短）按 `replacedRange` 定位，插入位置本来就
     // 正确，只需要记录组字区间。
     _trackComposing(editorState, replacement);
+    if (_composingPath != null) {
+      _scheduleCaretReport(editorState);
+    }
     return false;
   }
 
@@ -108,6 +123,9 @@ class DiaryImeComposingInterceptor
     }
     _composingPath = path;
     _composing = composing;
+    // 组字期间一律按住 attach：上游每次选区变化都会 `setEditingState` 回推
+    // 编辑值，输入法收到自己的值会重画候选面板，表现为每按一键闪一下。
+    _holdAttach(editorState);
   }
 
   /// 组字结束后的收尾：撤掉「不回推编辑值」的标记，并清掉输入服务里残留的
@@ -187,6 +205,48 @@ class DiaryImeComposingInterceptor
     _pinCaret(editorState, path, composing.end);
   }
 
+  /// 组字期间按住 attach：不回推编辑值，也不让上游重画输入上下文。
+  void _holdAttach(af.EditorState editorState) {
+    if (editorState.selectionExtraInfo?[af
+            .selectionExtraInfoDoNotAttachTextService] ==
+        true) {
+      return;
+    }
+    editorState.selectionExtraInfo = {
+      ...?editorState.selectionExtraInfo,
+      af.selectionExtraInfoDoNotAttachTextService: true,
+    };
+  }
+
+  /// 光标矩形每帧最多上报一次：一键多报会让输入法面板反复重排。
+  void _scheduleCaretReport(af.EditorState editorState) {
+    if (_caretReportScheduled) {
+      return;
+    }
+    _caretReportScheduled = true;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _caretReportScheduled = false;
+      final state = _editorState;
+      final path = _composingPath;
+      if (state == null || path == null || state.isDisposed) {
+        return;
+      }
+      final selection = state.selection;
+      if (selection == null) {
+        return;
+      }
+      // 光标没动就不用重报，避免无谓的输入法重排。
+      if (_lastReportedPath != null &&
+          _lastReportedOffset == selection.end.offset &&
+          path.equals(_lastReportedPath!)) {
+        return;
+      }
+      _lastReportedPath = path;
+      _lastReportedOffset = selection.end.offset;
+      _reportCaretRect(state, path);
+    });
+  }
+
   /// 挪光标（不回推编辑值）并补报光标矩形，让候选面板跟着光标走。
   void _pinCaret(af.EditorState editorState, af.Path path, int offset) {
     _pinning = true;
@@ -201,7 +261,7 @@ class DiaryImeComposingInterceptor
     } finally {
       _pinning = false;
     }
-    _reportCaretRect(editorState, path);
+    _scheduleCaretReport(editorState);
   }
 
   /// 上游 `KeyboardServiceWidgetState._updateCaretPosition` 的等价实现。
