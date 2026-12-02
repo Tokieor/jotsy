@@ -295,6 +295,7 @@ class _DiaryEditorState extends ConsumerState<DiaryEditor> {
     final state = widget.controller.state;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && !state.isDisposed && state == widget.controller.state) {
+        _imeInterceptor.bind(state);
         state.service.keyboardService
           ?..registerInterceptor(_imeInterceptor)
           ..registerInterceptor(_tableInterceptor)
@@ -305,6 +306,7 @@ class _DiaryEditorState extends ConsumerState<DiaryEditor> {
   }
 
   void _unregisterInterceptor(DiaryEditorController controller) {
+    _imeInterceptor.unbind();
     if (!controller.state.isDisposed) {
       controller.state.service.keyboardService
         ?..unregisterInterceptor(_imeInterceptor)

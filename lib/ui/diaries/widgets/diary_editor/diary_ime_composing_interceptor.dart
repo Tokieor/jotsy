@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:appflowy_editor/appflowy_editor.dart' as af;
 import 'package:flutter/services.dart';
 
@@ -16,26 +14,46 @@ import 'package:flutter/services.dart';
 /// 3. Linux 的 `onNonTextUpdate` 无条件把光标设成输入法报的位置，组字期间每次
 ///    非文本更新都把光标按回拼音最前面。
 ///
-/// 因此这里做三件事，都只改光标与插入位置，不碰文档内容：
+/// 做法：插入前把光标挪到 delta 报的 `insertionOffset`，然后**盯着选区**——
+/// 组字期间只要光标落回组字起点，就把它摆回组字区间末尾。两件事都不碰文档
+/// 内容，组字报在末尾的输入法、组字结束后的普通输入与确认上屏一律不动。
 ///
-/// - 插入前把光标挪到 delta 报的 `insertionOffset`，再交回上游（返回 false），
-///   插入位置就对了。
-/// - 落字后（`apply` 里有 await，要等这一轮微任务跑完）把光标摆到组字区间末尾。
-/// - 组字期间跳过会把自己拽回组字起点的非文本更新。
+/// 两个上游细节决定了这里怎么写：
 ///
-/// 注意**不能**给选区变化挂 `selectionExtraInfoDoNotAttachTextService`：上游
-/// `_onSelectionChanged` 会在带这个标记时整段早退，连 `_updateCaretPosition`
-/// 都不跑，输入法收不到光标矩形就把候选面板摆到窗口左上角。
-///
-/// 组字报在末尾的输入法、以及组字结束后的普通输入与确认上屏（composing 折叠
-/// 或无效）一律不动，行为与改前一致。
+/// - 挪光标必须带 [af.selectionExtraInfoDoNotAttachTextService]。组字期间
+///   让上游回推 `setEditingState`（`_attachTextInputService`）会把输入法的
+///   组字状态冲掉，下一键就重放，表现为重复出字。
+/// - 带了这个标记，上游 `_onSelectionChanged` 会整段早退，**`_updateCaretPosition`
+///   也不再跑**，输入法收不到光标矩形就把候选面板摆到窗口左上角。所以光标
+///   矩形要在这里自己上报（[TextInputService.updateCaretPosition]），逻辑与
+///   上游 `_updateCaretPosition` 一致。
 class DiaryImeComposingInterceptor
     extends af.AppFlowyKeyboardServiceInterceptor {
-  /// 连打时每键都会排一次光标修正，只让最新那次生效。
-  int _caretSeq = 0;
+  af.EditorState? _editorState;
 
-  /// 上一次组字落在哪个节点，用来判断输入法报的光标是不是同一段组字。
+  /// 当前组字落在哪个节点、哪一段；组字结束时清空。
   af.Path? _composingPath;
+  TextRange _composing = TextRange.empty;
+
+  /// 挪光标会触发选区通知，通知里又可能挪一次，用这个挡住重入。
+  bool _pinning = false;
+
+  /// 上游 `_bind` 时调用：接管组字期间的光标位置。
+  void bind(af.EditorState editorState) {
+    if (identical(_editorState, editorState)) {
+      return;
+    }
+    unbind();
+    _editorState = editorState;
+    editorState.selectionNotifier.addListener(_onSelectionChanged);
+  }
+
+  void unbind() {
+    _editorState?.selectionNotifier.removeListener(_onSelectionChanged);
+    _editorState = null;
+    _composingPath = null;
+    _composing = TextRange.empty;
+  }
 
   @override
   Future<bool> interceptInsert(
@@ -43,7 +61,12 @@ class DiaryImeComposingInterceptor
     af.EditorState editorState,
     List<af.CharacterShortcutEvent> characterShortcutEvents,
   ) async {
-    _alignCaret(editorState, insertion, insertion.insertionOffset);
+    _trackComposing(editorState, insertion);
+    // 只有组字中的插入才需要按输入法报的位置对齐；多行上屏、普通输入走
+    // 上游自己的插入点（多行上屏会拆块，坐标与这里不是同一套）。
+    if (_composingPath != null) {
+      _alignInsertionOffset(editorState, insertion.insertionOffset);
+    }
     return false;
   }
 
@@ -54,103 +77,119 @@ class DiaryImeComposingInterceptor
     List<af.CharacterShortcutEvent> characterShortcutEvents,
   ) async {
     // 替换（确认上屏、组字区间变短）按 `replacedRange` 定位，插入位置本来就
-    // 正确，只需要在组字中把光标摆到末尾。
-    _alignCaret(editorState, replacement, null);
+    // 正确，只需要记录组字区间。
+    _trackComposing(editorState, replacement);
     return false;
   }
 
-  @override
-  Future<bool> interceptNonTextUpdate(
-    TextEditingDeltaNonTextUpdate nonTextUpdate,
-    af.EditorState editorState,
-    List<af.CharacterShortcutEvent> characterShortcutEvents,
-  ) async {
-    final composing = nonTextUpdate.composing;
-    if (!composing.isValid || composing.isCollapsed) {
-      return false;
-    }
-    final path = _composingPath;
-    final selection = editorState.selection;
-    if (path == null ||
-        selection == null ||
-        !selection.isCollapsed ||
-        !selection.start.path.equals(path)) {
-      return false;
-    }
-    // 光标已经在组字末尾，输入法却报回组字起点：跳过上游这次挪动（返回 true
-    // 会让上游不应用这条 delta），否则每收一次非文本更新光标就被拽回最前面。
-    if (selection.start.offset != composing.end ||
-        nonTextUpdate.selection.start == selection.start.offset) {
-      return false;
-    }
-    return true;
-  }
-
-  /// [target] 为 null 表示这次不是插入，不需要按 delta 挪光标。
-  void _alignCaret(
-    af.EditorState editorState,
-    TextEditingDelta delta,
-    int? target,
-  ) {
+  /// 记录这次 delta 的组字区间；组字结束时清掉。
+  void _trackComposing(af.EditorState editorState, TextEditingDelta delta) {
     final composing = delta.composing;
     if (!composing.isValid || composing.isCollapsed) {
       _composingPath = null;
+      _composing = TextRange.empty;
       return;
     }
+    final path = editorState.selection?.start.path;
+    if (path == null) {
+      return;
+    }
+    _composingPath = path;
+    _composing = composing;
+  }
+
+  /// 上游按 `editorState.selection` 插入，这里先把光标对齐到输入法报的位置。
+  void _alignInsertionOffset(af.EditorState editorState, int target) {
     final selection = editorState.selection;
     if (selection == null || !selection.isCollapsed) {
       return;
     }
-    final node = editorState.getNodeAtPath(selection.start.path);
-    final nodeDelta = node?.delta;
-    if (node == null || nodeDelta == null) {
+    final nodeDelta = editorState.getNodeAtPath(selection.start.path)?.delta;
+    if (nodeDelta == null ||
+        target < 0 ||
+        target > nodeDelta.length ||
+        target == selection.start.offset) {
       return;
     }
-    _composingPath = node.path;
-    if (target != null &&
-        target >= 0 &&
-        target <= nodeDelta.length &&
-        target != selection.start.offset) {
-      _moveCaret(editorState, node.path, target);
+    _pinCaret(editorState, selection.start.path, target);
+  }
+
+  void _onSelectionChanged() {
+    if (_pinning) {
+      return;
     }
-    _scheduleCaretToComposingEnd(editorState, node.path, composing);
+    final editorState = _editorState;
+    final path = _composingPath;
+    final composing = _composing;
+    if (editorState == null ||
+        path == null ||
+        !composing.isValid ||
+        composing.isCollapsed) {
+      return;
+    }
+    final selection = editorState.selection;
+    if (selection == null ||
+        !selection.isCollapsed ||
+        !selection.start.path.equals(path)) {
+      return;
+    }
+    // 上游按输入法报的位置把光标停在组字起点：摆回组字末尾。
+    if (selection.start.offset != composing.start) {
+      return;
+    }
+    final nodeDelta = editorState.getNodeAtPath(path)?.delta;
+    if (nodeDelta == null || composing.end > nodeDelta.length) {
+      return;
+    }
+    _pinCaret(editorState, path, composing.end);
   }
 
-  void _moveCaret(af.EditorState editorState, af.Path path, int offset) {
-    // `updateSelectionWithReason` 在非 uiEvent 时不完成 future，这里不等它。
-    unawaited(
-      editorState.updateSelectionWithReason(
-        af.Selection.collapsed(af.Position(path: path, offset: offset)),
-      ),
+  /// 挪光标（不回推编辑值）并补报光标矩形，让候选面板跟着光标走。
+  void _pinCaret(af.EditorState editorState, af.Path path, int offset) {
+    _pinning = true;
+    try {
+      editorState.selectionExtraInfo = {
+        ...?editorState.selectionExtraInfo,
+        af.selectionExtraInfoDoNotAttachTextService: true,
+      };
+      editorState.selection = af.Selection.collapsed(
+        af.Position(path: path, offset: offset),
+      );
+    } finally {
+      _pinning = false;
+    }
+    _reportCaretRect(editorState, path);
+  }
+
+  /// 上游 `KeyboardServiceWidgetState._updateCaretPosition` 的等价实现。
+  void _reportCaretRect(af.EditorState editorState, af.Path path) {
+    final service = editorState.service.keyboardService;
+    final selection = editorState.selection;
+    final node = editorState.getNodeAtPath(path);
+    // 上游没有公开取 TextInputService 的入口，光标矩形只能经这个状态上报
+    // （与它自己的 `_updateCaretPosition` 同一条路径）。
+    // ignore: invalid_use_of_visible_for_testing_member
+    if (service is! af.KeyboardServiceWidgetState ||
+        selection == null ||
+        node == null) {
+      return;
+    }
+    final renderBox = node.renderBox;
+    final selectable = node.selectable;
+    if (renderBox == null || selectable == null) {
+      return;
+    }
+    final rect = selectable.getCursorRectInPosition(
+      selection.end,
+      shiftWithBaseOffset: true,
     );
-  }
-
-  /// 落字后把光标从组字起点挪到组字末尾。
-  void _scheduleCaretToComposingEnd(
-    af.EditorState editorState,
-    af.Path path,
-    TextRange composing,
-  ) {
-    final seq = ++_caretSeq;
-    Future<void>.delayed(Duration.zero, () {
-      if (seq != _caretSeq || editorState.isDisposed) {
-        return;
-      }
-      final selection = editorState.selection;
-      if (selection == null ||
-          !selection.isCollapsed ||
-          !selection.start.path.equals(path)) {
-        return;
-      }
-      // 上游把它设成组字起点才由这里纠正；别人挪过光标就不动。
-      if (selection.start.offset != composing.start) {
-        return;
-      }
-      final nodeDelta = editorState.getNodeAtPath(path)?.delta;
-      if (nodeDelta == null || composing.end > nodeDelta.length) {
-        return;
-      }
-      _moveCaret(editorState, path, composing.end);
-    });
+    if (rect == null) {
+      return;
+    }
+    service.textInputService.updateCaretPosition(
+      renderBox.size,
+      renderBox.getTransformTo(null),
+      rect,
+    );
   }
 }

@@ -202,6 +202,8 @@ void main() {
       af.Selection.collapsed(af.Position(path: [0])),
     );
     final ime = _Ime(tester, caretAtComposingStart: true);
+    final pushesBefore = _editingStatePushes(tester);
+    final caretRectsBefore = _caretRectReports(tester);
 
     for (final pinyin in ['n', 'ni', 'nih', 'niha', 'nihao']) {
       await ime.compose(pinyin);
@@ -220,6 +222,17 @@ void main() {
         reason: '非文本更新不能把光标拽回拼音最前面',
       );
     }
+    // 组字期间回推编辑值会把输入法的组字状态冲掉，下一键重放就是重复出字。
+    expect(
+      _editingStatePushes(tester),
+      pushesBefore,
+      reason: '组字期间不能回推 setEditingState',
+    );
+    expect(
+      _caretRectReports(tester),
+      greaterThan(caretRectsBefore),
+      reason: '组字期间要上报光标矩形，否则候选面板跑到窗口左上角',
+    );
     await ime.commit('你好');
     expect(controller.plainText, '你好');
     expect(tester.takeException(), isNull);
@@ -257,6 +270,16 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
+
+/// 应用上报给输入法的光标矩形次数。
+int _caretRectReports(WidgetTester tester) => tester.testTextInput.log
+    .where((call) => call.method == 'TextInput.setCaretRect')
+    .length;
+
+/// 应用回推给输入法的编辑值次数（`setEditingState`）。
+int _editingStatePushes(WidgetTester tester) => tester.testTextInput.log
+    .where((call) => call.method == 'TextInput.setEditingState')
+    .length;
 
 class _CodeStyle extends DiaryCodeBlockStyleNotifier {
   @override
