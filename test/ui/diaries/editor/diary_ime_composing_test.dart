@@ -113,6 +113,23 @@ class _Ime {
     await tester.pumpAndSettle();
   }
 
+  /// fcitx5 组字期间还会单独发非文本更新：正文与组字区间不变，只把光标
+  /// 报回组字区间起点（引擎每次移动光标都会发一条）。
+  Future<void> reportCaret() async {
+    final composing = _composing;
+    if (!composing.isValid) {
+      return;
+    }
+    tester.testTextInput.updateEditingValue(
+      TextEditingValue(
+        text: value.text,
+        selection: TextSelection.collapsed(offset: composing.start),
+        composing: composing,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
   /// 确认：组字区间换成 [hanzi]，组字状态清空。
   Future<void> commit(String hanzi) async {
     final start = _composing.isValid ? _composing.start : value.selection.start;
@@ -194,6 +211,14 @@ void main() {
         pinyin.length,
         reason: '光标停在拼音末尾，不能停在最前面',
       );
+      // 输入法随后把光标报回组字起点，也不能把光标拽回去。
+      await ime.reportCaret();
+      expect(controller.plainText, pinyin);
+      expect(
+        controller.state.selection?.start.offset,
+        pinyin.length,
+        reason: '非文本更新不能把光标拽回拼音最前面',
+      );
     }
     await ime.commit('你好');
     expect(controller.plainText, '你好');
@@ -218,6 +243,13 @@ void main() {
         controller.state.selection?.start.offset,
         2 + pinyin.length,
         reason: '光标停在拼音末尾，不能停在最前面',
+      );
+      await ime.reportCaret();
+      expect(controller.plainText, '开头$pinyin结尾');
+      expect(
+        controller.state.selection?.start.offset,
+        2 + pinyin.length,
+        reason: '非文本更新不能把光标拽回拼音最前面',
       );
     }
     await ime.commit('您');
