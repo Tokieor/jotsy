@@ -99,6 +99,7 @@ class DiaryImeComposingInterceptor
     if (!composing.isValid || composing.isCollapsed) {
       _composingPath = null;
       _composing = TextRange.empty;
+      _leaveComposing(editorState);
       return;
     }
     final path = editorState.selection?.start.path;
@@ -107,6 +108,35 @@ class DiaryImeComposingInterceptor
     }
     _composingPath = path;
     _composing = composing;
+  }
+
+  /// 组字结束后的收尾：撤掉「不回推编辑值」的标记，并清掉输入服务里残留的
+  /// 组字范围。
+  ///
+  /// 后者是必须的：上游 `_onKeyEvent` 见到 `composingTextRange` 非空就把按键
+  /// 全部交给输入法，而 `_updateComposing` 在组字结束时只会得到
+  /// `TextRange(start: 旧start, end: -1)`（既不等于 `TextRange.empty`，也不
+  /// 合法），退格因此被吞掉、删不了字。
+  void _leaveComposing(af.EditorState editorState) {
+    final extraInfo = editorState.selectionExtraInfo;
+    if (extraInfo != null &&
+        extraInfo.containsKey(af.selectionExtraInfoDoNotAttachTextService)) {
+      final rest = {...extraInfo}
+        ..remove(af.selectionExtraInfoDoNotAttachTextService);
+      editorState.selectionExtraInfo = rest.isEmpty ? null : rest;
+    }
+    final service = editorState.service.keyboardService;
+    // ignore: invalid_use_of_visible_for_testing_member
+    if (service is! af.KeyboardServiceWidgetState) {
+      return;
+    }
+    final composing = service.textInputService.composingTextRange;
+    // 组字结束时上游 `_updateComposing` 留下的是 `TextRange(start: 旧start,
+    // end: -1)`：既不等于 `TextRange.empty` 也不合法，`_onKeyEvent` 见到它
+    // 非空就把按键全交给输入法，退格/方向键因此失灵。
+    if (composing != null && composing != TextRange.empty) {
+      service.textInputService.clearComposingTextRange();
+    }
   }
 
   /// 上游按 `editorState.selection` 插入，这里先把光标对齐到输入法报的位置。
@@ -132,10 +162,12 @@ class DiaryImeComposingInterceptor
     final editorState = _editorState;
     final path = _composingPath;
     final composing = _composing;
-    if (editorState == null ||
-        path == null ||
-        !composing.isValid ||
-        composing.isCollapsed) {
+    if (editorState == null) {
+      return;
+    }
+    if (path == null || !composing.isValid || composing.isCollapsed) {
+      // 组字已经结束：恢复正常上报，否则上游会一直早退。
+      _leaveComposing(editorState);
       return;
     }
     final selection = editorState.selection;

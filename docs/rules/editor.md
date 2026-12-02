@@ -43,6 +43,7 @@
 - 必须：组字期间光标落回组字区间起点就摆回区间末尾（上游 `afterSelection` 与 Linux `onNonTextUpdate` 都按输入法报的位置停在拼音最前面），只在确实停在起点时才纠正。
 - 必须：组字期间挪光标一律带 `selectionExtraInfoDoNotAttachTextService`：回推 `setEditingState` 会冲掉输入法的组字状态，下一键重放即重复出字。
 - 必须：带上述标记后上游 `_onSelectionChanged` 整段早退、不再上报光标矩形，须由 `DiaryImeComposingInterceptor` 按上游同一路径（`textInputService.updateCaretPosition`）补报，否则候选面板跑到窗口左上角。
+- 必须：组字结束（上屏、取消、光标离开）后清掉输入服务里残留的组字范围并撤掉 `selectionExtraInfoDoNotAttachTextService`；上游 `_updateComposing` 会留下 `TextRange(start: 旧start, end: -1)`，`_onKeyEvent` 见到非空组字范围就把按键全交给输入法，退格与方向键会失灵（`DiaryImeComposingInterceptor._leaveComposing`）。
 - 必须：正文链接只经 `editDiaryLink` 的对话框编辑（工具栏「链接」、Ctrl / ⌘ + K、编辑态单击网址链接，各平台一致）；禁止弹出上游链接浮层 `showLinkMenu`（窄屏上会摆到屏幕外，#336）。
 - 必须：正文网址链接只经 `openExternalLink` 打开（点按与 Alt + Enter 同路径）；禁止经上游 `editorLaunchUrl` 打开（Android 11+ 上先查 `canLaunchUrl` 且默认应用内打开，#346）。
 

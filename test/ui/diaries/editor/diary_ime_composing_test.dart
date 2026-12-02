@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:appflowy_editor/appflowy_editor.dart' as af;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:node_diary/core/services/diary_typography.dart';
@@ -145,15 +146,14 @@ class _Ime {
     await tester.pumpAndSettle();
   }
 
-  /// 确认：组字区间换成 [hanzi]，组字状态清空。
+  /// 确认：组字区间换成 [hanzi]，组字状态清空。上屏后光标在汉字后面
+  /// （真机上 fcitx5 上屏会把光标放到新字之后，不会留在原位）。
   Future<void> commit(String hanzi) async {
     final start = _composing.isValid ? _composing.start : value.selection.start;
     final end = _composing.isValid ? _composing.end : start;
     value = TextEditingValue(
       text: value.text.replaceRange(start, end, hanzi),
-      selection: TextSelection.collapsed(
-        offset: caretAtComposingStart ? start : start + hanzi.length,
-      ),
+      selection: TextSelection.collapsed(offset: start + hanzi.length),
     );
     tester.testTextInput.updateEditingValue(value);
     await tester.pumpAndSettle();
@@ -291,6 +291,32 @@ void main() {
       pushesBefore,
       reason: '组字期间不能回推 setEditingState',
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  // 上屏之后按退格要能删字：组字期间挪光标用的标记不能留到组字结束之后，
+  // 否则上游 `_onSelectionChanged` 一直早退，编辑值再也不同步。
+  testWidgets('backspace deletes after committing', (tester) async {
+    final controller = _document([_block('paragraph', '')]);
+    await _focus(
+      tester,
+      controller,
+      af.Selection.collapsed(af.Position(path: [0])),
+    );
+    final ime = _Ime(tester, caretAtComposingStart: true);
+    for (final pinyin in ['n', 'ni', 'nih', 'niha', 'nihao']) {
+      await ime.compose(pinyin);
+      await ime.reportCaret();
+    }
+    await ime.commit('你好');
+    expect(controller.plainText, '你好');
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+    await tester.pumpAndSettle();
+    expect(controller.plainText, '你', reason: '上屏后退格要能删字');
+    await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+    await tester.pumpAndSettle();
+    expect(controller.plainText, '');
     expect(tester.takeException(), isNull);
   });
 
