@@ -141,6 +141,7 @@ void main() {
     for (final pinyin in ['n', 'ni', 'nih', 'niha', 'nihao']) {
       await ime.compose(pinyin);
       expect(controller.plainText, pinyin, reason: '组字期间正文里是拼音');
+      expect(controller.state.selection?.start.offset, pinyin.length);
     }
     await ime.commit('你好');
     expect(controller.plainText, '你好');
@@ -188,6 +189,11 @@ void main() {
     for (final pinyin in ['n', 'ni', 'nih', 'niha', 'nihao']) {
       await ime.compose(pinyin);
       expect(controller.plainText, pinyin, reason: '拼音顺序不能被打乱');
+      expect(
+        controller.state.selection?.start.offset,
+        pinyin.length,
+        reason: '光标停在拼音末尾，不能停在最前面',
+      );
     }
     await ime.commit('你好');
     expect(controller.plainText, '你好');
@@ -208,6 +214,11 @@ void main() {
     for (final pinyin in ['n', 'ni', 'nin']) {
       await ime.compose(pinyin);
       expect(controller.plainText, '开头$pinyin结尾');
+      expect(
+        controller.state.selection?.start.offset,
+        2 + pinyin.length,
+        reason: '光标停在拼音末尾，不能停在最前面',
+      );
     }
     await ime.commit('您');
     expect(controller.plainText, '开头您结尾');
