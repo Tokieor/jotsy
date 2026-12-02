@@ -113,6 +113,21 @@ class _Ime {
     await tester.pumpAndSettle();
   }
 
+  /// 整段改写组字区间（双拼的组字串会被反复改写：变长、变短、换字符）。
+  Future<void> setPreedit(String preedit) async {
+    final start = _composing.isValid ? _composing.start : value.selection.start;
+    final end = _composing.isValid ? _composing.end : start;
+    value = TextEditingValue(
+      text: value.text.replaceRange(start, end, preedit),
+      selection: TextSelection.collapsed(
+        offset: caretAtComposingStart ? start : start + preedit.length,
+      ),
+      composing: TextRange(start: start, end: start + preedit.length),
+    );
+    tester.testTextInput.updateEditingValue(value);
+    await tester.pumpAndSettle();
+  }
+
   /// fcitx5 组字期间还会单独发非文本更新：正文与组字区间不变，只把光标
   /// 报回组字区间起点（引擎每次移动光标都会发一条）。
   Future<void> reportCaret() async {
@@ -235,6 +250,47 @@ void main() {
     );
     await ime.commit('你好');
     expect(controller.plainText, '你好');
+    expect(tester.takeException(), isNull);
+  });
+
+  // 小鹤双拼：组字串由键位转换而来，会被反复改写（变长、变短、换字符），
+  // 且 fcitx5 仍把光标报在组字起点。每条改写都不能打乱顺序或重复出字。
+  testWidgets('double pinyin preedit keeps order while it shrinks', (
+    tester,
+  ) async {
+    final controller = _document([_block('paragraph', '')]);
+    await _focus(
+      tester,
+      controller,
+      af.Selection.collapsed(af.Position(path: [0])),
+    );
+    final ime = _Ime(tester, caretAtComposingStart: true);
+    final pushesBefore = _editingStatePushes(tester);
+
+    // n → ni → ni h → ni hao：双拼按两键一个音节转换。
+    for (final preedit in ['n', 'ni', 'ni h', 'ni hao']) {
+      await ime.setPreedit(preedit);
+      expect(controller.plainText, preedit);
+      expect(controller.state.selection?.start.offset, preedit.length);
+      await ime.reportCaret();
+      expect(controller.plainText, preedit);
+      expect(controller.state.selection?.start.offset, preedit.length);
+    }
+    // 回退一个键位：组字串变短，光标仍要停在末尾。
+    await ime.setPreedit('ni h');
+    expect(controller.plainText, 'ni h');
+    expect(controller.state.selection?.start.offset, 4);
+    // 再补回来，然后确认上屏。
+    await ime.setPreedit('ni hao');
+    expect(controller.plainText, 'ni hao');
+    expect(controller.state.selection?.start.offset, 6);
+    await ime.commit('你好');
+    expect(controller.plainText, '你好');
+    expect(
+      _editingStatePushes(tester),
+      pushesBefore,
+      reason: '组字期间不能回推 setEditingState',
+    );
     expect(tester.takeException(), isNull);
   });
 

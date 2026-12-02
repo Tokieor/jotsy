@@ -71,6 +71,17 @@ class DiaryImeComposingInterceptor
   }
 
   @override
+  Future<bool> interceptDelete(
+    TextEditingDeltaDeletion deletion,
+    af.EditorState editorState,
+  ) async {
+    // 组字区间变短（双拼回退、候选变化）也要跟上，否则这里记的末尾偏右，
+    // 挪光标会挪到拼音后面去。
+    _trackComposing(editorState, deletion);
+    return false;
+  }
+
+  @override
   Future<bool> interceptReplace(
     TextEditingDeltaReplacement replacement,
     af.EditorState editorState,
