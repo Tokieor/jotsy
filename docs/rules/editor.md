@@ -39,8 +39,10 @@
 - 必须：纯文字与 HTML 的取舍只经 `DiaryEditorClipboard.pasteText`：像 Markdown 才转为块，HTML 只包着原文时按 Markdown。
 - 必须：输入法一次上屏的多行文字与菜单粘贴同一路径，每行一段；代码块、表格格子与 Ctrl / ⌘ + Shift + V 一律粘原文。
 - 必须：链接输入会话只在上游写入后补 `href`、遇空白结束；禁止为它拦截输入（组字会重复）。
-- 必须：组字期间的插入位置只经 `DiaryImeComposingInterceptor` 对齐到输入法报的 `insertionOffset`（fcitx5 / Rime 把光标报在组字区间起点，上游按 `editorState.selection` 插入会把拼音插反、进而触发编辑值回推导致重复出字，上游 #1250 / #696）；落字后再把光标摆到组字区间末尾（上游按输入法报的位置会停在拼音最前面），只在它确实停在组字起点时才纠正；组字期间还要跳过会把光标按回组字起点的非文本更新（Linux 的 `onNonTextUpdate` 无条件按输入法报的位置挪光标）；插入与替换的拦截一律返回 false（返回 true 会让上游回推旧编辑值）。
-- 禁止：给组字期间的选区变化挂 `selectionExtraInfoDoNotAttachTextService` —— 上游 `_onSelectionChanged` 会整段早退，`_updateCaretPosition` 不再上报光标矩形，输入法把候选面板摆到窗口左上角。
+- 必须：组字期间的插入位置只经 `DiaryImeComposingInterceptor` 对齐到输入法报的 `insertionOffset`，且只对组字中的插入生效（多行上屏会拆块，坐标不是同一套）；fcitx5 / Rime 把光标报在组字区间起点，上游按 `editorState.selection` 插入会把拼音插反（上游 #1250 / #696）。
+- 必须：组字期间光标落回组字区间起点就摆回区间末尾（上游 `afterSelection` 与 Linux `onNonTextUpdate` 都按输入法报的位置停在拼音最前面），只在确实停在起点时才纠正。
+- 必须：组字期间挪光标一律带 `selectionExtraInfoDoNotAttachTextService`：回推 `setEditingState` 会冲掉输入法的组字状态，下一键重放即重复出字。
+- 必须：带上述标记后上游 `_onSelectionChanged` 整段早退、不再上报光标矩形，须由 `DiaryImeComposingInterceptor` 按上游同一路径（`textInputService.updateCaretPosition`）补报，否则候选面板跑到窗口左上角。
 - 必须：正文链接只经 `editDiaryLink` 的对话框编辑（工具栏「链接」、Ctrl / ⌘ + K、编辑态单击网址链接，各平台一致）；禁止弹出上游链接浮层 `showLinkMenu`（窄屏上会摆到屏幕外，#336）。
 - 必须：正文网址链接只经 `openExternalLink` 打开（点按与 Alt + Enter 同路径）；禁止经上游 `editorLaunchUrl` 打开（Android 11+ 上先查 `canLaunchUrl` 且默认应用内打开，#346）。
 
