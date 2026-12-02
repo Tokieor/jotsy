@@ -37,6 +37,7 @@ import 'diary_editor_globals.dart';
 import 'diary_embed_keys.dart';
 import 'diary_find_highlight.dart';
 import 'diary_mention_menu.dart';
+import 'diary_ime_composing_interceptor.dart';
 import 'diary_multiline_input_interceptor.dart';
 import 'diary_slash_commands.dart';
 import 'diary_slash_menu.dart';
@@ -248,6 +249,11 @@ class _DiaryEditorState extends ConsumerState<DiaryEditor> {
   /// 输入法剪贴板一次上屏的多行文字（见 [DiaryMultilineInputInterceptor]），
   /// 排在表格拦截器之后；随控制器在 [_bind] 里重建。
   late DiaryMultilineInputInterceptor _multilineInterceptor;
+
+  /// 组字期间的光标位置（见 [DiaryImeComposingInterceptor]）：必须排在所有
+  /// 拦截器之前，后面几个都按 `editorState.selection` 决定插到哪里。
+  final DiaryImeComposingInterceptor _imeInterceptor =
+      DiaryImeComposingInterceptor();
   @override
   void initState() {
     super.initState();
@@ -290,7 +296,8 @@ class _DiaryEditorState extends ConsumerState<DiaryEditor> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && !state.isDisposed && state == widget.controller.state) {
         state.service.keyboardService
-          ?..registerInterceptor(_tableInterceptor)
+          ?..registerInterceptor(_imeInterceptor)
+          ..registerInterceptor(_tableInterceptor)
           ..registerInterceptor(_embedInterceptor)
           ..registerInterceptor(_multilineInterceptor);
       }
@@ -300,7 +307,8 @@ class _DiaryEditorState extends ConsumerState<DiaryEditor> {
   void _unregisterInterceptor(DiaryEditorController controller) {
     if (!controller.state.isDisposed) {
       controller.state.service.keyboardService
-        ?..unregisterInterceptor(_tableInterceptor)
+        ?..unregisterInterceptor(_imeInterceptor)
+        ..unregisterInterceptor(_tableInterceptor)
         ..unregisterInterceptor(_embedInterceptor)
         ..unregisterInterceptor(_multilineInterceptor);
     }

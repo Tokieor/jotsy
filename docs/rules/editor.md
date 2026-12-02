@@ -39,6 +39,7 @@
 - 必须：纯文字与 HTML 的取舍只经 `DiaryEditorClipboard.pasteText`：像 Markdown 才转为块，HTML 只包着原文时按 Markdown。
 - 必须：输入法一次上屏的多行文字与菜单粘贴同一路径，每行一段；代码块、表格格子与 Ctrl / ⌘ + Shift + V 一律粘原文。
 - 必须：链接输入会话只在上游写入后补 `href`、遇空白结束；禁止为它拦截输入（组字会重复）。
+- 必须：组字期间的插入位置只经 `DiaryImeComposingInterceptor` 对齐到输入法报的 `insertionOffset`（fcitx5 / Rime 把光标报在组字区间起点，上游按 `editorState.selection` 插入会把拼音插反、进而触发编辑值回推导致重复出字，上游 #1250 / #696）；拦截器一律返回 false，挪光标带 `selectionExtraInfoDoNotAttachTextService`，禁止在组字期间让上游回推 `setEditingState`。
 - 必须：正文链接只经 `editDiaryLink` 的对话框编辑（工具栏「链接」、Ctrl / ⌘ + K、编辑态单击网址链接，各平台一致）；禁止弹出上游链接浮层 `showLinkMenu`（窄屏上会摆到屏幕外，#336）。
 - 必须：正文网址链接只经 `openExternalLink` 打开（点按与 Alt + Enter 同路径）；禁止经上游 `editorLaunchUrl` 打开（Android 11+ 上先查 `canLaunchUrl` 且默认应用内打开，#346）。
 
